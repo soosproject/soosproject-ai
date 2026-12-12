@@ -2,7 +2,7 @@
 layout: home
 hero:
   name: "Sovereign Object OS Project"
-  text: "19 open protocols that make agentic AI reliable enough to deploy at enterprise scale."
+  text: "Open protocols and an agentic AI operating system that make AI agents reliable enough to deploy at enterprise scale."
   tagline: "More control over what your agents do. More confidence in what they produce. More capability to deploy them where it counts."
   actions:
     - theme: brand
@@ -15,8 +15,11 @@ hero:
       text: SOOS Stack
       link: /stack
     - theme: alt
-      text: "東京セミナー 10/1（日本語）"
-      link: https://soosproject.com/ja/
+      text: Early Adopter Program
+      link: /early-adopter
+    - theme: alt
+      text: Frameworks
+      link: https://soosproject.com/frameworks/
 features:
   - title: "The IETF foundation is solid. Agentic AI moved faster than anyone expected."
     details: "SCITT, WIMSE, CAEP, SSF, VDAF are excellent standards for a world of services and APIs. Nobody designed them for autonomous agents acting on consequential objects: contracts, financial instructions, bookings, medical records. That is not a criticism. It is simply where the technology went next, faster than anyone anticipated. We wrote the narrowest possible specifications to fill those gaps, building on existing IETF work wherever it fits."
@@ -43,7 +46,13 @@ Today, every team building with AI agents solves the same problems from scratch 
 
 An agent with a signed intent declaration can safely be given wider scope. An agent with progressive trust accumulation earns authorization based on its actual track record. An agent with a complete execution record is debuggable in minutes, not days. The engineering properties and the operational properties are the same properties.
 
-**Apache 2.0. No commercial version. Standards only work if anyone can implement them.**
+**Open specifications, open reference code.** The protocols are published as IETF Internet-Drafts so that anyone can implement them, and no implementation, including ours, is required to use them. MyAuberge K.K. builds the SOOS operating system on these protocols and will offer it as a managed enterprise service as well.
+
+## What's new (December 2026)
+
+- **[Early Adopter Program](/early-adopter)**: invite-only access for developers building agentic apps on SOOS. First developer builds in January 2027.
+- **[Frameworks](https://soosproject.com/frameworks/)**: vendor-neutral frameworks submitted to open standards venues, including the Silicon-to-Action Trust Chain (`draft-sato-s2a-trust-chain-00`) and the AI Audit Reference Architecture (`draft-sato-agent-accountability-refarch-03`).
+- **[Editor's copies](https://github.com/soosproject/soos-drafts/tree/main/editors-copy)**: the current working text of drafts that are ahead of the Datatracker. See [Drafts](/drafts) for versions.
 
 ---
 

@@ -620,7 +620,7 @@ document — the same content, restructured for engineering teams rather
 than for standards-process readers. It assumes no IETF background.
 
 The formal version is an IETF Internet-Draft,
-**draft-sato-agent-accountability-refarch-01**, submitted to the IETF
+**draft-sato-agent-accountability-refarch-03**, submitted to the IETF
 Datatracker:
 
 [https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/)

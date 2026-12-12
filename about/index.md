@@ -39,14 +39,17 @@ https://www.linkedin.com/in/tomsato/
 ## Organization
 
 **MyAuberge K.K.**
-Boutique hotel and organic farm in Chino, Nagano, Japan. Institutional home of the SOOS project.
+Chino, Nagano, Japan. Develops the SOOS operating system and SDK, and supports systems integrators building on it. Institutional home of the SOOS project.
 
 ---
 
-## License and source
+## Licence and source
 
-All SOOS drafts, schemas, conformance test suites, and reference implementations are published under the **Apache 2.0** licence. There is no commercial version. Standards only work if anyone can implement them.
+The Internet-Draft texts are published under the IETF Trust Legal Provisions (BCP 78), so anyone can implement them. Reference code is open source. The specifications never depend on any product. MyAuberge K.K. builds the SOOS operating system on them and will offer it as a managed enterprise service, in the way Red Hat does for Linux.
 
 - [github.com/soosproject](https://github.com/soosproject)
-- [soosproject.ai/drafts](/drafts) — all 12 Internet-Drafts
-- [IETF Datatracker](https://datatracker.ietf.org) — draft-sato-soos-*
+- [soosproject.ai/drafts](/drafts): the draft suite, with Datatracker versions and editor's copies
+- [IETF Datatracker](https://datatracker.ietf.org/doc/search?name=draft-sato-soos): draft-sato-soos-*
+- [Early Adopter Program](/early-adopter)
+
+Contact: tomsato@myauberge.jp

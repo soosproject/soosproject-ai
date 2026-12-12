@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'Sovereign Object OS Project',
-  description: '19 open protocols that make agentic AI reliable enough to deploy at enterprise scale. Better control means better software.',
+  description: 'Open protocols and an agentic AI operating system that make AI agents reliable enough to deploy at enterprise scale. Better control means better software.',
   base: '/',
   cleanUrls: true,
   ignoreDeadLinks: true,
@@ -15,22 +15,22 @@ export default defineConfig({
     siteTitle: 'Sovereign Object OS Project',
     nav: [
       { text: 'Drafts', link: '/drafts' },
-      { text: 'Stack', link: '/stack' },
-      { text: 'Agent Identity', link: '/identity' },
-      { text: 'Gap List', link: '/gaps' },
+      { text: 'Early Adopters', link: '/early-adopter' },
+      { text: 'Frameworks', link: 'https://soosproject.com/frameworks/' },
+      { text: 'Audit', link: '/audit' },
+      { text: 'Events', link: '/events' },
       {
-        text: 'Events',
+        text: 'More',
         items: [
-          { text: 'All Events', link: '/events' },
-          { text: '東京セミナー 10/1（日本語）', link: 'https://soosproject.com/ja/' },
+          { text: 'Stack', link: '/stack' },
+          { text: 'Agent Identity', link: '/identity' },
+          { text: 'Gap List', link: '/gaps' },
+          { text: 'Government', link: '/government' },
+          { text: 'Security Review', link: '/security' },
+          { text: 'RATS', link: '/rats' },
+          { text: 'About', link: '/about' },
         ]
       },
-      { text: 'Government', link: '/government' },
-      { text: 'Security Review', link: '/security' },
-      { text: 'RATS', link: '/rats' },
-      { text: 'Audit', link: '/audit' },
-      { text: 'About', link: '/about' },
-      { text: 'Build', link: 'https://soosproject.com' },
       { text: '日本語', link: 'https://soosproject.com/ja/' },
     ],
     sidebar: {
@@ -46,6 +46,7 @@ export default defineConfig({
           text: 'Layer 1 — Identity & Execution',
           items: [
             { text: 'KIA - Kernel Identity and Attestation', link: '/drafts/kia' },
+            { text: 'PR - Party Registry (in preparation)', link: '/drafts#party-registry' },
             { text: 'SOV - Sovereign Object', link: '/drafts/sov' },
             { text: 'MJWT - Mandate JWT', link: '/drafts/mjwt' },
             { text: 'IDP - Intent Declaration Primitive', link: '/drafts/idp' },
@@ -66,6 +67,7 @@ export default defineConfig({
             { text: 'CAP - Constitutional AI Protocol', link: '/drafts/cap' },
             { text: 'CAP-RRS - Regulation Schema', link: '/drafts/cap-rrs' },
             { text: 'CAP-RRS-JP - Japan LRI Profile (Class B)', link: '/drafts/cap-rrs-jp' },
+            { text: 'CAP-RRS-OP - Operation Procedures (in preparation)', link: '/drafts#cap-rrs-op' },
             { text: 'PT - Progressive Trust', link: '/drafts/pt' },
             { text: 'FAIP - Federated Privacy', link: '/drafts/faip' },
           ]
@@ -87,7 +89,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/soosproject' }
     ],
     footer: {
-      message: 'Apache 2.0 License',
+      message: 'Internet-Draft texts: IETF Trust Legal Provisions (BCP 78). Reference code: open source.',
       copyright: 'Copyright 2026 MyAuberge K.K.'
     },
     search: {

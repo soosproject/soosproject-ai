@@ -1,6 +1,6 @@
 ---
 title: AI Audit Reference Architecture
-description: A vendor-neutral, open reference architecture for post-hoc AI agent accountability — submitted to the IETF as draft-sato-agent-accountability-refarch-01.
+description: A vendor-neutral, open reference architecture for post-hoc AI agent accountability — submitted to the IETF as draft-sato-agent-accountability-refarch-03.
 ---
 
 # AI Audit Reference Architecture
@@ -36,9 +36,13 @@ Seven stages, two branch conditions, and what each one is for — written for en
 A worked example with runnable TypeScript if you're starting from zero, and a gap-check against real production failures if you already have an audit or signing system in place.
 
 **[Read the Internet-Draft →](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/)**
-`draft-sato-agent-accountability-refarch-01` — the formal specification, submitted to the IETF as an individual submission, intended as input toward a future AUDIT working group.
+`draft-sato-agent-accountability-refarch-03` — the formal specification, submitted to the IETF as an individual submission, intended as input toward a future AUDIT working group. Source, issues and change history: [github.com/TomSatoGH/agent-audit-refarch](https://github.com/TomSatoGH/agent-audit-refarch).
 
 </div>
+
+::: info What changed in -03 (December 2026)
+New terms *Accountable Role*, *Originating Grant* and *Cumulative Bound*; cumulative bounds across reissued authorizations, automatic reissue and status at dispatch; a mapping of result vocabulary; and new Implementation Status and Acknowledgements sections. The pages below were written for -01; where they differ, the Internet-Draft is authoritative.
+:::
 
 ## What this architecture does not yet solve
 
@@ -46,4 +50,4 @@ Stated plainly, not hidden in a footnote: this architecture has no answer yet fo
 
 ---
 
-*Last updated 21 September 2026. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent — it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*
+*Last updated 12 December 2026. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent — it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*

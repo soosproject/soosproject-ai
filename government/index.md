@@ -201,4 +201,4 @@ Raise technical questions at the [soosproject GitHub](https://github.com/soospro
 
 Review the full specifications at [soosproject.ai/drafts](/drafts). The drafts most relevant to government audiences: [CAP-RRS](/drafts/cap-rrs) — Regulation Record schema · [CAP](/drafts/cap) — Constitutional AI Protocol · [GAR](/drafts/gar) — Governed Action Record.
 
-*All SOOS specifications are published as IETF Internet-Drafts under Apache 2.0 — free to use, implement, and build upon.*
+*All SOOS specifications are published as IETF Internet-Drafts under the IETF Trust provisions — free to implement and build upon.*

@@ -5,7 +5,7 @@ description: How the 19 SOOS protocols compose into a complete infrastructure st
 
 # SOOS stack
 
-The nineteen SOOS drafts are not a collection of independent specifications. They are a stack — five layers that compose into a complete infrastructure for agentic AI systems. Each layer depends on the one below it. Each layer produces something the layer above it consumes.
+The SOOS drafts are not a collection of independent specifications. They are a stack — five layers that compose into a complete infrastructure for agentic AI systems. Each layer depends on the one below it. Each layer produces something the layer above it consumes.
 
 The stack reads bottom-up. Execution infrastructure is the foundation. Governance protocols are the output.
 
@@ -114,4 +114,4 @@ The stack defines how the pieces fit together when you want the full picture. It
 
 ---
 
-*All drafts are published under Apache 2.0. For the complete dependency graph and normative cross-references, see the individual draft pages at [soosproject.ai/drafts](/drafts).*
+*All drafts are published as IETF Internet-Drafts under the IETF Trust provisions. For the complete dependency graph and normative cross-references, see the individual draft pages at [soosproject.ai/drafts](/drafts).*

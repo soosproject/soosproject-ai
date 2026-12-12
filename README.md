@@ -51,4 +51,4 @@ See Vienna Action Plan v3 §Locked URL Structure.
 
 ## License
 
-Apache 2.0 · MyAuberge K.K.
+Site content © MyAuberge K.K. Internet-Draft texts: IETF Trust Legal Provisions (BCP 78).
