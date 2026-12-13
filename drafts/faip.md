@@ -1,14 +1,20 @@
 # Federated Agent Intelligence Protocol
 
-::: warning Earlier version
-This page describes an earlier version (-02). [-03](https://datatracker.ietf.org/doc/draft-sato-soos-faip/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 4 — Multi-Agent
-**draft-sato-soos-faip-01**
+**draft-sato-soos-faip-03** · submitted 13 December 2026
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-faip/)
 See [SOOS Stack](/stack) implementation
+
+---
+
+## What's new since -01
+
+**-02 added two capabilities.**
+
+- **Semantic rationale discovery (§3.5).** Free-text search over the rationale agents and humans record: EOD rationale and HEM decision rationale (DRR/PRD `rationale_text`). It is deliberately **not** a fourth analytics tier and never reaches the federation: its scope is the current session or the operator's own domain at most. Two rules keep it from leaking session content. Candidate records are filtered by the querying principal's DAM `access_policy` **before** scoring, so even the existence or relevance of an unauthorized record is not observable. And a result is a pointer (`da_id`, score, matched field), never an excerpt; reading the record is a separate, access-checked [DAM](/drafts/dam) read.
+- **Node-local self-verification (§7.5).** Conformance audits must confirm that a node's contributions come from real governed sessions, yet the federation trust anchor may not read any operator's Event Stream. Each FAIP Audit Log entry now carries the `source_event_id` it was derived from, and at audit time the node supplies a Merkle inclusion proof from that entry to a [GAR](/drafts/gar) Session Block root its GEC already published. The trust anchor verifies consistency without seeing the data.
+
+**-03 is editorial:** six sibling citations and two AEP section references corrected.
 
 ---
 
@@ -52,7 +58,7 @@ For compliance teams: the FAIP eligibility manifest is the kernel's signed decla
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS FAIP (Federated Agent Intelligence Protocol, draft-sato-soos-faip-01). This is an IETF protocol that defines a privacy-preserving aggregation interface for SOOS kernel execution statistics. FAIP uses VDAFs (specifically PRIO3 for numerical data) from draft-irtf-cfrg-vdaf. The kernel exports only eligible Event Log entries (defined by the FAIP eligibility manifest) and enforces a k-anonymity floor of k≥50. HPKE is used for key management. The aggregation result does NOT expose individual records. Three eligible event categories: escalation events (HEM), trust state transitions (PT), and action class frequency distributions (AEP)."
+> "I need to implement SOOS FAIP (Federated Agent Intelligence Protocol, draft-sato-soos-faip-03). This is an IETF protocol that defines a privacy-preserving aggregation interface for SOOS kernel execution statistics. FAIP uses VDAFs (specifically PRIO3 for numerical data) from draft-irtf-cfrg-vdaf. The kernel exports only eligible Event Log entries (defined by the FAIP eligibility manifest) and enforces a k-anonymity floor of k≥50. HPKE is used for key management. The aggregation result does NOT expose individual records. Three eligible event categories: escalation events (HEM), trust state transitions (PT), and action class frequency distributions (AEP)."
 
 **Key schema fields:**
 
@@ -139,7 +145,7 @@ An AI governance standards body requires quarterly statistics on HEM Class 1 tri
 
 **Retroactive withdrawal scenario**
 
-A deployment discovers post-contribution that a subset of exported measurements included data from a session that should have been excluded. FAIP-01 defines the retroactive withdrawal protocol as a successor document scope item (OQ-FAIP-3). In the interim, implementations MUST set `retroactive_withdrawal: false` in the eligibility manifest if they cannot guarantee withdrawal capability.
+A deployment discovers post-contribution that a subset of exported measurements included data from a session that should have been excluded. FAIP defines the retroactive withdrawal protocol as a successor document scope item (OQ-FAIP-3). In the interim, implementations MUST set `retroactive_withdrawal: false` in the eligibility manifest if they cannot guarantee withdrawal capability.
 
 ---
 

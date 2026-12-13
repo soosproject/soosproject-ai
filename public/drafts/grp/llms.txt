@@ -1,8 +1,8 @@
 # SOOS Governed Remediation Protocol (GRP)
 # llms-grp.txt — SOOS Project
-# Source: draft-sato-soos-grp-02
+# Source: draft-sato-soos-grp-03
 # Canonical path: https://soosproject.ai/drafts/grp/llms.txt
-# Updated: 7 September 2026
+# Updated: 13 December 2026
 
 ## Section 1 — What This Draft Does
 
@@ -161,9 +161,11 @@ GRP is consumed by: (no current SOOS drafts depend on GRP downstream)
 
 ## Section 6 — Implementation and Deployment Status
 
-Status: draft-sato-soos-grp-02, prepared for IETF Datatracker submission, September 2026 (the live Datatracker copy as of this writing is still -01, which is missing §9.4). Restores artifact-level impact refinement (§9.4) and its supporting change_class/affected_da_id fields, which had been inadvertently dropped from an earlier revision's actual submission; extends the refinement to a transitive (not single-hop) derivation-graph walk; adds Remediation Outcome Verification (§11.7) and ALE-070 (GRP_REMEDIATION_VERIFIED); adds the change-event replay defense (§16.6); renames ALE-066 to GRP_MEDIATED_FALLBACK_ACTIVATED; and states the ALE-026/064/066 double-recording reconciliation from GRP's own side, not only RGP's.
+Status: draft-sato-soos-grp-03, submitted 13 December 2026 (expires 16 June 2027). -03 adds a fourth scope exclusion: GRP does not remediate defects in the SOOS specification documents themselves (dropped sections, stale cross-references, registry collisions); GRP's object model presupposes an executing agent, which a static document lacks. That category is governed by the Structural Remediation Mechanism [SOOS-SRM] (https://soosproject.ai/drafts/srm).
 
-Reference implementation: Ponyhouse Farm (ponyhouse.myauberge.jp) serves as the reference supplier for the CAP-EXP FALLBACK use case in Appendix A. The ATP booking agent at MyAuberge K.K. is the GRP reference deployment for the FALLBACK and RETRY action classes.
+-02 (September 2026) restored artifact-level impact refinement (§9.4) and its supporting change_class/affected_da_id fields, which had been inadvertently dropped from an earlier revision's actual submission; extends the refinement to a transitive (not single-hop) derivation-graph walk; adds Remediation Outcome Verification (§11.7) and ALE-070 (GRP_REMEDIATION_VERIFIED); adds the change-event replay defense (§16.6); renames ALE-066 to GRP_MEDIATED_FALLBACK_ACTIVATED; and states the ALE-026/064/066 double-recording reconciliation from GRP's own side, not only RGP's.
+
+Worked example: Section 1.1 and Appendix A of the draft illustrate FALLBACK with an activity-travel booking scenario (a horse trek at capacity at a farm supplier, replaced by a pre-declared alternative). It is an illustrative example, not a production deployment.
 
 Open questions, still deferred:
 - OQ-GRP-02: Change Applicability Statement (CAS) complete schema, publication target, REQUIRED vs RECOMMENDED

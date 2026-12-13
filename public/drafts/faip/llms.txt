@@ -1,5 +1,5 @@
 # SOOS — Federated Agent Intelligence Protocol (FAIP)
-# draft-sato-soos-faip-01
+# draft-sato-soos-faip-03
 # https://soosproject.ai/drafts/faip/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: July 1, 2026
@@ -27,7 +27,14 @@ FAIP does NOT normatively integrate with PT scoring. FAIP does not produce Progr
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in FAIP-01 and must not be paraphrased away:
+These terms are normative in FAIP-03 and must not be paraphrased away:
+
+Semantic Rationale Discovery (Section 3.5, NEW in -02):
+   Free-text search over EOD rationale (AEP Section 6.2) and DRR/PRD rationale_text (HEM Section 12.7). Not a fourth tier; never contributes to or is exposed via the FAIP Federation. scope is SESSION (Tier 1 boundary) or OPERATOR_DOMAIN (Tier 2 boundary); no FEDERATION value exists. Access-policy pre-filtering (MUST): candidates are filtered by the querying principal's DAM access_policy before scoring or matching. Responses carry pointers only (da_id, relevance_score, source_field), never excerpts; content requires a separate direct KGA read gated by the record's access_policy.
+
+Node-Local Self-Verification (Section 7.5, NEW in -02):
+   Each FAIP Node Audit Log entry carries source_event_id. The operator's GEC publishes signed GAR Session Block roots independently of, and before, any conformance audit. At audit time the node supplies a Merkle inclusion proof from the source entry to the published root; the trust anchor verifies it without access to the Event Stream.
+
 
 k-anonymity:
    The privacy property that FAIP enforces at the session level. No individual agent session is identifiable in any FAIP aggregated output. k is a configurable parameter; the FAIP protocol enforces the k-anonymity threshold before any aggregated output is released. If the session population for a given aggregation window does not meet the k threshold, the aggregated output is suppressed rather than released.
@@ -75,9 +82,11 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Vienna / Datatracker Status
 
-Draft identifier: draft-sato-soos-faip-01
-Submission date: June 10, 2026
-Current version: -01
+Draft identifier: draft-sato-soos-faip-03
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -03
+Version history: -02 added Semantic Rationale Discovery (Section 3.5) and Node-Local Self-Verification (Section 7.5). -03 is editorial (citations).
 Status: Active Individual Submission, IETF Datatracker
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-faip/
 Draft page: https://soosproject.ai/drafts/faip
