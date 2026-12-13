@@ -15,10 +15,6 @@ Where to see SOOS presented, ask questions directly, or meet the people building
 
 March 2027. Planned attendance, with work on agent accountability (AUDIT), Rules as Code and the Silicon-to-Action Trust Chain. Get in touch to arrange a meeting.
 
-### Europe — February 2027
-
-Meetings in London and continental Europe, including with systems integrators building on SOOS. Get in touch to arrange a meeting.
-
 ---
 
 ## Past
