@@ -1,5 +1,5 @@
 # SOOS — Sovereign Object (SOV)
-# draft-sato-soos-sov-03
+# draft-sato-soos-sov-05
 # https://soosproject.ai/drafts/sov/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 4, 2026
@@ -27,7 +27,13 @@ Without SOV, your SOOS-governed system has no standardized way to:
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in SOV-03 and must not be paraphrased away:
+These terms are normative in SOV-05 and must not be paraphrased away:
+
+What's new in -05 (13 December 2026):
+   MANDATE_SESSION_BOUND (Section 4.2.6, NEW): a repeatable Event Stream entry committed once per GAR session opened under a bound mandate, when the GEC commits a GAR Session-Open Record (GAR-09 Section 4.6, CONF-GAR-SEQ-02); forms a per-mandate causal sub-chain. MANDATE_BOUND still records issuance once. Section 13.7 (NEW): Mandate-Issuance/Session Correlation Gap.
+   Commitment (Section 8.3, UPDATED): SCITT submission before an entry counts as committed is required at Level 3 only. At Levels 1 and 2 an entry is committed once GEC-signed and durably appended; committed entries are covered by signed checkpoints exported off-host (Section 13.1 residual-risk note).
+   -04 was editorial.
+
 
 Sovereign Object (SO):
    A causally ordered, policy-governed, typed, living document that evolves through a predefined finite state space under GEC authority. The unit of governance in the SOOS protocol family.
@@ -61,7 +67,7 @@ Cedar Policy Evaluation Order (Section 9.3, UPDATED in -03 -- real behavior chan
    A PERMIT requires all five layers to permit. -02 placed MJWT verification LAST, as layer 5, after SO Type Cedar policy. This directly contradicted MJWT's own protocol and let Cedar evaluate -- and a Stage 2 test trace confirmed reach PERMIT -- against an MJWT with an invalid signature, before a later layer produced the correct final DENY. This is a soundness gap at the trace level, not merely a final-answer gap.
 
 Event Stream integrity:
-   Append-only, GEC-signed, prior_event_id causal chain. Entry deletion, modification, or reordering are each independently detectable: a broken prior_event_id chain MUST be reported as INTEGRITY_VIOLATION. SCITT submission (mandatory at Level 3 conformance) is performed by an independent process to prevent single-point suppression.
+   Append-only, GEC-signed, prior_event_id causal chain. Entry deletion, modification, or reordering are each independently detectable: a broken prior_event_id chain MUST be reported as INTEGRITY_VIOLATION. SCITT submission (mandatory at Level 3, where it precedes commitment; at Levels 1 and 2 signed off-host checkpoints cover committed entries) is performed by an independent process to prevent single-point suppression.
 
 SO Type Registry:
    The extensible catalog of governed resource types (IANA, Specification Required). Every SO Instance is an instance of a registered SO Type, which defines the state machine, Zone A schema, Cedar policy set, and attachment types. soos/ namespace reserved for SOOS-defined types; ietf/ reserved for IETF Standards Track types.
@@ -104,7 +110,7 @@ OpenTelemetry:
 
 ## SECTION 5 — Normative SOOS Cross-References
 
-Versions below are those cited by SOV-03 as of its submission.
+Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
    KIA (draft-sato-soos-kia-06) -- the GEC's Governance Identity Key (GIK) used to sign Event Stream entries is attested via KIA; soos.governance.kernel_id references the KIA-attested GEC identity; Event Stream integrity verification depends on KIA attestation
@@ -125,10 +131,10 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-sov-03
-Submission date: September 4, 2026
-Expires: March 4, 2027
-Current version: -03
+Draft identifier: draft-sato-soos-sov-05
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -05
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-sov/

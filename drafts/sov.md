@@ -1,12 +1,7 @@
 # Sovereign Object
 
-::: warning Earlier version
-This page describes an earlier version (-03). [-05](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 1 — Core Semantics
-**draft-sato-soos-sov-03**
+**draft-sato-soos-sov-05** · submitted 13 December 2026
 [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) · [SOOS Stack](/stack)
 
 ---
@@ -19,7 +14,13 @@ Agentic AI systems act on things. The things they act on — a booking, a contra
 
 ---
 
-## What's new in SOV-03
+## What's new in -05
+
+- **`MANDATE_SESSION_BOUND` (§4.2.6).** A mandate can govern several sessions over its lifetime, but `MANDATE_BOUND` records only its issuance, once, and cannot be changed afterwards. -05 adds a repeatable Event Stream entry committed each time a GAR session opens under the mandate, forming a per-mandate causal sub-chain. It is the SOV half of GAR-09's Session-Open Record check (CONF-GAR-SEQ-02): before a session opens, the GEC resolves the mandate against its Sovereign Object and records the binding, so the session-level audit trail and the mandate-issuance record reference each other. A new security consideration names the gap this closes (§13.7).
+- **When an entry counts as committed (§8.3).** Completing SCITT submission before an Event Stream entry counts as committed is now required at **Level 3 only**. At Levels 1 and 2 an entry is committed once GEC-signed and durably appended, and committed entries are covered by signed checkpoints exported off-host (residual risk noted in §13.1).
+- SCITT architecture cited as RFC 9943. -04 was editorial.
+
+## What was new in -03
 
 **A real ordering bug, found and fixed.** -02 evaluated Mandate JWT scope verification *last* — after SO Type Cedar policy had already run. That directly contradicted MJWT's own verification protocol, which requires all thirteen of its steps to complete before any Cedar evaluation begins at all. This wasn't theoretical: a Stage 2 test scenario confirmed the trace-level consequence directly — Cedar evaluation ran and returned PERMIT on an MJWT with an invalid signature, even though the overall pipeline still reached the correct final DENY through a later layer. -03 moves Mandate JWT verification to layer 1, ahead of every CAP and Cedar check, so Cedar never evaluates using SO state or IDP intent attributes that assume a principal/mandate relationship the pipeline hasn't actually confirmed yet.
 
@@ -67,7 +68,7 @@ For regulated industries and disaster response governance: the Standing Plan Obj
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS SOV-03 (Sovereign Object, draft-sato-soos-sov-03). This is an IETF protocol that defines the kernel-managed resource entity for the SOOS governance stack. A Sovereign Object has five layers: Identity (so_id UUID v7, so_type_id, human_principal_id, gec_id), State (current_state, current_phase, state_entered_at), Event Stream (append-only, GEC-signed, prior_event_id causal chain, soos.governance.kernel_id on every entry), Typed Graph (materialized view), and Attachment Index (Zone B content refs). Zone A MUST NOT contain personal data (INV-ZA-1). All transitions are GEC-mediated — no agent writes Zone A directly. The Cedar policy evaluation order is, IN THIS ORDER: (1) Mandate JWT verification, full 13-step protocol — a failure here is immediate DENY before any Cedar evaluation runs at all; (2) CAP Tier 0 constitutional prohibitions; (3) CAP Tier 1 jurisdictional prohibitions; (4) SPO scope constraint enforcement, if an active SPO governs the request; (5) SO Type Cedar policy (parent then subtype for SOV-02 subtypes — a parent DENY MUST NOT be overridden by subtype policy). Do NOT evaluate Cedar before MJWT verification completes — that was -02's bug, fixed in -03. The SOV-02 Subtype Model (Section 5.5) is normative; the only currently-registered SOOS subtype under it is the Standing Plan Object (soos/standing-plan-object/1.0) with scope_constraints, cedar_bundle_ref, cap_rrs_catalog_ref, idp_validation_ref. Mission Plan SO and Mission Status SO are NOT defined here — they are AOP subtypes (draft-sato-soos-aop), with a different, more complete DAG dependency model. Event Stream entries carry soos.governance.kernel_id and SHOULD be exported as OpenTelemetry spans with attribute prefix soos.so.* and soos.event.*."
+> "I need to implement SOOS SOV-03 (Sovereign Object, draft-sato-soos-sov-05). This is an IETF protocol that defines the kernel-managed resource entity for the SOOS governance stack. A Sovereign Object has five layers: Identity (so_id UUID v7, so_type_id, human_principal_id, gec_id), State (current_state, current_phase, state_entered_at), Event Stream (append-only, GEC-signed, prior_event_id causal chain, soos.governance.kernel_id on every entry), Typed Graph (materialized view), and Attachment Index (Zone B content refs). Zone A MUST NOT contain personal data (INV-ZA-1). All transitions are GEC-mediated — no agent writes Zone A directly. The Cedar policy evaluation order is, IN THIS ORDER: (1) Mandate JWT verification, full 13-step protocol — a failure here is immediate DENY before any Cedar evaluation runs at all; (2) CAP Tier 0 constitutional prohibitions; (3) CAP Tier 1 jurisdictional prohibitions; (4) SPO scope constraint enforcement, if an active SPO governs the request; (5) SO Type Cedar policy (parent then subtype for SOV-02 subtypes — a parent DENY MUST NOT be overridden by subtype policy). Do NOT evaluate Cedar before MJWT verification completes — that was -02's bug, fixed in -03. The SOV-02 Subtype Model (Section 5.5) is normative; the only currently-registered SOOS subtype under it is the Standing Plan Object (soos/standing-plan-object/1.0) with scope_constraints, cedar_bundle_ref, cap_rrs_catalog_ref, idp_validation_ref. Mission Plan SO and Mission Status SO are NOT defined here — they are AOP subtypes (draft-sato-soos-aop), with a different, more complete DAG dependency model. Event Stream entries carry soos.governance.kernel_id and SHOULD be exported as OpenTelemetry spans with attribute prefix soos.so.* and soos.event.*."
 
 **Cedar policy evaluation order (SOV-03, normative sequence):**
 
@@ -192,7 +193,7 @@ At MyAuberge K.K. (Chino, Nagano), each guest booking is an `atp/booking-object/
 
 **Cedar (Amazon Web Services / Cedar Policy Language)** provides the policy evaluation semantics that SOV's authorization layer depends on. SOV profiles Cedar for governed resource access: SO Type declarations declare Cedar policy sets; the GEC evaluates Cedar against SO Instance state attributes exposed via the `so.*` context namespace, only after Mandate JWT verification has completed.
 
-**SCITT (draft-ietf-scitt-architecture)** provides the transparency model for SO Event Stream anchoring. Every Event Stream entry is submitted to a SCITT transparency log (mandatory at Level 3 conformance), giving external verifiers a tamper-evident record of SO state transitions without requiring access to the GEC itself. SOV is event-centric where SCITT is artifact-centric; the SO Event Stream is the natural SCITT claim subject for governance-event transparency.
+**SCITT (draft-ietf-scitt-architecture)** provides the transparency model for SO Event Stream anchoring. At Level 3, every Event Stream entry is submitted to a SCITT transparency log (RFC 9943) before it counts as committed; at Levels 1 and 2 entries are committed once signed and durably appended and are covered by signed off-host checkpoints. This gives external verifiers a tamper-evident record of SO state transitions without requiring access to the GEC itself. SOV is event-centric where SCITT is artifact-centric; the SO Event Stream is the natural SCITT claim subject for governance-event transparency.
 
 **WIMSE (draft-ietf-wimse-arch)** establishes workload identity for multi-system environments but does not define what workloads are authorized to act on. SOV provides that binding target. WIMSE credentials authenticate the agent; the MJWT (scoped to an SO Instance, and now verified before any Cedar evaluation touches that instance) authorizes what the authenticated agent may do to it.
 
