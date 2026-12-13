@@ -2,7 +2,7 @@
 # draft-sato-soos-dist-01 (Class B, self-published; not on the Datatracker)
 # https://soosproject.ai/drafts/kee2/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: 30 July 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -173,7 +173,7 @@ for GAR records containing personal data fields.
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-- KEE-1 (draft-sato-soos-kee-00) — all P1-P8 properties remain normative
+- KEE-1 (draft-sato-soos-kee-02) — all P1-P8 properties remain normative
 - CAP-04 (draft-sato-soos-cap-04) — Cedar policy set distributed by D1
 - CAP-RRS-02 (draft-sato-soos-cap-rrs-02) — catalog format distributed by D4
 - GAR-03 (draft-sato-soos-gar-03) — ALE registry extended by ALE-DIST-01-06

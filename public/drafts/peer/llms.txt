@@ -2,7 +2,7 @@
 # draft-sato-soos-peer-02
 # https://soosproject.ai/drafts/peer/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: 2026-06-30
+# Last updated: December 13, 2026
 
 ---
 
@@ -115,7 +115,7 @@ deferred to PEER-01):
 draft-kuehlewind-audit-architecture-00 (Kühlewind/Birkholz,
 Ericsson/Fraunhofer, May 2026): Defines an architecture for
 auditing AI agent delegation, identifying six Potential Work Items
-(WI-1 through WI-6). SOOS GAR (draft-sato-soos-gar-03) provides
+(WI-1 through WI-6). SOOS GAR (draft-sato-soos-gar-09) provides
 normative implementations of WI-1, WI-4, WI-5, and WI-6. PEER
 addresses the cross-domain case their draft explicitly does not
 solve: "correlation emerges from consistent use of shared
@@ -141,7 +141,7 @@ authentication is established; AIMS and PEER compose at the
 authentication/session boundary.
 
 WIMSE (draft-ietf-wimse-workload-identity): Workload identity
-substrate. KIA (draft-sato-soos-kia-03) is compatible with WIMSE
+substrate. KIA (draft-sato-soos-kia-08) is compatible with WIMSE
 identity substrates and is the persistent identity layer PEER uses.
 
 ---
@@ -149,17 +149,17 @@ identity substrates and is the persistent identity layer PEER uses.
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-  KIA-03    (draft-sato-soos-kia-03) — persistent agent identity;
+  KIA-08    (draft-sato-soos-kia-08) — persistent agent identity;
               mutual attestation handshake uses KIA
-  AEP-02    (draft-sato-soos-aep-02) — session governance; PTR
+  AEP-05    (draft-sato-soos-aep-05) — session governance; PTR
               carried as AEP session metadata; ptxn_id in ALE fields
-  GAR-03    (draft-sato-soos-gar-03) — audit record; ALE-PEER-01
+  GAR-09    (draft-sato-soos-gar-09) — audit record; ALE-PEER-01
               through ALE-PEER-04 candidate registration
-  RGP-00    (draft-sato-soos-rgp-00) — capability discovery pre-call
+  RGP-02    (draft-sato-soos-rgp-02) — capability discovery pre-call
               gate; rgp_resource_id in PTR
-  ACD-00    (draft-sato-soos-acd-00) — compliance disclosure pre-call
+  ACD-03    (draft-sato-soos-acd-03) — compliance disclosure pre-call
               gate; acd_session_id in PTR (conditional)
-  KEE-00    (draft-sato-soos-kee-00) — ptxn_id derivation function
+  KEE-02    (draft-sato-soos-kee-02) — ptxn_id derivation function
               added as minor kernel API extension
 
 The following drafts depend on this draft (post-Vienna):

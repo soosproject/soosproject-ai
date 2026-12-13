@@ -2,7 +2,7 @@
 # draft-sato-soos-faip-03
 # https://soosproject.ai/drafts/faip/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: July 1, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -72,7 +72,7 @@ PT (Progressive Trust):
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-   GAR (draft-sato-soos-gar-03) — FAIP aggregation events (including suppression events) are recorded as ALE entries in the GAR Session Audit Record; non-suppressibility is enforced through this GAR linkage
+   GAR (draft-sato-soos-gar-09) — FAIP aggregation events (including suppression events) are recorded as ALE entries in the GAR Session Audit Record; non-suppressibility is enforced through this GAR linkage
    IDP (draft-sato-soos-idp-04) — session-local behavioral signals originate from the IDP pre-transition declarations and the GEC's evaluation of those declarations; the IDP record is the source input to FAIP's session-local tier
 
 The following drafts depend on this draft:

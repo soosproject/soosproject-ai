@@ -2,7 +2,7 @@
 # draft-sato-soos-mad-06
 # https://soosproject.ai/drafts/mad/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -119,18 +119,18 @@ AuthZEN 1.0 (OpenID Foundation):
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) -- IDP declared intent for SACR tool-subset and replan_authority; HEM-DIV-1 triggers on IDP divergence
-   HEM (draft-sato-soos-hem-06) -- CLUSTER_CASCADE_ALERT; HEM_MULTI_PRINCIPAL_REQUIRED; HEM_TIER0_OBSERVED for R-1/R-8; HEM-PRE-2 for irreversible action cascade defense
-   MJWT (draft-sato-soos-mjwt-05) -- sub-mandate issuance; BUDGET_TRANSFER MJWT reissuance; continuation mandate predecessor_mandate_id
-   KIA (draft-sato-soos-kia-06) -- XPID derivation namespace; ephemeral_kia_ref issuance; cross-cluster GEC Manifest verification; R-8's KIA_REATTESTATION_FAILURE detection source
-   SOV (draft-sato-soos-sov-03) -- Sovereign Object instances cluster agents act on
-   GAR (draft-sato-soos-gar-07) -- ALE-013 through ALE-016 (unchanged); ALE-SPAWN-01 through ALE-SPAWN-04; hub, R-trigger, and COMPROMISE_REVOCATION events
+   IDP (draft-sato-soos-idp-06) -- IDP declared intent for SACR tool-subset and replan_authority; HEM-DIV-1 triggers on IDP divergence
+   HEM (draft-sato-soos-hem-08) -- CLUSTER_CASCADE_ALERT; HEM_MULTI_PRINCIPAL_REQUIRED; HEM_TIER0_OBSERVED for R-1/R-8; HEM-PRE-2 for irreversible action cascade defense
+   MJWT (draft-sato-soos-mjwt-07) -- sub-mandate issuance; BUDGET_TRANSFER MJWT reissuance; continuation mandate predecessor_mandate_id
+   KIA (draft-sato-soos-kia-08) -- XPID derivation namespace; ephemeral_kia_ref issuance; cross-cluster GEC Manifest verification; R-8's KIA_REATTESTATION_FAILURE detection source
+   SOV (draft-sato-soos-sov-05) -- Sovereign Object instances cluster agents act on
+   GAR (draft-sato-soos-gar-09) -- ALE-013 through ALE-016 (unchanged); ALE-SPAWN-01 through ALE-SPAWN-04; hub, R-trigger, and COMPROMISE_REVOCATION events
 
 The following drafts depend on this draft:
-   CAP (draft-sato-soos-cap-05) -- CAP applies per delegation level; R-1 trigger is a CAP Tier 0-A violation
-   AEP (draft-sato-soos-aep-03) -- AEP session lifecycle defers to MAD Section 3.6 for revocation procedure (SA-09)
-   AOP (draft-sato-soos-aop-02) -- Mission Plan SO / Mission Status SO orchestration coordinates with MAD for multi-agent sub-goal assignment
-   CAP-RRS (draft-sato-soos-cap-rrs-03), PT (draft-sato-soos-pt-03), FAIP (draft-sato-soos-faip-02) -- delegation-tree-scoped governance and analytics
+   CAP (draft-sato-soos-cap-06) -- CAP applies per delegation level; R-1 trigger is a CAP Tier 0-A violation
+   AEP (draft-sato-soos-aep-05) -- AEP session lifecycle defers to MAD Section 3.6 for revocation procedure (SA-09)
+   AOP (draft-sato-soos-aop-04) -- Mission Plan SO / Mission Status SO orchestration coordinates with MAD for multi-agent sub-goal assignment
+   CAP-RRS (draft-sato-soos-cap-rrs-04), PT (draft-sato-soos-pt-04), FAIP (draft-sato-soos-faip-03) -- delegation-tree-scoped governance and analytics
 
 ---
 

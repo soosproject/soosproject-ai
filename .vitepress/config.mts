@@ -46,19 +46,19 @@ export default defineConfig({
           text: 'Layer 1 — Identity & Execution',
           items: [
             { text: 'KIA - Kernel Identity and Attestation', link: '/drafts/kia' },
-            { text: 'PR - Party Registry', link: '/drafts#party-registry' },
+            { text: 'PR - Party Registry', link: '/drafts/pr' },
             { text: 'SOV - Sovereign Object', link: '/drafts/sov' },
             { text: 'MJWT - Mandate JWT', link: '/drafts/mjwt' },
             { text: 'IDP - Intent Declaration Primitive', link: '/drafts/idp' },
             { text: 'HEM - Human Escalation', link: '/drafts/hem' },
-            { text: 'AEP - Agentic Execution', link: '/drafts/aep' },
+            { text: 'AEP - Agent Execution', link: '/drafts/aep' },
           ]
         },
         {
           text: 'Layer 2 — Delegation & Audit',
           items: [
             { text: 'MAD - Multi-Agent Delegation', link: '/drafts/mad' },
-            { text: 'GAR - Governed Action Record', link: '/drafts/gar' },
+            { text: 'GAR - Governance Audit Record', link: '/drafts/gar' },
           ]
         },
         {
@@ -67,7 +67,7 @@ export default defineConfig({
             { text: 'CAP - Constitutional AI Protocol', link: '/drafts/cap' },
             { text: 'CAP-RRS - Regulation Schema', link: '/drafts/cap-rrs' },
             { text: 'CAP-RRS-JP - Japan LRI Profile (Class B)', link: '/drafts/cap-rrs-jp' },
-            { text: 'CAP-RRS-OP - Operation Procedures', link: '/drafts#cap-rrs-op' },
+            { text: 'CAP-RRS-OP - Operation Procedures', link: '/drafts/cap-rrs-op' },
             { text: 'PT - Progressive Trust', link: '/drafts/pt' },
             { text: 'FAIP - Federated Privacy', link: '/drafts/faip' },
           ]

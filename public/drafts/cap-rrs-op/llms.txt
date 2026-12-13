@@ -1,0 +1,84 @@
+# SOOS — CAP-RRS-OP: Operation Procedure Records
+# draft-sato-soos-cap-rrs-op-00
+# https://soosproject.ai/drafts/cap-rrs-op/llms.txt
+# Author: Tom Sato / MyAuberge K.K.
+# Last updated: December 13, 2026
+
+---
+
+## SECTION 1 — Canonical One-Liner
+
+CAP-RRS-OP is the companion to CAP-RRS for operational content: disaster
+management plans, standard operating procedures, incident playbooks and factory
+work rules. It defines a Plan Record and a family of linked elements, how they
+link to the Regulation Records whose powers and duties they rest on, how they
+compile to GEC structures and Cedar, how they are revised (upstream change and
+evidence from execution), when an agent may discharge an operational duty, and a
+normative mapping to BPMN and DMN. Operational records do not create legal
+authority: where an element exercises a power or carries a duty that exists in
+law, it links to the Regulation Record and the law governs. First version,
+submitted 13 December 2026.
+
+---
+
+## SECTION 2 — Key Normative Concepts
+
+Elements (element_type): plan (Plan Record container), activation_posture,
+role_assignment, procedure, standing_constraints, interorg_request, act_spec,
+authority_restatement, public_guidance, reference. A single element may stand
+alone (e.g. one factory SOP as a Procedure). CONF-OP-EL-01: an implementation
+MUST NOT load an element type it does not implement and MUST report it to the
+owner role.
+
+Shared with CAP-RRS-04: three-layer stack; modality set (MUST, SHOULD, MAY,
+CONSIDER, DELIBERATE, MUST_NOT, NONE) and rule types; human-judgment conditions;
+due object with deadline_basis; bearer/bearer_kind; substitution entries and
+standing records; verification suite and extraction provenance; conflict
+declarations; catalog_version. Not reused: plan-level statute-primacy
+suspension, the CMR certified-publisher model, the Safe Harbor Clause.
+
+Links run one way: elements -> Regulation Records (legal_basis_ref,
+statutory_basis_ref). A non-holder is routed to the office holder whatever the
+plan says; a legal duty is discharged by its bearer, never by an agent.
+
+Compilation: postures, role assignments and procedures compile to GEC-side
+structures (posture monitor, obligation monitor, Transition Graph annotations);
+hard constraints, standing constraints and inter-org gates compile to Cedar.
+
+Revision (Section 6): PLAN_UPSTREAM_CHANGED is a non-blocking notice; flagged
+elements remain in force until revised. outcome_feedback_binding scores
+executions MATCHED / PARTIAL / UNMATCHED from recorded evidence over a sliding
+window; divergence_threshold raises HEM_PROCEDURE_DIVERGENCE_WARNING (requested
+HEM Class 14); hard_divergence_threshold raises HEM_PROCEDURE_REVISION_REQUIRED
+(requested Class 15) and suspends new invocations of the scoped element.
+
+Agent discharge of operational duties (Section 7): only with an owner-signed
+agent_dischargeable marker naming a predeclared Act Specification; rules R1-R8
+(owner opt-in, predeclared act, deterministic validation plus Cedar PERMIT,
+sourced values logged in GAR, immediate notice to the bearer, one discharge per
+duty instance within rate_limit, legal-overlap exclusion, escalation conditions
+win). CONF-OP-AD-01..03: never on items linked to a legal obligation, while
+blocking findings exist, or on human / human_physical items.
+
+BPMN and DMN (Section 11): normative mapping and the BPMN extension
+soos:Governance.
+
+---
+
+## SECTION 3 — Worked Examples
+
+Appendix B: emergency-response parts of a prefectural local disaster management
+plan (Toyama Prefecture), encoded for illustration; not reviewed or endorsed by
+the prefecture. Appendix C: manufacturer SOP template. Appendix D: process plant
+operating manual. Appendix E: informative English lexicon. Japan bindings for
+plans as procedure sources: CAP-RRS-JP-01 Section 9.
+
+---
+
+## SECTION 4 — Datatracker Status
+
+Draft identifier: draft-sato-soos-cap-rrs-op-00
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/
+Draft page: https://soosproject.ai/drafts/cap-rrs-op

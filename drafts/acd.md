@@ -278,7 +278,7 @@ No current IETF or W3C standard defines a machine-to-machine AI agent compliance
 
 ## SOOS stack context
 
-ACD sits at Layer 5 — Resource Access Governance. It depends on KIA (draft-sato-soos-kia-07) for kernel identity and signing, CAP (draft-sato-soos-cap-06) and CAP-RRS (draft-sato-soos-cap-rrs-04) for the CAP Profiles it references, AEP (draft-sato-soos-aep-04) for the session lifecycle within which it operates, MJWT (draft-sato-soos-mjwt-06) for the mandate JWT it binds, GAR (draft-sato-soos-gar-08) for audit logging, HEM (draft-sato-soos-hem-07) for escalation on validation failure, and RGP (draft-sato-soos-rgp-02) for the `acd_required` trigger. It is consumed by resource providers implementing the ACD compliance handshake. Related drafts: [KIA](/drafts/kia) · [CAP](/drafts/cap) · [GAR](/drafts/gar) · [AEP](/drafts/aep) · [MJWT](/drafts/mjwt) · [RGP](/drafts/rgp) · [KEE-1](/drafts/kee)
+ACD sits at Layer 5 — Resource Access Governance. It depends on KIA (draft-sato-soos-kia-08) for kernel identity and signing, CAP (draft-sato-soos-cap-06) and CAP-RRS (draft-sato-soos-cap-rrs-04) for the CAP Profiles it references, AEP (draft-sato-soos-aep-05) for the session lifecycle within which it operates, MJWT (draft-sato-soos-mjwt-07) for the mandate JWT it binds, GAR (draft-sato-soos-gar-09) for audit logging, HEM (draft-sato-soos-hem-08) for escalation on validation failure, and RGP (draft-sato-soos-rgp-02) for the `acd_required` trigger. It is consumed by resource providers implementing the ACD compliance handshake. Related drafts: [KIA](/drafts/kia) · [CAP](/drafts/cap) · [GAR](/drafts/gar) · [AEP](/drafts/aep) · [MJWT](/drafts/mjwt) · [RGP](/drafts/rgp) · [KEE-1](/drafts/kee)
 
 ---
 

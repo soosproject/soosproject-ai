@@ -2,13 +2,13 @@
 # draft-sato-soos-kia-08
 # https://soosproject.ai/drafts/kia/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
 ## SECTION 1 — Canonical One-Liner
 
-KIA (Kernel Identity and Attestation) addresses the GEC spoofing problem: without attestation, a malicious process can impersonate a governance controller, sign fake audit records, and present false compliance evidence while the agent operates ungoverned. KIA defines the GEC keypair (or FROST threshold keypair in HA deployments), a three-level attestation hierarchy (L1 software / L2 sidecar / L3 TEE/hardware), and the GEC Manifest that binds the GEC's identity to its configuration at initialization. Version -06 is the current version, closing out a full WIMSE Security Review checklist pass against -05.
+KIA (Kernel Identity and Attestation) addresses the GEC spoofing problem: without attestation, a malicious process can impersonate a governance controller, sign fake audit records, and present false compliance evidence while the agent operates ungoverned. KIA defines the GEC keypair (or FROST threshold keypair in HA deployments), a three-level attestation hierarchy (L1 software / L2 sidecar / L3 TEE/hardware), and the GEC Manifest that binds the GEC's identity to its configuration at initialization. Version -08 (13 December 2026) is the current version; -06 closed out a full WIMSE Security Review checklist pass against -05.
 
 KIA is NOT: an agent identity protocol (that is WIMSE/SPIFFE), a policy enforcement protocol (that is CAP/Cedar), or an audit record format (that is GAR). KIA is the signing and attestation foundation that all others depend on.
 
@@ -112,7 +112,7 @@ SCITT:
 OpenID SSF + Mandate Lifecycle Events (MLE) + WISE:
    Section 6.5 (UPDATED in -08) propagates mandate revocation, suspension and resumption with the MLE events mandate-revoked, mandate-suspended and mandate-resumed over SSF. The -06 request to register a KIA-specific CAEP mandate_revoked event is withdrawn.
 
-GAR (draft-sato-soos-gar-07):
+GAR (draft-sato-soos-gar-09):
    XPID is recorded as soos.governance.xpid in every GAR governance span. XPID_DERIVED and XPID_VERIFICATION_FAILED ALE types registered in the GAR Authority Lifecycle Event Types Registry under Class ID (Identity/Federation event).
 
 ---
@@ -122,14 +122,14 @@ GAR (draft-sato-soos-gar-07):
 This draft has no normative dependencies on other SOOS drafts (KIA is the trust anchor).
 
 The following drafts depend on this draft:
-   GAR (draft-sato-soos-gar-07) -- KIA-signed entries; XPID in soos.governance.xpid; XPID_DERIVED and XPID_VERIFICATION_FAILED ALE types
-   HEM (draft-sato-soos-hem-06) -- HEM events KIA-signed; INV-HEM-01 L1/L2/L3 conformance levels reference KIA
-   CAP (draft-sato-soos-cap-04) -- CAP Violation Records KIA-signed
+   GAR (draft-sato-soos-gar-09) -- KIA-signed entries; XPID in soos.governance.xpid; XPID_DERIVED and XPID_VERIFICATION_FAILED ALE types
+   HEM (draft-sato-soos-hem-08) -- HEM events KIA-signed; INV-HEM-01 L1/L2/L3 conformance levels reference KIA
+   CAP (draft-sato-soos-cap-06) -- CAP Violation Records KIA-signed
    MJWT (draft-sato-soos-mjwt-07) -- MJWT aud bound to the GEC's kernel_id (-07); Revocation Registry managed by KIA; shared PRINCIPAL/KERNEL/OPERATOR revocation vocabulary
    PR (draft-sato-soos-pr-00) -- Party Registry; principal authority for revocation
    MAD (draft-sato-soos-mad-06) -- cluster events KIA-signed; Cluster Registry (MAD Section 9.4); revocation cascades
-   AEP (draft-sato-soos-aep-02) -- AEP session events KIA-signed
-   SOV (draft-sato-soos-sov-02) -- SO event stream entries KIA-signed
+   AEP (draft-sato-soos-aep-05) -- AEP session events KIA-signed
+   SOV (draft-sato-soos-sov-05) -- SO event stream entries KIA-signed
 
 ---
 

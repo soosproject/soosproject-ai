@@ -25,7 +25,7 @@ KEE-2 is invisible to SOOS protocol consumers at the API level. An AEP session, 
 
 ### Regulators and policy teams
 
-KEE-2 is the mechanism that makes machine-readable AI law work at scale. When a jurisdiction encodes a new AI prohibition in its CAP-RRS catalog [draft-sato-soos-cap-rrs-02] and sets an effective date, KEE-2 D4 (Catalog Distribution Protocol) ensures that every kernel in every regulated operator's fleet receives the update, validates the publisher key threshold signature, and activates the prohibition atomically at midnight on the legal effective date — not approximately, and not as an attestation from the operator. A regulator auditing compliance can request a GAR Merkle inclusion proof for any agent action and verify cryptographically which policy version governed that action at the time it executed. The APPI 7-year retention requirement is built into the tiered GAR storage architecture (Cold tier, Section 5.3).
+KEE-2 is the mechanism that makes machine-readable AI law work at scale. When a jurisdiction encodes a new AI prohibition in its CAP-RRS catalog [draft-sato-soos-cap-rrs-04] and sets an effective date, KEE-2 D4 (Catalog Distribution Protocol) ensures that every kernel in every regulated operator's fleet receives the update, validates the publisher key threshold signature, and activates the prohibition atomically at midnight on the legal effective date — not approximately, and not as an attestation from the operator. A regulator auditing compliance can request a GAR Merkle inclusion proof for any agent action and verify cryptographically which policy version governed that action at the time it executed. The APPI 7-year retention requirement is built into the tiered GAR storage architecture (Cold tier, Section 5.3).
 
 ### Agentic AI and coding assistants
 
@@ -98,7 +98,7 @@ A disaster response deployment runs a three-region SOOS kernel cluster (Tokyo/Os
 
 **FROST [draft-irtf-cfrg-frost]** is the REQUIRED threshold signing scheme for D2. KEE-2 does not redefine FROST; it specifies the cluster management layer that FROST does not: distributed key generation ceremony, signer rotation, quorum failure handling, and the nonce reuse detection requirement.
 
-**CAP-RRS [draft-sato-soos-cap-rrs-02]** is the catalog format that D4 distributes. KEE-2 does not define what a catalog contains; it defines how a catalog reaches the kernel fleet and how fleet-wide atomic activation is achieved.
+**CAP-RRS [draft-sato-soos-cap-rrs-04]** is the catalog format that D4 distributes. KEE-2 does not define what a catalog contains; it defines how a catalog reaches the kernel fleet and how fleet-wide atomic activation is achieved.
 
 ---
 

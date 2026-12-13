@@ -2,13 +2,13 @@
 # draft-sato-soos-sov-05
 # https://soosproject.ai/drafts/sov/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
 ## SECTION 1 — Canonical One-Liner
 
-The Sovereign Object (SO) is the typed, stateful, policy-carrying primitive that every other SOOS governance draft assumes but none defines: the governed resource that agent authority is bound to, that Cedar policy is evaluated against, and that the audit record references. SOV defines its five-layer structure (Identity, State, Event Stream, Typed Graph, Attachment Index), its Zone A/Zone B boundary model, its five-phase lifecycle, its SO Type system, its Cedar policy context model, and the binding model by which a Mandate JWT binds an agent to a specific SO instance. Version -03 is the current version, closing out a WIMSE Security Review checklist pass against -02.
+The Sovereign Object (SO) is the typed, stateful, policy-carrying primitive that every other SOOS governance draft assumes but none defines: the governed resource that agent authority is bound to, that Cedar policy is evaluated against, and that the audit record references. SOV defines its five-layer structure (Identity, State, Event Stream, Typed Graph, Attachment Index), its Zone A/Zone B boundary model, its five-phase lifecycle, its SO Type system, its Cedar policy context model, and the binding model by which a Mandate JWT binds an agent to a specific SO instance. Version -05 (13 December 2026) is the current version; -03 closed out a WIMSE Security Review checklist pass against -02.
 
 ---
 
@@ -113,18 +113,18 @@ OpenTelemetry:
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   KIA (draft-sato-soos-kia-06) -- the GEC's Governance Identity Key (GIK) used to sign Event Stream entries is attested via KIA; soos.governance.kernel_id references the KIA-attested GEC identity; Event Stream integrity verification depends on KIA attestation
+   KIA (draft-sato-soos-kia-08) -- the GEC's Governance Identity Key (GIK) used to sign Event Stream entries is attested via KIA; soos.governance.kernel_id references the KIA-attested GEC identity; Event Stream integrity verification depends on KIA attestation
    Cedar -- policy evaluation semantics
 
 The following drafts depend on this draft:
-   IDP (draft-sato-soos-idp-05) -- the "governed object" in IDP is an SO Instance; context_refs may reference SO Event Stream entries; so.prior_denial_count composes with IDP's own prior_denial_count attribute; SPO's idp_validation_ref provides plan-specific IDP structural validation
-   HEM (draft-sato-soos-hem-06) -- HEM events bound to SO Instances; HEM_TRIGGERED/HEM_RESOLVED MUST be recorded in the SO Instance's Event Stream; HEM_PENDING prohibits all agent-initiated Transition Requests until human decision
-   GAR (draft-sato-soos-gar-07) -- GAR records generated from SO Instance Event Stream entries; Cryptographic Erasure MUST generate an ERASURE_COMPLETED GAR entry
-   CAP (draft-sato-soos-cap-05) -- CAP prohibitions enforced at the SO level, now confirmed to run only after MJWT verification (Section 9.3); SPO's cap_rrs_catalog_ref enables plan-specific CAP-RRS activation
-   MJWT (draft-sato-soos-mjwt-05) -- binds agent authority to a specific SO Instance; so_id is the normative reference to the SO Instance Identity Layer; verified before any other Cedar evaluation layer as of -03
-   MAD (draft-sato-soos-mad-04) -- cluster governance operates over shared SO instances; SPO's max_delegation_depth MUST NOT exceed the applicable MAD cluster's max_delegation_depth
-   AOP (draft-sato-soos-aop-02) -- Mission Plan SO and Mission Status SO are AOP subtypes built on SOV's Subtype Model, as of -03
-   FAIP (draft-sato-soos-faip-02) -- cross-domain federated analytics derived from SO Instance Event Streams; Zone B excluded from FAIP analytics by INV-ZA-1
+   IDP (draft-sato-soos-idp-06) -- the "governed object" in IDP is an SO Instance; context_refs may reference SO Event Stream entries; so.prior_denial_count composes with IDP's own prior_denial_count attribute; SPO's idp_validation_ref provides plan-specific IDP structural validation
+   HEM (draft-sato-soos-hem-08) -- HEM events bound to SO Instances; HEM_TRIGGERED/HEM_RESOLVED MUST be recorded in the SO Instance's Event Stream; HEM_PENDING prohibits all agent-initiated Transition Requests until human decision
+   GAR (draft-sato-soos-gar-09) -- GAR records generated from SO Instance Event Stream entries; Cryptographic Erasure MUST generate an ERASURE_COMPLETED GAR entry
+   CAP (draft-sato-soos-cap-06) -- CAP prohibitions enforced at the SO level, now confirmed to run only after MJWT verification (Section 9.3); SPO's cap_rrs_catalog_ref enables plan-specific CAP-RRS activation
+   MJWT (draft-sato-soos-mjwt-07) -- binds agent authority to a specific SO Instance; so_id is the normative reference to the SO Instance Identity Layer; verified before any other Cedar evaluation layer as of -03
+   MAD (draft-sato-soos-mad-06) -- cluster governance operates over shared SO instances; SPO's max_delegation_depth MUST NOT exceed the applicable MAD cluster's max_delegation_depth
+   AOP (draft-sato-soos-aop-04) -- Mission Plan SO and Mission Status SO are AOP subtypes built on SOV's Subtype Model, as of -03
+   FAIP (draft-sato-soos-faip-03) -- cross-domain federated analytics derived from SO Instance Event Streams; Zone B excluded from FAIP analytics by INV-ZA-1
    GRP -- the SPO is consumed by GRP for plan-scope remediation governance
 
 ---

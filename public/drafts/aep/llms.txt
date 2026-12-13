@@ -2,7 +2,7 @@
 # draft-sato-soos-aep-05
 # https://soosproject.ai/drafts/aep/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -96,17 +96,17 @@ NIST AI RMF (Manage function):
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) -- AEP's REASON phase produces the IDP; ACT IS the IDP submission; RETRY_CONTINUATION with what_changed is a normative IDP field requirement
-   SOV (draft-sato-soos-sov-03) -- AEP's ACT phase targets a specific SO instance; zone_a_snapshot in Context Package reflects Zone A as of event_log_head
-   CAP (draft-sato-soos-cap-05) -- CAP Tier 0 and Tier 1 evaluated at Step 2 of GEC execution sequence before Cedar
-   HEM (draft-sato-soos-hem-06) -- HEM trigger at ACT produces HEM_PENDING; STALLED state notification delivered via HEM; Section 10.3 HEM_PENDING response
-   KIA (draft-sato-soos-kia-06) -- XPID derived from KIA Party Registry at session open; AGENT_NOT_REGISTERED rejection on absent/revoked entry
-   MAD (draft-sato-soos-mad-04) -- session revocation procedure (MAD Section 3.6) supersedes AEP loop; DELEGATION_EVENT and CLUSTER_STATUS_CHANGE trigger types
-   DAM (draft-sato-soos-dam-01, NEW in -03) -- Step 4a validates lineage and computes Governance Envelope for da_production-bearing Transition Requests; AEP defines the submission mechanism and enforcement point, DAM owns the schema
+   IDP (draft-sato-soos-idp-06) -- AEP's REASON phase produces the IDP; ACT IS the IDP submission; RETRY_CONTINUATION with what_changed is a normative IDP field requirement
+   SOV (draft-sato-soos-sov-05) -- AEP's ACT phase targets a specific SO instance; zone_a_snapshot in Context Package reflects Zone A as of event_log_head
+   CAP (draft-sato-soos-cap-06) -- CAP Tier 0 and Tier 1 evaluated at Step 2 of GEC execution sequence before Cedar
+   HEM (draft-sato-soos-hem-08) -- HEM trigger at ACT produces HEM_PENDING; STALLED state notification delivered via HEM; Section 10.3 HEM_PENDING response
+   KIA (draft-sato-soos-kia-08) -- XPID derived from KIA Party Registry at session open; AGENT_NOT_REGISTERED rejection on absent/revoked entry
+   MAD (draft-sato-soos-mad-06) -- session revocation procedure (MAD Section 3.6) supersedes AEP loop; DELEGATION_EVENT and CLUSTER_STATUS_CHANGE trigger types
+   DAM (draft-sato-soos-dam-02, NEW in -03) -- Step 4a validates lineage and computes Governance Envelope for da_production-bearing Transition Requests; AEP defines the submission mechanism and enforcement point, DAM owns the schema
 
 The following drafts depend on this draft:
-   GAR (draft-sato-soos-gar-07) -- GAR records AEP_SENSE_DELIVERED, AEP_SESSION_CLOSED, AEP_STALLED, AEP_PLAN_B_ACTIVATED; SAR at session close includes EOD and EOD_OUTCOME; soos.aep.* is a sub-namespace of soos.governance.* defined in GAR
-   AOP (draft-sato-soos-aop-02) -- composes individual AEP sessions into multi-agent missions; reuses AEP's EOD schema directly for Sub-Goal EODs
+   GAR (draft-sato-soos-gar-09) -- GAR records AEP_SENSE_DELIVERED, AEP_SESSION_CLOSED, AEP_STALLED, AEP_PLAN_B_ACTIVATED; SAR at session close includes EOD and EOD_OUTCOME; soos.aep.* is a sub-namespace of soos.governance.* defined in GAR
+   AOP (draft-sato-soos-aop-04) -- composes individual AEP sessions into multi-agent missions; reuses AEP's EOD schema directly for Sub-Goal EODs
 
 ---
 

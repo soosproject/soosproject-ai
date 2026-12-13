@@ -37,7 +37,7 @@ May 2026). Their draft requires "consistent use of shared identifiers across all
 participants" — a condition that cannot hold when participants have independent
 mandate roots and independent GECs. PEER fills exactly this gap.
 
-SOOS GAR (`draft-sato-soos-gar-03`) provides normative implementations of
+SOOS GAR (`draft-sato-soos-gar-09`) provides normative implementations of
 WI-1, WI-4, WI-5, and WI-6 from the Kuehlewind/Birkholz work item list.
 PEER addresses their cross-domain open case via the PEER Transaction Record (PTR)
 and jointly-derived `ptxn_id`. The `ptxn_id` derivation uses UUID-v5 with both
@@ -129,9 +129,9 @@ Key PTR schema fields:
 ALE-PEER event types: `MUTUAL_ATTESTATION_COMPLETE` · `PTXN_ID_ISSUED` ·
 `PEER_TRANSACTION_COMPLETE` · `PEER_ATTESTATION_FAILED`
 
-Depends on: `draft-sato-soos-kia-03`, `draft-sato-soos-aep-02`,
-`draft-sato-soos-gar-03`, `draft-sato-soos-rgp-00`, `draft-sato-soos-acd-00`,
-`draft-sato-soos-kee-00`
+Depends on: `draft-sato-soos-kia-08`, `draft-sato-soos-aep-05`,
+`draft-sato-soos-gar-09`, `draft-sato-soos-rgp-02`, `draft-sato-soos-acd-03`,
+`draft-sato-soos-kee-02`
 
 ### Government and regulators
 
@@ -234,17 +234,17 @@ without completing an unauthorized transaction.
 
 ## How this builds on existing work
 
-**KIA (draft-sato-soos-kia-03)**: PEER uses KIA persistent identity for both
+**KIA (draft-sato-soos-kia-08)**: PEER uses KIA persistent identity for both
 sides of the mutual attestation handshake. No modification to KIA is required.
 KIA-03 provides the identity layer; PEER provides the correlation protocol
 above it.
 
-**AEP (draft-sato-soos-aep-02)**: The PTR is carried as session metadata in
+**AEP (draft-sato-soos-aep-05)**: The PTR is carried as session metadata in
 the AEP session on each side. AEP governs the session lifecycle; PEER adds
 the cross-principal correlation record to the session metadata. The `ptxn_id`
 appears in all ALE-PEER entries in the GAR chain.
 
-**GAR (draft-sato-soos-gar-03)**: ALE-PEER-01 through ALE-PEER-04 are
+**GAR (draft-sato-soos-gar-09)**: ALE-PEER-01 through ALE-PEER-04 are
 registered as new ALE types in GAR-03. The `ptxn_id` is an
 optional-but-recommended field in any GAR ALE entry for transactions involving
 an external principal.

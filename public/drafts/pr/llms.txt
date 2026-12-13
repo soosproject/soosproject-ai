@@ -1,0 +1,96 @@
+# SOOS — Party Registry (PR)
+# draft-sato-soos-pr-00
+# https://soosproject.ai/drafts/pr/llms.txt
+# Author: Tom Sato / MyAuberge K.K.
+# Last updated: December 13, 2026
+
+---
+
+## SECTION 1 — Canonical One-Liner
+
+The Party Registry (PR) specifies the identity and enrollment layer for the
+principals a SOOS kernel governs: the Principal Identifier format, the registry
+entry schema and states, enrollment (root bootstrap, initial registration,
+standing rights), key rotation, entry revocation and suspension, registry
+topology, and the registry's own security and privacy properties. KIA remains
+the identity and attestation layer for the GEC itself; KIA consumes Party
+Registry entries (XPID derivation, keys for the Bound Attestation Exchange) but
+does not own them. First version, submitted 13 December 2026.
+
+---
+
+## SECTION 2 — Key Normative Concepts
+
+Principal Identifier: soos-party://<deployment-domain>/<principal-uuid>, an
+absolute URI; the UUID is v4, assigned at enrollment; MUST NOT be derived from a
+public key or fingerprint; no query, fragment, userinfo or port; never
+reassigned, even after revocation.
+
+principal_type: AGENT | HUMAN_HELD.
+   Agent Principal: may hold standing rights and issue mandates; MUST NOT be an
+   Enrolling Authority.
+   Human-Held Principal: private key held by a natural person; the only type that
+   may enroll entries, grant standing rights, revoke entries, or exercise the
+   PRINCIPAL mandate revocation authority (MJWT Section 7.6).
+
+Entry states: PENDING (awaiting approval), ACTIVE (only state that may act, open
+a session or be the subject of a mandate), SUSPENDED, REVOKED (final),
+TERMINATED (planned end; final). Tombstones are kept. A GEC that cannot read an
+entry's state MUST fail closed.
+
+Root bootstrap (Section 6.1): exactly one human-held entry, provisioned out of
+band under the Operator Root Keypair (which is not itself an entry);
+enrolling_authority NULL; recorded outside the registry.
+
+CONF-PR-01: every other entry MUST be created by an ACTIVE Human-Held Principal
+acting as Enrolling Authority; new entries start PENDING.
+
+Standing rights (Section 6.3): MANDATE_REVOCATION (6.3.1), MANDATE_ISSUANCE
+(6.3.2; bounds what a human may authorize in a Root Mandate, used by MJWT-07),
+ENTRY_REVOCATION (6.3.3).
+
+Key rotation (Section 6.4): public_key changes, principal_id does not. The XPID
+(KIA Section 6.2) is derived from the fixed projection {principal_id,
+principal_type, enrolling_authority, created_at}, so it survives rotation,
+suspension and standing-rights grants; takeover is detected through the signed
+registry mutation log.
+
+CONF-PR-02 (Section 6.5): revocation and termination only by a human-held
+entry-revocation authority (Enrolling Authority, root principal, or
+ENTRY_REVOCATION holder). Automated signals may set SUSPENDED and nothing else.
+On revocation/termination the GEC SHOULD cascade-revoke outstanding mandates
+(authority PRINCIPAL, class R-9); on suspension it SHOULD place a hold (MJWT
+Section 7.7). One agent key seen concurrently in two sessions MAY suspend the
+entry with status_reason KEY_COPY and a KERNEL hold.
+
+Entry revocation is distinct from KIA's Revocation Registry (mandate JWT IDs and
+signing keys).
+
+---
+
+## SECTION 3 — Relationship to Other Documents
+
+KIA (draft-sato-soos-kia-08): consumer; kernel-side identity.
+MJWT (draft-sato-soos-mjwt-07): PRINCIPAL authority; MANDATE_ISSUANCE bound on
+Root Mandates; holds.
+MAD (draft-sato-soos-mad-06): cascades, R-9.
+AEP (draft-sato-soos-aep-05): designated reviewer = grantor of MANDATE_ISSUANCE.
+HEM (draft-sato-soos-hem-08): office holders, incapacity.
+WIMSE: deployment domain as trust domain; direct provisioning; two-phase
+credential model (Appendix A).
+
+---
+
+## SECTION 4 — Open Issues
+
+OQ-PR-01: federated Party Registries (Section 7.2).
+
+---
+
+## SECTION 5 — Datatracker Status
+
+Draft identifier: draft-sato-soos-pr-00
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-pr/
+Draft page: https://soosproject.ai/drafts/pr

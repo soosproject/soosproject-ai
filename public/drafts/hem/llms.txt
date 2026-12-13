@@ -2,7 +2,7 @@
 # draft-sato-soos-hem-08
 # https://soosproject.ai/drafts/hem/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: 2026-09-05
+# Last updated: December 13, 2026
 #
 # Note: -08 (13 December 2026) is the current version. References below to
 # "HEM-05"/"HEM-06" describe when specific content was introduced.
@@ -144,7 +144,7 @@ CAP-05 (draft-sato-soos-cap-05):
 MJWT-05 (draft-sato-soos-mjwt-05):
    HEM-CONSENT is the enforcement surface for MJWT's consent_scope claim. HEM-CONSENT fires when consent_scope is absent, expired (per MJWT Section 7.4), or missing a required purpose_code.
 
-GRP (draft-sato-soos-grp-01):
+GRP (draft-sato-soos-grp-03):
    HEM-PRE-2's condition (d) fires when the GRP RETRY count exceeds threshold. The full RETRY history is included in trigger_detail.
 
 ---
@@ -168,18 +168,18 @@ Beyond the placeholder reconstruction (Section 3), five specific defects were fo
 ## SECTION 7 — Normative SOOS Cross-References
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) — reasoning trace for HEM-LIM-1, HEM-DIV-1
-   CAP (draft-sato-soos-cap-05) — Tier 0-A HEM interface (Section 9); Category A domain registry
-   MJWT (draft-sato-soos-mjwt-05) — consent_scope claim for HEM-CONSENT
-   KIA (draft-sato-soos-kia-06) — INV-HEM-01 conformance level implementation (L1/L2/L3)
-   GAR (draft-sato-soos-gar-07) — ALE-030 through ALE-041 registration (Section 21); Deliberation Record GAR commitment
-   GRP (draft-sato-soos-grp-01) — HEM-PRE-2 RETRY threshold integration
+   IDP (draft-sato-soos-idp-06) — reasoning trace for HEM-LIM-1, HEM-DIV-1
+   CAP (draft-sato-soos-cap-06) — Tier 0-A HEM interface (Section 9); Category A domain registry
+   MJWT (draft-sato-soos-mjwt-07) — consent_scope claim for HEM-CONSENT
+   KIA (draft-sato-soos-kia-08) — INV-HEM-01 conformance level implementation (L1/L2/L3)
+   GAR (draft-sato-soos-gar-09) — ALE-030 through ALE-041 registration (Section 21); Deliberation Record GAR commitment
+   GRP (draft-sato-soos-grp-03) — HEM-PRE-2 RETRY threshold integration
 
 The following drafts depend on this draft:
-   CAP (draft-sato-soos-cap-05) — HEM as the interface for Tier 0-A violations
-   MAD (draft-sato-soos-mad-04) — HEM for cluster-level escalation (Class 8)
+   CAP (draft-sato-soos-cap-06) — HEM as the interface for Tier 0-A violations
+   MAD (draft-sato-soos-mad-06) — HEM for cluster-level escalation (Class 8)
    AEP — HEM trigger evaluation on every execution cycle
-   GRP (draft-sato-soos-grp-01) — HEM-PRE-2 RETRY threshold integration
+   GRP (draft-sato-soos-grp-03) — HEM-PRE-2 RETRY threshold integration
 
 ---
 

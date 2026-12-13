@@ -2,13 +2,13 @@
 # draft-sato-soos-aop-04
 # https://soosproject.ai/drafts/aop/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
 ## SECTION 1 — Canonical One-Liner
 
-AOP (Agent Orchestration Protocol) is the highest-layer normative protocol in the SOOS governance stack. It governs multi-agent mission decomposition: the orchestrating agent's pre-commitment to mission outcomes (via Mission-Level EOD and Sub-Goal EODs), the kernel-enforced sub-goal DAG (Mission Plan SO), the governed sub-agent handoff (Assignment Primitive backed by a SACR), and the complete mission lifecycle audit record (ALE-042 through ALE-055 in GAR). Version -02 is the current version.
+AOP (Agent Orchestration Protocol) is the highest-layer normative protocol in the SOOS governance stack. It governs multi-agent mission decomposition: the orchestrating agent's pre-commitment to mission outcomes (via Mission-Level EOD and Sub-Goal EODs), the kernel-enforced sub-goal DAG (Mission Plan SO), the governed sub-agent handoff (Assignment Primitive backed by a SACR), and the complete mission lifecycle audit record (ALE-042 through ALE-055 in GAR). Version -04 (13 December 2026) is the current version.
 
 AOP is NOT an agent framework. It is the governance overlay that makes an agent framework governable. AOP does not specify agent reasoning, inter-agent message encoding, or resource discovery (RGP handles discovery).
 
@@ -141,22 +141,22 @@ SCITT:
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   MAD (draft-sato-soos-mad-04) -- SACR schema and 7-step issuance procedure; hub-only constraint; R-1 through R-9 revocation trigger classes. AOP uses MAD Section 4 for every Assignment Primitive
-   AEP (draft-sato-soos-aep-03) -- EOD schema, STALLED/PLAN_B_ACTIVE states, per-agent session lifecycle. Every sub-agent in an AOP mission runs its own AEP session
-   IDP (draft-sato-soos-idp-05) -- intake_endorsement operation, PD-EOD path, mandate_reference field, RETRY_CONTINUATION
-   GAR (draft-sato-soos-gar-07) -- ALE infrastructure, Session Block mechanism. ALE-042 through ALE-055 registered with GAR
-   HEM (draft-sato-soos-hem-06) -- REPLAN_ESCALATED receiver. Produces ALE-054 (REPLAN_HEM_RESOLVED)
-   CAP (draft-sato-soos-cap-05) -- Cedar evaluation for DeclareMission, IssueChildMission, EvaluateEOD, ReplanMission, ActivateStandingPlan
-   CAP-RRS (draft-sato-soos-cap-rrs-03) -- Cedar policy corpus governing AOP actions; AOP actions must appear in the CAP-RRS catalog
+   MAD (draft-sato-soos-mad-06) -- SACR schema and 7-step issuance procedure; hub-only constraint; R-1 through R-9 revocation trigger classes. AOP uses MAD Section 4 for every Assignment Primitive
+   AEP (draft-sato-soos-aep-05) -- EOD schema, STALLED/PLAN_B_ACTIVE states, per-agent session lifecycle. Every sub-agent in an AOP mission runs its own AEP session
+   IDP (draft-sato-soos-idp-06) -- intake_endorsement operation, PD-EOD path, mandate_reference field, RETRY_CONTINUATION
+   GAR (draft-sato-soos-gar-09) -- ALE infrastructure, Session Block mechanism. ALE-042 through ALE-055 registered with GAR
+   HEM (draft-sato-soos-hem-08) -- REPLAN_ESCALATED receiver. Produces ALE-054 (REPLAN_HEM_RESOLVED)
+   CAP (draft-sato-soos-cap-06) -- Cedar evaluation for DeclareMission, IssueChildMission, EvaluateEOD, ReplanMission, ActivateStandingPlan
+   CAP-RRS (draft-sato-soos-cap-rrs-04) -- Cedar policy corpus governing AOP actions; AOP actions must appear in the CAP-RRS catalog
    KEE-1 (draft-sato-soos-kee-02) -- P1-P8 execution environment properties; XPID derivation (Section 10) for sub-agent identity at SACR issuance; P7 WAL tamper evidence for Session Block Merkle root
-   SOV (draft-sato-soos-sov-03) -- SPO as Plan B reference artifact, defined normatively by SOV. Mission Plan SO / Mission Status SO are AOP subtypes, not SOV subtypes -- SOV-03 removed its own earlier -02 duplicate definition of both
-   MJWT (draft-sato-soos-mjwt-05) -- root mandate referenced in EOD submitter_mjwt_id
-   KIA (draft-sato-soos-kia-06) -- GEC keypair; ephemeral_kia_ref issuance
-   RGP (draft-sato-soos-rgp-01, informative) -- resource discovery feeds Assignment Primitive construction; AOP consumes RGP's output but does not depend on it normatively
+   SOV (draft-sato-soos-sov-05) -- SPO as Plan B reference artifact, defined normatively by SOV. Mission Plan SO / Mission Status SO are AOP subtypes, not SOV subtypes -- SOV-03 removed its own earlier -02 duplicate definition of both
+   MJWT (draft-sato-soos-mjwt-07) -- root mandate referenced in EOD submitter_mjwt_id
+   KIA (draft-sato-soos-kia-08) -- GEC keypair; ephemeral_kia_ref issuance
+   RGP (draft-sato-soos-rgp-02, informative) -- resource discovery feeds Assignment Primitive construction; AOP consumes RGP's output but does not depend on it normatively
 
 The following drafts depend on AOP:
    None in the current SOOS draft suite. AOP is the highest-layer protocol.
-   FAIP (draft-sato-soos-faip-02) may reference AOP for federated multi-agent mission governance in a future revision (informative, not yet realized).
+   FAIP (draft-sato-soos-faip-03) may reference AOP for federated multi-agent mission governance in a future revision (informative, not yet realized).
 
 ---
 

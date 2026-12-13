@@ -2,7 +2,7 @@
 # draft-sato-soos-mjwt-07
 # https://soosproject.ai/drafts/mjwt/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -136,16 +136,16 @@ CVE-2026-29000 (pac4j-jwt, CVSS 10.0):
 Versions below are those cited by MJWT-05 as of its submission.
 
 This draft depends on:
-   SOV (draft-sato-soos-sov-02) — every MJWT references a specific SO instance via so_id; the SO Type's registered state space defines the valid state_constraint values
-   KIA (draft-sato-soos-kia-05) — MJWTs are validated by the GEC using the GIK keypair defined in KIA; the MJWT aud claim is the verifying GEC's kernel_id (KIA Section 5.2; kernel_keypair_fingerprint through MJWT-06); the Revocation Registry MJWT uses is the same registry KIA defines
-   HEM (draft-sato-soos-hem-06) — HEM_CONSENT_REQUIRED is defined in HEM
+   SOV (draft-sato-soos-sov-05) — every MJWT references a specific SO instance via so_id; the SO Type's registered state space defines the valid state_constraint values
+   KIA (draft-sato-soos-kia-08) — MJWTs are validated by the GEC using the GIK keypair defined in KIA; the MJWT aud claim is the verifying GEC's kernel_id (KIA Section 5.2; kernel_keypair_fingerprint through MJWT-06); the Revocation Registry MJWT uses is the same registry KIA defines
+   HEM (draft-sato-soos-hem-08) — HEM_CONSENT_REQUIRED is defined in HEM
 
 The following drafts depend on this draft:
-   IDP (draft-sato-soos-idp-05) — the GEC will not honor an MJWT without an accompanying IDP; the MJWT reference is a required IDP field
-   MAD (draft-sato-soos-mad-03) — issueSubMandate() derives child MJWTs from parent MJWTs; BUDGET_TRANSFER requires MJWT reissuance; sub_agent_scope and max_delegation_depth narrowing are enforced by the MAD delegation engine; max_delegation_depth mirrors MAD's own max_spawn_depth (CONF-MAD-19/20/21)
-   AEP (draft-sato-soos-aep-02) — the aep_iteration counter in AEP is bounded by the session_limit claim in the MJWT; XPID for cross-principal sessions is cross-referenced from MJWT Section 4.2.3
-   CAP (draft-sato-soos-cap-04) — consent_scope populates Cedar context fields that CAP-04 policies evaluate; the CAP_CONSENT_EXCEPTION_ACTIVATED ALE references MJWT consent_scope fields
-   GAR (draft-sato-soos-gar-07) — GAR records consent_reference and purpose_codes from the MJWT consent_scope in every Session Audit Record where consent-gated actions occurred
+   IDP (draft-sato-soos-idp-06) — the GEC will not honor an MJWT without an accompanying IDP; the MJWT reference is a required IDP field
+   MAD (draft-sato-soos-mad-06) — issueSubMandate() derives child MJWTs from parent MJWTs; BUDGET_TRANSFER requires MJWT reissuance; sub_agent_scope and max_delegation_depth narrowing are enforced by the MAD delegation engine; max_delegation_depth mirrors MAD's own max_spawn_depth (CONF-MAD-19/20/21)
+   AEP (draft-sato-soos-aep-05) — the aep_iteration counter in AEP is bounded by the session_limit claim in the MJWT; XPID for cross-principal sessions is cross-referenced from MJWT Section 4.2.3
+   CAP (draft-sato-soos-cap-06) — consent_scope populates Cedar context fields that CAP-04 policies evaluate; the CAP_CONSENT_EXCEPTION_ACTIVATED ALE references MJWT consent_scope fields
+   GAR (draft-sato-soos-gar-09) — GAR records consent_reference and purpose_codes from the MJWT consent_scope in every Session Audit Record where consent-gated actions occurred
 
 ---
 

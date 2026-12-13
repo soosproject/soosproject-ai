@@ -1,0 +1,31 @@
+# SOOS — Structural Remediation Mechanism (SRM)
+# draft-sato-soos-srm-00 (Class B, self-published; not on the Datatracker)
+# https://soosproject.ai/drafts/srm/llms.txt
+# Author: Tom Sato / MyAuberge K.K.
+# Last updated: December 13, 2026
+
+SRM governs defects in the SOOS specifications themselves: stale citations,
+drafts drifting apart on a shared mechanism, sections lost between revisions,
+cases nobody defined. GRP governs live failures during agent execution and,
+since GRP-03, excludes specification defects from its scope, citing SRM as
+[SOOS-SRM].
+
+Stages: Detect (citation and version sweep; content-diff and provenance check;
+pairwise cross-section and cross-document consistency check; checklist-style
+completeness scan reusing the WIMSE Security Review checklist; each finding
+tagged with a defect type) -> Analyze (impact scoped across the document graph;
+fix class assigned) -> Fix (six classes, lightest to heaviest: PATCH, CLARIFY,
+RECONCILE, RESTORE, EXTEND, RESTRUCTURE; heavier classes need more
+authorization) -> Test (light classes: mechanical sweep; others: idnits,
+working-group review, last call).
+
+The Remediation Record is the draft's own version note and Changes appendix; the
+Datatracker's append-only revision history is the audit trail. SRM adds no new
+cryptographic, identity or logging primitive and has no runtime component.
+
+SRM is a profile of a more general remediation framework, AI-Enabled Remediation
+(AIR), prepared separately.
+
+Draft: draft-sato-soos-srm-00, 10 September 2026, Informational, Class B.
+Full text: https://github.com/soosproject/soos-drafts/blob/main/srm/draft-sato-soos-srm-00.txt
+Page: https://soosproject.ai/drafts/srm

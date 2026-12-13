@@ -2,7 +2,7 @@
 # draft-sato-soos-cap-rrs-04
 # https://soosproject.ai/drafts/cap-rrs/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 5, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -83,13 +83,13 @@ EU AI Act Article 5, GDPR Article 22:
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-   CAP (draft-sato-soos-cap-05) — CAP defines the CEE that evaluates the Cedar policies CAP-RRS compiles; Tier 3 resource/usage policy enforcement in CAP requires CAP-RRS; CAP Section 8.9.4's catalog-conflict resolution fix was itself propagated from this document's -03 schema correction.
-   HEM (draft-sato-soos-hem-06) — Tier 3 Class 8 (HEM_TIER3_ANTICIPATORY) and Class 9 (HEM_TIER3_OBSERVED) escalation, and the general CATALOG_VERSION_CONFLICT / INTERPRETATION_SUPERSEDED HEM escalation path, are both CAP-RRS-defined HEM interaction classes.
+   CAP (draft-sato-soos-cap-06) — CAP defines the CEE that evaluates the Cedar policies CAP-RRS compiles; Tier 3 resource/usage policy enforcement in CAP requires CAP-RRS; CAP Section 8.9.4's catalog-conflict resolution fix was itself propagated from this document's -03 schema correction.
+   HEM (draft-sato-soos-hem-08) — Tier 3 Class 8 (HEM_TIER3_ANTICIPATORY) and Class 9 (HEM_TIER3_OBSERVED) escalation, and the general CATALOG_VERSION_CONFLICT / INTERPRETATION_SUPERSEDED HEM escalation path, are both CAP-RRS-defined HEM interaction classes.
 
 The following drafts depend on this draft:
-   CAP (draft-sato-soos-cap-05) — normatively coupled; implementing CAP Tier 3 requires CAP-RRS; compile() is normatively defined here and referenced there.
-   GAR (draft-sato-soos-gar-07) — CATALOG_VERSION_CONFLICT, CATALOG_VERSION_CONFLICT_RESOLVED, INTERPRETATION_SUPERSEDED, and INTERPRETATION_SUPERSEDED_RESOLVED are all registered in the GAR ALE registry; the compiled Cedar policy set's hash is recorded in the GEC Manifest.
-   KIA (draft-sato-soos-kia-06) — the GEC Manifest includes the hash of the compiled Cedar policy set produced by CAP-RRS compile(); a Manifest mismatch invalidates the KIA attestation.
+   CAP (draft-sato-soos-cap-06) — normatively coupled; implementing CAP Tier 3 requires CAP-RRS; compile() is normatively defined here and referenced there.
+   GAR (draft-sato-soos-gar-09) — CATALOG_VERSION_CONFLICT, CATALOG_VERSION_CONFLICT_RESOLVED, INTERPRETATION_SUPERSEDED, and INTERPRETATION_SUPERSEDED_RESOLVED are all registered in the GAR ALE registry; the compiled Cedar policy set's hash is recorded in the GEC Manifest.
+   KIA (draft-sato-soos-kia-08) — the GEC Manifest includes the hash of the compiled Cedar policy set produced by CAP-RRS compile(); a Manifest mismatch invalidates the KIA attestation.
 
 ---
 

@@ -2,7 +2,7 @@
 # draft-sato-soos-rgp-02
 # https://soosproject.ai/drafts/rgp/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 4, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -93,20 +93,20 @@ Activity Travel Protocol (ATP) Layer 2: ATP Capability Declarations are the appl
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   SOV (draft-sato-soos-sov-03) -- Resource Map SO is a Sovereign Object instance; output_da_type uses the SO Type Registry
-   KIA (draft-sato-soos-kia-06) -- GEC signing of Resource Map SO; TRUST-2 self-signature verification; TRUST-1 attestation authority key resolution
-   MJWT (draft-sato-soos-mjwt-05) -- Resource Envelope (budget, capability class scope) bounds Resource Map SO construction
-   AEP (draft-sato-soos-aep-03) -- Resource Map SO is an AEP session artifact; fallback pre-declaration references the AEP EOD schema
-   IDP (draft-sato-soos-idp-05) -- agent MUST NOT declare intent for a resource before RGP confirms mandate compatibility
-   GAR (draft-sato-soos-gar-07) -- ALE-022 through ALE-032 (the last three new in -01) are registered in the GAR ALE Type Registry
-   HEM (draft-sato-soos-hem-06) -- DEC-RGP-08 fallback conditions trigger HEM-HIGH-1, HEM-PRE-2, or HEM-DS-1
-   CAP (draft-sato-soos-cap-05) -- CAP profile governs TRUST-3 assignment prohibition by capability class; mandate-scope validation at assignment uses CAP profile
+   SOV (draft-sato-soos-sov-05) -- Resource Map SO is a Sovereign Object instance; output_da_type uses the SO Type Registry
+   KIA (draft-sato-soos-kia-08) -- GEC signing of Resource Map SO; TRUST-2 self-signature verification; TRUST-1 attestation authority key resolution
+   MJWT (draft-sato-soos-mjwt-07) -- Resource Envelope (budget, capability class scope) bounds Resource Map SO construction
+   AEP (draft-sato-soos-aep-05) -- Resource Map SO is an AEP session artifact; fallback pre-declaration references the AEP EOD schema
+   IDP (draft-sato-soos-idp-06) -- agent MUST NOT declare intent for a resource before RGP confirms mandate compatibility
+   GAR (draft-sato-soos-gar-09) -- ALE-022 through ALE-032 (the last three new in -01) are registered in the GAR ALE Type Registry
+   HEM (draft-sato-soos-hem-08) -- DEC-RGP-08 fallback conditions trigger HEM-HIGH-1, HEM-PRE-2, or HEM-DS-1
+   CAP (draft-sato-soos-cap-06) -- CAP profile governs TRUST-3 assignment prohibition by capability class; mandate-scope validation at assignment uses CAP profile
    KEE-1 (draft-sato-soos-kee-02) -- GEC integrity properties underpin Resource Map SO signing integrity
-   DAM (draft-sato-soos-dam-01, NEW dependency in -01) -- Resource Data Request (Section 11) is the mechanism by which RGP-validated resource data becomes DAM Externally Ingested Artifacts. RGP does not define EIA's own schema, retention, or write-authority model; DAM does
-   FAIP (draft-sato-soos-faip-02, informative) -- the duplicate-detection defense in Section 11.3 exists specifically to prevent a replayed resource response from presenting as independent corroborating data to FAIP's aggregate intelligence layer
+   DAM (draft-sato-soos-dam-02, NEW dependency in -01) -- Resource Data Request (Section 11) is the mechanism by which RGP-validated resource data becomes DAM Externally Ingested Artifacts. RGP does not define EIA's own schema, retention, or write-authority model; DAM does
+   FAIP (draft-sato-soos-faip-03, informative) -- the duplicate-detection defense in Section 11.3 exists specifically to prevent a replayed resource response from presenting as independent corroborating data to FAIP's aggregate intelligence layer
 
 The following drafts depend on this draft:
-   GRP (draft-sato-soos-grp-01) -- adopts DEC-RGP-08 verbatim as the normative FALLBACK action class boundary rule
+   GRP (draft-sato-soos-grp-03) -- adopts DEC-RGP-08 verbatim as the normative FALLBACK action class boundary rule
 
 ---
 

@@ -208,16 +208,16 @@ W3C PROV-DM:
 Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) — IDP records are the primary action-level entries in the SAR; pre-transition IDP commitment is the foundational audit artifact GAR aggregates
-   KIA (draft-sato-soos-kia-05) — the Governance Identity Keypair (GIK) that signs Session Block Merkle roots and SAR entries; XPID derivation; KIA attestation chain for tamper verification; FROST threshold signing; CONF-KIA-19 signer-failure path
-   MAD (draft-sato-soos-mad-03) — Section 3.6.4 owns the revocation trigger class taxonomy R-1 through R-9 that GAR's ALE-001 revocation_class records
-   CAP-RRS (draft-sato-soos-cap-rrs-02) — owns the normative schemas for ALE-NEW-03 through ALE-NEW-06; GAR registers the event types and specifies GAR-side requirements
-   ACD (draft-sato-soos-acd-01) — acd_session_id, bilateral correlation, ACD session ALEs
+   IDP (draft-sato-soos-idp-06) — IDP records are the primary action-level entries in the SAR; pre-transition IDP commitment is the foundational audit artifact GAR aggregates
+   KIA (draft-sato-soos-kia-08) — the Governance Identity Keypair (GIK) that signs Session Block Merkle roots and SAR entries; XPID derivation; KIA attestation chain for tamper verification; FROST threshold signing; CONF-KIA-19 signer-failure path
+   MAD (draft-sato-soos-mad-06) — Section 3.6.4 owns the revocation trigger class taxonomy R-1 through R-9 that GAR's ALE-001 revocation_class records
+   CAP-RRS (draft-sato-soos-cap-rrs-04) — owns the normative schemas for ALE-NEW-03 through ALE-NEW-06; GAR registers the event types and specifies GAR-side requirements
+   ACD (draft-sato-soos-acd-03) — acd_session_id, bilateral correlation, ACD session ALEs
 
 The following drafts depend on this draft:
-   CAP (draft-sato-soos-cap-04) — CAP Violation Records are GAR ALE entries; CRITICAL Audit Alerts from CEE feed the GAR alert pipeline; soos.cap.* OTel attributes reference the soos.governance.* namespace defined here
-   HEM (draft-sato-soos-hem-06) — all HEM escalation and decision events are GAR ALE entries; a HEM decision record is required in every SAR that includes HEM_PENDING state
-   SOV (draft-sato-soos-sov-02), MJWT (draft-sato-soos-mjwt-04) — governance and mandate events recorded as GAR entries
+   CAP (draft-sato-soos-cap-06) — CAP Violation Records are GAR ALE entries; CRITICAL Audit Alerts from CEE feed the GAR alert pipeline; soos.cap.* OTel attributes reference the soos.governance.* namespace defined here
+   HEM (draft-sato-soos-hem-08) — all HEM escalation and decision events are GAR ALE entries; a HEM decision record is required in every SAR that includes HEM_PENDING state
+   SOV (draft-sato-soos-sov-05), MJWT (draft-sato-soos-mjwt-07) — governance and mandate events recorded as GAR entries
    FAIP — FAIP events linked to GAR SARs; non-suppressibility enforced through GAR linkage; FAIP's Node-Local Self-Verification reuses GAR's Merkle and signing machinery
 
 ---

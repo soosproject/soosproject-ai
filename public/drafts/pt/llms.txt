@@ -2,7 +2,7 @@
 # draft-sato-soos-pt-04
 # https://soosproject.ai/drafts/pt/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: 2026-09-05
+# Last updated: December 13, 2026
 #
 # Note: -03 has real normative content, not merely editorial fixes.
 # A WIMSE Security Review found -02's text left unstated that
@@ -297,35 +297,35 @@ Event Log entries (all GEC-signed, causally chained):
 ## SECTION 11 — Normative SOOS Cross-References
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) — confidence field is SAS's primary
+   IDP (draft-sato-soos-idp-06) — confidence field is SAS's primary
       input; RETRY_CONTINUATION is AS's primary input; data_residency
       controls Tier 2/3 PT computation eligibility. IDP's
       idp.miscalibration_score is a separate, complementary signal
       (short-window, in-session) alongside SAS (cross-session,
       longer-horizon) — neither supersedes the other
-   HEM (draft-sato-soos-hem-07) — HEM outcomes are JS's primary
+   HEM (draft-sato-soos-hem-08) — HEM outcomes are JS's primary
       input; ProgressiveTrustSummary is composed as a field inside
       every HEM Escalation Request, signed before delivery, at every
       escalation (see Section 7 — this composability requirement was
       a WIMSE Security Review fix in -03); HEM_TIMEOUT at REQUIRED
       urgency is a strongly-negative JS signal
-   SOV (draft-sato-soos-sov-03) — Event Stream non-suppressibility
+   SOV (draft-sato-soos-sov-05) — Event Stream non-suppressibility
       (append-only, GEC-signed) is the foundation of PT's evidence
       quality; PT MUST use only signed Event Stream entries, never
       unsigned or externally-asserted behavioral claims
-   MJWT (draft-sato-soos-mjwt-05) — mandate_ceiling is the parameter
+   MJWT (draft-sato-soos-mjwt-07) — mandate_ceiling is the parameter
       PT recommendations propose to change; PT never modifies it
       directly, only triggers new MJWT issuance via human approval
-   AEP (draft-sato-soos-aep-03) — AEP_SESSION_CLOSED is PT's primary
+   AEP (draft-sato-soos-aep-05) — AEP_SESSION_CLOSED is PT's primary
       session-level input; Agent Class model (AEP Section 13) is the
       authority structure PT recommendations evolve; CONF-AEP-07
       (RETRY_CONTINUATION requirement) is what AS measures
-   GAR (draft-sato-soos-gar-07) — PT_SCORE_UPDATED/
+   GAR (draft-sato-soos-gar-09) — PT_SCORE_UPDATED/
       PT_RECOMMENDATION_ISSUED/PT_RECOMMENDATION_APPLIED entries are
       included in the GAR Audit Package for external audit
 
 The following drafts depend on this draft:
-   FAIP (draft-sato-soos-faip-02) — PT is Tier 2 (within-operator);
+   FAIP (draft-sato-soos-faip-03) — PT is Tier 2 (within-operator);
       FAIP is Tier 3 (cross-operator, federated trust reputation).
       An agent's PT signals flow into FAIP computation only if
       data_residency.tier3_eligible permits it — informative

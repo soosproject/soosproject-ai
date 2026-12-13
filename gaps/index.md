@@ -165,7 +165,7 @@ The IETF has produced excellent work. SCITT, WIMSE, CAEP, SSF, VDAF, OAuth 2.1, 
 
 **Risk:** Agent session failures cannot be fully audited. The information needed to determine what an agent did, why it stopped, what state it left resources in, and whether its goal was achievable is not recorded in a standard format. Regulatory investigation and forensic analysis require reconstruction from disparate logs.
 
-**Draft:** [GAR — Governed Action Record](/drafts/gar) defines the full agent session audit record as a SCITT application profile. GAR records include ALE (Agent Lifecycle Events) categories covering session open, revocation, partial completion, recovery, and achievability state transitions.
+**Draft:** [GAR — Governance Audit Record](/drafts/gar) defines the full agent session audit record as a SCITT application profile. GAR records include ALE (Agent Lifecycle Events) categories covering session open, revocation, partial completion, recovery, and achievability state transitions.
 
 ---
 

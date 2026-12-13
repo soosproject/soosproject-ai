@@ -2,7 +2,7 @@
 # draft-sato-soos-acd-03
 # https://soosproject.ai/drafts/acd/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: 7 September 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -135,7 +135,7 @@ A boolean field in the RGP capability declaration. When `acd_required: true`, th
 
 **FIEA (Japan) Article 2** (Financial Instruments and Exchange Act): ACD provides the machine-verifiable compliance declaration for AI agents accessing financial institution APIs. The JP jurisdiction entry in Layer 1 carries FIEA in `regulatory_regime`.
 
-**Applicable AI governance guidelines**: Mapped to the `AI_AGENT_OPERATION` Purpose Code in the MJWT Purpose Code Registry (draft-sato-soos-mjwt-06). ACD Layer 1 `regulatory_regime` array for JP references `AI-Agent-Governance-v1` to satisfy applicable AI governance requirements.
+**Applicable AI governance guidelines**: Mapped to the `AI_AGENT_OPERATION` Purpose Code in the MJWT Purpose Code Registry (draft-sato-soos-mjwt-07). ACD Layer 1 `regulatory_regime` array for JP references `AI-Agent-Governance-v1` to satisfy applicable AI governance requirements.
 
 **NIST AI RMF 1.0**: ACD Layer 1 supports a US jurisdiction entry with `regulatory_regime` referencing NIST AI RMF. The ACD Record provides the transparency and accountability properties specified in NIST AI RMF Govern 1.1 and Manage 4.2.
 
@@ -152,19 +152,19 @@ A boolean field in the RGP capability declaration. When `acd_required: true`, th
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-- KIA (draft-sato-soos-kia-07) — XPID derivation for `agent_xpid`; KIA private key for `gec_signature`; KIA attestation chain for resource provider signature verification; KIA Party Registry for XPID cross-check; Revocation Registry (§8) for four-check Checks 3 and 4; GEC Manifest staleness window (§5.4) for Check 1; CAEP propagation (§6.5) for Check 4
+- KIA (draft-sato-soos-kia-08) — XPID derivation for `agent_xpid`; KIA private key for `gec_signature`; KIA attestation chain for resource provider signature verification; KIA Party Registry for XPID cross-check; Revocation Registry (§8) for four-check Checks 3 and 4; GEC Manifest staleness window (§5.4) for Check 1; CAEP propagation (§6.5) for Check 4
 - KEE-1 ([SOOS-KEE], permanent local-only spec, not submitted to the IETF Datatracker) — §4.3 is the normative four-check sequence specification that ACD §7.4 references; session caching rule (§7.5) analogous to TLS session resumption described in KEE-1
 - CAP (draft-sato-soos-cap-06) — prohibition enforcement that ACD Record Layer 2 references
 - CAP-RRS (draft-sato-soos-cap-rrs-04) — CAP Profile production and catalog versioning; `cap_profile_id` governance
-- AEP (draft-sato-soos-aep-04) — session lifecycle within which ACD handshakes occur; XPID binding from Party Registry
-- MJWT (draft-sato-soos-mjwt-06) — session MJWT `jti` referenced by ACD Layer 3 `mjwt_jti` (REQUIRED); mandate scope; sub-agent MJWT slice for §9.3 sub-agent binding
-- GAR (draft-sato-soos-gar-08) — audit logging for ALE-056 through ALE-063; `prev_span_hash` WAL tamper evidence per KEE-1 P7; Session Block Merkle protection for ACD audit trail; data minimization (SHA-256 hash-only for ALE-057)
-- HEM (draft-sato-soos-hem-07) — invoked when ALE-063 (ACD_ESCALATION_TRIGGERED) fires
+- AEP (draft-sato-soos-aep-05) — session lifecycle within which ACD handshakes occur; XPID binding from Party Registry
+- MJWT (draft-sato-soos-mjwt-07) — session MJWT `jti` referenced by ACD Layer 3 `mjwt_jti` (REQUIRED); mandate scope; sub-agent MJWT slice for §9.3 sub-agent binding
+- GAR (draft-sato-soos-gar-09) — audit logging for ALE-056 through ALE-063; `prev_span_hash` WAL tamper evidence per KEE-1 P7; Session Block Merkle protection for ACD audit trail; data minimization (SHA-256 hash-only for ALE-057)
+- HEM (draft-sato-soos-hem-08) — invoked when ALE-063 (ACD_ESCALATION_TRIGGERED) fires
 - RGP (draft-sato-soos-rgp-02) — `acd_required` field in capability declarations triggers the ACD handshake
 
 The following drafts depend on this draft:
 - KEE-1 ([SOOS-KEE]) — §4.3 P3 "ACD four-check sequence" requires ACD to be defined; KEE-1 references ACD §7.4
-- AOP (draft-sato-soos-aop-03) — multi-agent orchestration; master agent ACD posture must be verifiable before delegated sub-agent access
+- AOP (draft-sato-soos-aop-04) — multi-agent orchestration; master agent ACD posture must be verifiable before delegated sub-agent access
 
 ---
 

@@ -2,7 +2,7 @@
 # draft-sato-soos-idp-06
 # https://soosproject.ai/drafts/idp/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: July 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -86,14 +86,14 @@ WIMSE WG:
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-   AEP (draft-sato-soos-aep-02) — intake_endorsement is the IDP-05 specification of the AEP-02 session initiation gate; endorsed_eod_id in IDP-05 corresponds to EOD commitment in AEP-02 Section 5.1; plan_b_ref in IDP is required when AEP session_state is PLAN_B_ACTIVE; RETRY_CONTINUATION what_changed aligns with AEP-02 Section 10.4
-   KIA (draft-sato-soos-kia-03) — principal_credential in intake_endorsement is validated against the KIA Party Registry; gec_instance_id in IDP-05 is the KIA-attested instance identifier; ENDORSED_EOD Event Log entry is GEC-signed using the KIA-registered GEC keypair
-   HEM (draft-sato-soos-hem-05) — CONFIDENCE_MISCALIBRATION_WARNING notifies human principal via HEM with ADVISORY urgency; PD-EOD external-system touch triggers HEM notification before first external touch; RETRY_LIMIT_EXCEEDED (deny code) triggers HEM_PENDING via GEC
+   AEP (draft-sato-soos-aep-05) — intake_endorsement is the IDP-05 specification of the AEP-02 session initiation gate; endorsed_eod_id in IDP-05 corresponds to EOD commitment in AEP-02 Section 5.1; plan_b_ref in IDP is required when AEP session_state is PLAN_B_ACTIVE; RETRY_CONTINUATION what_changed aligns with AEP-02 Section 10.4
+   KIA (draft-sato-soos-kia-08) — principal_credential in intake_endorsement is validated against the KIA Party Registry; gec_instance_id in IDP-05 is the KIA-attested instance identifier; ENDORSED_EOD Event Log entry is GEC-signed using the KIA-registered GEC keypair
+   HEM (draft-sato-soos-hem-08) — CONFIDENCE_MISCALIBRATION_WARNING notifies human principal via HEM with ADVISORY urgency; PD-EOD external-system touch triggers HEM notification before first external touch; RETRY_LIMIT_EXCEEDED (deny code) triggers HEM_PENDING via GEC
 
 The following drafts depend on this draft:
-   AEP (draft-sato-soos-aep-02) — AEP-02 Section 5.1 references intake_endorsement as the pre-session gate; AEP session_state PLAN_B_ACTIVE requires plan_b_ref in IDP per CONF-AEP-14
-   CAP (draft-sato-soos-cap-04) — CAP evaluates IDP's declared action against prohibition tiers before Cedar; endorsed_eod_id validates that the IDP is within a pre-committed scope before CAP sees it
-   GAR (draft-sato-soos-gar-03) — GAR records IDP_SUBMITTED, ENDORSED_EOD, CEDAR_DENY_RECORDED, ACTION_RESULT_RECORDED, IDP_COMMITMENT_VERIFIED, CONFIDENCE_MISCALIBRATION_WARNING; endorsed_eod_id in SAR links session to pre-session commitment
+   AEP (draft-sato-soos-aep-05) — AEP-02 Section 5.1 references intake_endorsement as the pre-session gate; AEP session_state PLAN_B_ACTIVE requires plan_b_ref in IDP per CONF-AEP-14
+   CAP (draft-sato-soos-cap-06) — CAP evaluates IDP's declared action against prohibition tiers before Cedar; endorsed_eod_id validates that the IDP is within a pre-committed scope before CAP sees it
+   GAR (draft-sato-soos-gar-09) — GAR records IDP_SUBMITTED, ENDORSED_EOD, CEDAR_DENY_RECORDED, ACTION_RESULT_RECORDED, IDP_COMMITMENT_VERIFIED, CONFIDENCE_MISCALIBRATION_WARNING; endorsed_eod_id in SAR links session to pre-session commitment
 
 ---
 

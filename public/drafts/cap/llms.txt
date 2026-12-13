@@ -2,7 +2,7 @@
 # draft-sato-soos-cap-06
 # https://soosproject.ai/drafts/cap/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 5, 2026
+# Last updated: December 13, 2026
 
 ---
 
@@ -59,7 +59,7 @@ New Tier 0-A classes in -04:
    BIOMETRIC_SIGNAL_INFERENCE: Agent must not access, infer, or act upon biometric signals (facial expression, voice tone, gaze, typing rhythm, etc.) for emotional state, identity, or behavioral profiling without a valid unexpired consent record in the session MJWT consent_scope. Prohibition extends to acting on inferences from third-party services.
 
 MANIPULATION / HEM enforceability gap [DISCLOSED in -05]:
-   CAP's MANIPULATION test is a Cedar action_pattern match with no built-in mechanism to judge intent in free-text goal_description content. draft-sato-soos-hem-06 Section 9.2(e)/10(e) (invariant INV-HEM-01) treats IDP-content suppression crafted to dodge a HEM interaction class as equivalent to a MANIPULATION Tier 0-A violation, refused by the CEE before HEM is reached — but CAP has no default action_pattern that mechanically catches suppression-crafted goal_description text. The two disclosures are meant to be read together: an implementer relying on INV-HEM-01(e)'s MUST-level language without configuring the external classifier CAP's Security Considerations require MUST NOT represent that sub-clause as enforced.
+   CAP's MANIPULATION test is a Cedar action_pattern match with no built-in mechanism to judge intent in free-text goal_description content. draft-sato-soos-hem-08 Section 9.2(e)/10(e) (invariant INV-HEM-01) treats IDP-content suppression crafted to dodge a HEM interaction class as equivalent to a MANIPULATION Tier 0-A violation, refused by the CEE before HEM is reached — but CAP has no default action_pattern that mechanically catches suppression-crafted goal_description text. The two disclosures are meant to be read together: an implementer relying on INV-HEM-01(e)'s MUST-level language without configuring the external classifier CAP's Security Considerations require MUST NOT represent that sub-clause as enforced.
 
 CATALOG_VERSION_CONFLICT_RESOLVED [NEW in -05]:
    GAR event emitted at Phase 4 Re-activation (catalog update propagation, below) to record resolution of a CATALOG_VERSION_CONFLICT. Carries causal_parent_id (references the original CATALOG_VERSION_CONFLICT entry's entry_id), resolution_type ("re_endorsement"), resolved_at, and new_endorsed_at. Replaces -04's specification, which closed/mutated the original GAR entry in place — an in-place mutation of a committed entry is inconsistent with any Merkle root already SCITT-anchored over it. Append-only, causally-linked entries only; never a mutated field on an already-committed entry.
@@ -131,16 +131,16 @@ APPI (Japan Act on Protection of Personal Information):
 ## SECTION 5 — Normative SOOS Cross-References
 
 This draft depends on:
-   IDP (draft-sato-soos-idp-05) — CAP evaluates before IDP is submitted; a Tier 0-A refusal prevents IDP creation. GEC conformance levels (L1/L2/L3) referenced in CEE placement are defined in IDP. PERFORMED_EMOTION prohibition cross-references IDP reasoning trace.
+   IDP (draft-sato-soos-idp-06) — CAP evaluates before IDP is submitted; a Tier 0-A refusal prevents IDP creation. GEC conformance levels (L1/L2/L3) referenced in CEE placement are defined in IDP. PERFORMED_EMOTION prohibition cross-references IDP reasoning trace.
    HEM (draft-sato-soos-hem-06) — HEM_JURISDICTIONAL_CONFLICT (Class 5) is a joint CAP+HEM event. APPROVE_WITH_LEGAL_BASIS is a CAP-introduced HEM decision sub-type. Three new Tier 0-A prohibitions originate from HEM-05 DR-HEM-PSY-02. Category A High-Stakes Domain Registry feeds HEM-HIGH-1. HEM-06 Section 10(e) discloses the MANIPULATION/INV-HEM-01 enforceability gap jointly with CAP-05 (see Section 3 above).
-   KIA (draft-sato-soos-kia-06) — CAP Violation Records are signed by the GEC keypair defined in KIA. PCRs are loaded in the GEC Manifest. At L3 conformance, the CEE runs in a KIA-attested TEE.
+   KIA (draft-sato-soos-kia-08) — CAP Violation Records are signed by the GEC keypair defined in KIA. PCRs are loaded in the GEC Manifest. At L3 conformance, the CEE runs in a KIA-attested TEE.
    MJWT (draft-sato-soos-mjwt-05) — consent_scope claim is the source for kernel-derived Cedar context population (§5.4). Normative dependency added in -04. HEM_CONSENT_REQUIRED fires when consent_scope is absent or expired.
-   CAP-RRS (draft-sato-soos-cap-rrs-03) — normative companion; defines Regulation Record schema, Cedar Compilation Profile, and Constitutional Mandate Registry. Receives catalog_version schema and four-phase propagation workflow as normative additions from this draft. Implementations supporting Tier 3 MUST also implement CAP-RRS.
+   CAP-RRS (draft-sato-soos-cap-rrs-04) — normative companion; defines Regulation Record schema, Cedar Compilation Profile, and Constitutional Mandate Registry. Receives catalog_version schema and four-phase propagation workflow as normative additions from this draft. Implementations supporting Tier 3 MUST also implement CAP-RRS.
 
 The following drafts depend on this draft:
-   GAR (draft-sato-soos-gar-07) — CAP Violation Records included in GAR Audit Package. ALE-NEW-02 (CAP_CATALOG_CONFLICT_DETECTED) and CATALOG_VERSION_CONFLICT_RESOLVED (new in -05) registered in GAR ALE registry. soos.cap.* OTel attributes reference the full soos.governance.* namespace defined in GAR-03.
-   AEP (draft-sato-soos-aep-03) — the AEP ACT phase invokes GEC.transition(), which triggers CEE before Cedar.
-   MAD (draft-sato-soos-mad-04) — CAP applies to all multi-agent topologies; CEE evaluated per transition regardless of delegation depth.
+   GAR (draft-sato-soos-gar-09) — CAP Violation Records included in GAR Audit Package. ALE-NEW-02 (CAP_CATALOG_CONFLICT_DETECTED) and CATALOG_VERSION_CONFLICT_RESOLVED (new in -05) registered in GAR ALE registry. soos.cap.* OTel attributes reference the full soos.governance.* namespace defined in GAR-03.
+   AEP (draft-sato-soos-aep-05) — the AEP ACT phase invokes GEC.transition(), which triggers CEE before Cedar.
+   MAD (draft-sato-soos-mad-06) — CAP applies to all multi-agent topologies; CEE evaluated per transition regardless of delegation depth.
 
 ---
 
@@ -158,5 +158,5 @@ Root llms.txt: https://soosproject.ai/llms.txt
 Relevant IETF communities:
    No existing IETF WG owns constitutional enforcement for AI agents. CAP is positioned as a gap-filling Individual Submission. Relevant communities: WIMSE (agent identity and mandate credentials — MJWT dependency), RATS (KIA attestation at L3 conformance), SCITT (audit trail anchoring for CAP Violation Records, catalog_version transparency, and the -05 append-only CATALOG_VERSION_CONFLICT_RESOLVED fix), PEARG (privacy — BIOMETRIC_SIGNAL_INFERENCE and consent_scope), SAAG (security area advisory).
 
-Companion draft: draft-sato-soos-cap-rrs-03 (CAP Regulation Record Schema)
+Companion draft: draft-sato-soos-cap-rrs-04 (CAP Regulation Record Schema)
    CAP-RRS is the compile-time complement to CAP's runtime enforcement. The two drafts are normatively coupled; implementing CAP Tier 3 requires CAP-RRS. CAP-RRS-03 receives catalog_version schema and four-phase propagation workflow as normative additions, originally specified jointly with CAP-04.

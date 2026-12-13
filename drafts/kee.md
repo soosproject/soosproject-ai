@@ -157,11 +157,11 @@ A developer at a Japanese enterprise AI company runs the full SOOS kernel on her
 
 ## How this builds on existing work
 
-**KIA (draft-sato-soos-kia-03)** is KEE-1's closest dependency. The GEC Manifest that P5 hash-locks is defined in KIA-03 §5. The FROST threshold signing that P2 specifies extends KIA-03 §4.1 with execution-layer constraints. The Revocation Registry that P3 Check 3 and P8 reference is defined in KIA-03 §8. KEE-1 does not respecify KIA internals; it specifies which KIA properties a compliant execution environment must enforce and how.
+**KIA (draft-sato-soos-kia-08)** is KEE-1's closest dependency. The GEC Manifest that P5 hash-locks is defined in KIA-03 §5. The FROST threshold signing that P2 specifies extends KIA-03 §4.1 with execution-layer constraints. The Revocation Registry that P3 Check 3 and P8 reference is defined in KIA-03 §8. KEE-1 does not respecify KIA internals; it specifies which KIA properties a compliant execution environment must enforce and how.
 
-**GAR (draft-sato-soos-gar-03)** defines the audit architecture that P6 and P7 support at the execution layer. The `soos.governance.*` OTel attribute namespace in P6 is the GAR-03 §13 Governance Semantic Convention. The prev_span_hash chain and Session Block Merkle root in P7 are the execution-layer realization of GAR-03's tamper-evidence requirements. The SOOS GAR Processor (GAR-03 §14) consumes the OTel spans that P6 mandates.
+**GAR (draft-sato-soos-gar-09)** defines the audit architecture that P6 and P7 support at the execution layer. The `soos.governance.*` OTel attribute namespace in P6 is the GAR-03 §13 Governance Semantic Convention. The prev_span_hash chain and Session Block Merkle root in P7 are the execution-layer realization of GAR-03's tamper-evidence requirements. The SOOS GAR Processor (GAR-03 §14) consumes the OTel spans that P6 mandates.
 
-**ACD (draft-sato-soos-acd-00)** depends on KEE-1 P3 for its normative Presentation Protocol (ACD §7.4). The four-check sequence — manifest validity, policy currency, KIA attestation, revocation status — is specified here and referenced there. This is the dependency that required KEE-1 Session 1 to be complete before ACD Session 2 could proceed.
+**ACD (draft-sato-soos-acd-03)** depends on KEE-1 P3 for its normative Presentation Protocol (ACD §7.4). The four-check sequence — manifest validity, policy currency, KIA attestation, revocation status — is specified here and referenced there. This is the dependency that required KEE-1 Session 1 to be complete before ACD Session 2 could proceed.
 
 ---
 
@@ -191,7 +191,7 @@ No current IETF or NIST specification defines OS-level execution properties for 
 
 ## SOOS stack context
 
-KEE-1 sits at Layer 0 — Execution Foundation. It has no SOOS dependencies; all other SOOS drafts depend on it. It is consumed by every SOOS draft that specifies a runtime operation: CAP (draft-sato-soos-cap-04), GAR (draft-sato-soos-gar-03), KIA (draft-sato-soos-kia-03), AEP (draft-sato-soos-aep-02), ACD (draft-sato-soos-acd-00), MJWT (draft-sato-soos-mjwt-02), HEM (draft-sato-soos-hem-05), MAD (draft-sato-soos-mad-03), IDP (draft-sato-soos-idp-05), SOV (draft-sato-soos-sov-02). Scale extensions: [KEE-2/SOOS-DIST](/drafts/kee2). Related drafts: [KIA](/drafts/kia) · [GAR](/drafts/gar) · [ACD](/drafts/acd) · [CAP](/drafts/cap)
+KEE-1 sits at Layer 0 — Execution Foundation. It has no SOOS dependencies; all other SOOS drafts depend on it. It is consumed by every SOOS draft that specifies a runtime operation: CAP (draft-sato-soos-cap-06), GAR (draft-sato-soos-gar-09), KIA (draft-sato-soos-kia-08), AEP (draft-sato-soos-aep-05), ACD (draft-sato-soos-acd-03), MJWT (draft-sato-soos-mjwt-07), HEM (draft-sato-soos-hem-08), MAD (draft-sato-soos-mad-06), IDP (draft-sato-soos-idp-06), SOV (draft-sato-soos-sov-05). Scale extensions: [KEE-2/SOOS-DIST](/drafts/kee2). Related drafts: [KIA](/drafts/kia) · [GAR](/drafts/gar) · [ACD](/drafts/acd) · [CAP](/drafts/cap)
 
 
 ---

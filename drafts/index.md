@@ -72,7 +72,7 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 
 ### Party Registry
 
-**PR — Party Registry** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-pr/) (first version, 13 December 2026). Identity of agents and principals, separate from KIA, which covers the kernel's own identity.
+**[PR — Party Registry](/drafts/pr)** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-pr/) (first version, 13 December 2026). Identity of agents and principals, separate from KIA, which covers the kernel's own identity.
 
 ## Layer 2 — Delegation & Audit
 
@@ -93,7 +93,7 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 
 ### CAP-RRS-OP
 
-**CAP-RRS-OP — Operation Procedure Records** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/) (first version, 13 December 2026). Extends CAP-RRS from law and regulation to operational procedures and manuals, as a governance layer over BPMN 2.0 and DMN.
+**[CAP-RRS-OP — Operation Procedure Records](/drafts/cap-rrs-op)** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/) (first version, 13 December 2026). Extends CAP-RRS from law and regulation to operational procedures and manuals, as a governance layer over BPMN 2.0 and DMN.
 
 ## Layer 4 — Governance Protocols
 
