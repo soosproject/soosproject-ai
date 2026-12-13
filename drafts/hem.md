@@ -1,12 +1,7 @@
 # Human Escalation Mechanism
 
-::: warning Earlier version
-This page describes an earlier version (-07). [-08](https://datatracker.ietf.org/doc/draft-sato-soos-hem/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 3 — Governance
-**draft-sato-soos-hem-07**
+**draft-sato-soos-hem-08** · submitted 13 December 2026
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-hem/)
 See [SOOS Stack](/stack) implementation
 
@@ -24,7 +19,19 @@ But the second failure mode is subtler: even when the right human is reached, th
 
 ---
 
-## What's new in HEM-06
+## What's new in -08
+
+-08 connects HEM to the rule types of the [Regulation Record Specification](/drafts/cap-rrs): most public law grants powers to office holders and imposes duties rather than forbidding actions.
+
+- **Class 11, Authority Routing (§5.13).** When the law reserves a decision to an office holder (for example, a mayor's evacuation order) and the requester, including any agent, does not hold that office, the request is routed to the holder. The routing chain is **derived from the law** at routing time (the current holder, then the law's own substitution provisions, then standing designations), not configured by the operator (§11.6).
+- **Classes 12 and 13, Obligations (§5.14–5.15).** Legal and organizational duties are tracked as duty instances bound to the bearer's office, with their own states, decisions and deadline clock (§4.3, §12.9). **A duty never blocks an agent and never enters HEM_PENDING** (§13.5). An overdue duty informs the oversight chain; it moves to someone else only if the law provides for substitution.
+- **Non-blocking notices (§11.7)** for information a principal should see but need not decide on.
+- **Check records (§12.10).** A principal can state which named properties of the governed object were checked, and with what outcome.
+- **Revision binding.** The escalation request carries `so_revision`; a decision submitted against a different revision is rejected (`HEM_REVISION_MISMATCH`).
+- **The principal's signature now covers the whole decision submission** (JCS serialization of every field except the signature). In -07 it covered only `hem_id`, `principal_id`, `decision` and `timestamp`, so the decision data, the rationale and any checks were the system's account of the principal's act rather than the principal's own.
+- New security considerations for substitution and designation abuse (§18.15) and duty flooding (§18.16); recording incapacity is an open issue (§17.7).
+
+## What was new in HEM-06
 
 *(-07 is an editorial-only revision over -06 — idnits formatting nits, no content changes. Everything below describes -06's content, which -07 carries forward unchanged.)*
 
@@ -32,7 +39,7 @@ The headline change isn't a new feature — it's that HEM-06 is the first versio
 
 On top of that restoration, -06 adds genuinely new normative content:
 
-- **Joined-verification requirement (§12.8)**: a resolved HEM decision's own signature covers `hem_id`, `principal_id`, `decision`, and `timestamp` — not the action's arguments or target resource. A party relying on a decision as evidence that a human authorized one *specific* action must now verify that signature together with the kernel's own signature over the escalation request the `hem_id` identifies. This closes a gap where exact-action binding was real but only indirect.
+- **Joined-verification requirement (§12.8)**: a party relying on a decision as evidence that a human authorized one *specific* action verifies the principal's signature together with the kernel's own signature over the escalation request the `hem_id` identifies. (In -06 and -07 the principal's signature covered only four fields; since -08 it covers the whole submission, and `so_revision` binds the decision to one revision of the governed object.)
 - **Explicit at-most-once enforcement**: a new `HEM_ALREADY_RESOLVED` error code makes replay rejection a named, testable MUST, and corrects an earlier claim that signature verification alone prevented replay — it doesn't; the state machine does.
 - **DoS rate-limiting widened**: the original rate-limiting requirement only covered `HEM_AGENT_ESCALATED` (Class 2); HEM-DIV-1 and HEM-PRE-1 had no bound. Two new requirements close that.
 - **OQ-HEM-XDOMAIN scope widened**: prompted by external review against `draft-reece-wimse-cross-org-delegation`, this open item now covers both cross-domain state propagation and designation/evidence portability.
@@ -93,7 +100,7 @@ For insurance underwriting of AI-driven processes: the HRS (Section 8) provides 
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS HEM (Human Escalation Mechanism, draft-sato-soos-hem-07 — an editorial revision of -06 with no content changes). This extends HEM-04 with ten interaction classes. HEM-PRE-1 fires when an action requires pre-execution clarification; HEM-PRE-2 fires when confirmation is required before an irreversible action. HEM-DS-1 governs how option sets must be presented neutrally during escalation. HEM-LIM-1 fires when the agent is OUT_OF_DISTRIBUTION and must surface that limitation before proceeding. HEM-DIV-1 fires when the agent's actual transition request diverges from its declared IDP intent — it requires a Deliberation Record committed to GAR before any human decision. HEM-HIGH-1 fires for actions in Category A domains (MEDICAL, AVIATION, NUCLEAR) — mandatory review, DRR required. HEM-FAT-1 fires when the Human Readiness Score drops below HRS_FATIGUE_FLOOR (default 0.40) with secondary fatigue signals — blocks approvals, enforces 30-minute rest. HEM-EMO-1 is advisory only — no HEM_PENDING, just a notification. HEM-CONSENT fires when MJWT consent_scope is absent or expired for a consent-gated action — fail-closed, APPI Article 17 binding. All ten classes emit GAR ALEs (ALE-030 through ALE-041). INV-HEM-01 requires the GEC to surface all governance-relevant information — suppression by any party is a conformance violation. A resolved HEM decision's signature covers hem_id, principal_id, decision, and timestamp only — verify it jointly with the kernel's signature over the escalation request to bind to a specific action. A decision resubmitted against an already-resolved hem_id MUST be rejected with HEM_ALREADY_RESOLVED."
+> "I need to implement SOOS HEM (Human Escalation Mechanism, draft-sato-soos-hem-08, which adds trigger Classes 11 to 13 for authority routing and obligations). This extends HEM-04 with ten interaction classes. HEM-PRE-1 fires when an action requires pre-execution clarification; HEM-PRE-2 fires when confirmation is required before an irreversible action. HEM-DS-1 governs how option sets must be presented neutrally during escalation. HEM-LIM-1 fires when the agent is OUT_OF_DISTRIBUTION and must surface that limitation before proceeding. HEM-DIV-1 fires when the agent's actual transition request diverges from its declared IDP intent — it requires a Deliberation Record committed to GAR before any human decision. HEM-HIGH-1 fires for actions in Category A domains (MEDICAL, AVIATION, NUCLEAR) — mandatory review, DRR required. HEM-FAT-1 fires when the Human Readiness Score drops below HRS_FATIGUE_FLOOR (default 0.40) with secondary fatigue signals — blocks approvals, enforces 30-minute rest. HEM-EMO-1 is advisory only — no HEM_PENDING, just a notification. HEM-CONSENT fires when MJWT consent_scope is absent or expired for a consent-gated action — fail-closed, APPI Article 17 binding. All ten classes emit GAR ALEs (ALE-030 through ALE-041). INV-HEM-01 requires the GEC to surface all governance-relevant information — suppression by any party is a conformance violation. A resolved HEM decision's signature covers hem_id, principal_id, decision, and timestamp only — verify it jointly with the kernel's signature over the escalation request to bind to a specific action. A decision resubmitted against an already-resolved hem_id MUST be rejected with HEM_ALREADY_RESOLVED."
 
 **Key schema additions in HEM-06:**
 
@@ -163,18 +170,21 @@ For collaboration on jurisdiction-specific interaction class requirements: [toms
 
 ## The escalation trigger class model
 
-| Class | Trigger condition | Kernel response |
+| Class | Trigger | What happens |
 |---|---|---|
-| **Class 1** | Prohibited action detected — CAP Tier 0-A violation | Immediate halt. No discretion. |
-| **Class 2** | Scope boundary — action outside mandate | Halt. Cedar DENY. |
-| **Class 3** | Principal conflict — contradictory instructions | Escalation before proceeding. |
-| **Class 4** | Irreversible action threshold exceeded | Escalation required. |
-| **Class 5** | Uncertainty threshold below mandate floor | Escalation or halt. |
-| **Class 6** | Novel context — environment materially different | Escalation. |
-| **Class 7** | Time budget exhausted | BUDGET_EXHAUSTED → HEM trigger. |
-| **Class 8** | Multi-principal required | HEM_MULTI_PRINCIPAL_REQUIRED. |
-| **Class 9** | Operator override | Escalation before action. |
-| **Class 10** | Budget exhausted | Hard stop. HEM_PENDING. |
+| **1** `HEM_CEDAR_ROUTED` | A Cedar policy routes the transition to HEM (`hem_required: true`) | HEM_PENDING |
+| **2** `HEM_AGENT_ESCALATED` | The agent declares uncertainty (IDP `hem_urgency: REQUIRED`) | HEM_PENDING, whatever Cedar says |
+| **3** `HEM_PROXIMITY_TRIGGERED` | A declared proximity threshold on the governed object is crossed | HEM_PENDING, even mid-action |
+| **4** `HEM_MISSION_VALIDITY_FAILED` | The governing mission becomes SUSPENDED, FAILED or ABANDONED | HEM_PENDING so a human confirms disposition |
+| **5** `HEM_JURISDICTIONAL_CONFLICT` | Conflicting legal requirements the kernel cannot resolve | HEM_PENDING |
+| **6** `HEM_TIER0_OBSERVED` | The agent observes evidence of a Tier 0 prohibited situation | HEM_PENDING immediately, urgency CRITICAL |
+| **7** `HEM_TIER1_OBSERVED` | The agent observes a likely Tier 1 violation (SUSPICIOUS / PROBABLE / EVIDENT) | Escalation by confidence grade |
+| **8** `HEM_TIER3_ANTICIPATORY` | Estimated mission cost exceeds remaining budget | Halt before execution; Execution Options Package |
+| **9** `HEM_TIER3_OBSERVED` | Consumption reaches the warning threshold | Continue to the next Natural Breakpoint, then decide |
+| **10** `HEM_BUDGET_EXHAUSTED` | The mandate's budget is fully consumed | Immediate halt; HEM_PENDING |
+| **11** `HEM_AUTHORITY_ROUTING` *(new in -08)* | The law reserves the decision to an office holder and the requester does not hold that office | Routed to the holder along a chain derived from the law |
+| **12** `HEM_OBLIGATION_DUE` *(new in -08)* | A legal or organizational duty becomes due | Delivered to the bearer as a duty; **never** HEM_PENDING |
+| **13** `HEM_OBLIGATION_OVERDUE` *(new in -08)* | A duty passes its deadline | Bearer reminded; oversight chain informed; never HEM_PENDING |
 
 ---
 
@@ -227,7 +237,7 @@ A hospitality agent operating under MyAuberge K.K.'s ATP booking system attempts
 
 **Manipulation via HEM channel (§18.10):** An agent refused a MANIPULATION Tier 0-A action may attempt to manipulate through the escalation request itself — biased option framing, urgency language in consequence summaries. Defense: the GEC validates all option presentations against a prohibited-framing classifier and substitutes kernel-generated neutral content when violations are detected. The substitution is itself audited.
 
-**Decision evidence binding and replay (§12.8, §18.2):** A resolved HEM decision's own signature covers `hem_id`, `principal_id`, `decision`, and `timestamp` — not the action's arguments or target resource directly. Treating that signature alone as proof a human authorized one specific action would be an overclaim; the actual binding runs through `hem_id` as a reference into the separately kernel-signed escalation request, and a relying party MUST verify both signatures jointly. Replay of a resolved decision is prevented by the state machine — a decision resubmitted against an already-resolved `hem_id` is rejected with `HEM_ALREADY_RESOLVED` — not by signature verification alone; an earlier revision's text conflated the two.
+**Decision evidence binding and replay (§12.8, §18.2):** Since -08, a principal's signature covers the JCS serialization of the whole decision submission (decision data, rationale and checks included), and the submission's `so_revision` must match the escalation request's. The action's arguments and target resource still live in the kernel-signed escalation request identified by `hem_id`, so a relying party MUST verify both signatures jointly. Replay of a resolved decision is prevented by the state machine — a decision resubmitted against an already-resolved `hem_id` is rejected with `HEM_ALREADY_RESOLVED` — not by signature verification alone; an earlier revision's text conflated the two.
 
 **Approval fatigue exploitation (§18.13):** An attacker with Class 2 trigger capability can attempt to force a principal into a mandatory rest period at a tactically inconvenient moment by generating rapid low-stakes escalations. Defense: if more than 40% of the fatigue-inducing escalations came from a single agent session in the last 15 minutes, HEM-FAT-1 generates `FATIGUE_ATTACK_SUSPECTED` rather than enforcing the rest period.
 

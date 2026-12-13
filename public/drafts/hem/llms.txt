@@ -1,15 +1,32 @@
 # SOOS — Human Escalation Mechanism (HEM)
-# draft-sato-soos-hem-07
+# draft-sato-soos-hem-08
 # https://soosproject.ai/drafts/hem/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: 2026-09-05
 #
-# Note: -07 is an editorial-only revision over -06 (idnits formatting
-# nits — bracket-array notation, a state-diagram label — no content
-# changes). Everything in this file describes -06's normative content,
-# which -07 carries forward unchanged. References below to "HEM-06"
-# describe when specific content was introduced, per this document's
-# own versioning convention.
+# Note: -08 (13 December 2026) is the current version. References below to
+# "HEM-05"/"HEM-06" describe when specific content was introduced.
+#
+# What's new in -08:
+# - Class 11 HEM_AUTHORITY_ROUTING: a request for an action the law reserves
+#   to an office holder (Cedar annotation @cap_rrs_route_to(<office>)) is
+#   routed to that holder. The chain is derived from the law at routing time
+#   (Section 11.6): current holder via the Principal Registry, then
+#   substitution entries (incapacity | structural | conditional), then
+#   standing designations; never operator-configured. Timeout/exhaustion:
+#   Section 14.5.
+# - Classes 12 HEM_OBLIGATION_DUE and 13 HEM_OBLIGATION_OVERDUE: duties are
+#   duty instances bound to the bearer's office (states Section 4.3,
+#   decisions Section 12.9). A duty never blocks an agent and never enters
+#   HEM_PENDING (Section 13.5). Overdue informs the oversight chain.
+# - Non-blocking notices (Section 11.7); check records (Section 12.10,
+#   check_properties / checks); so_revision REQUIRED in escalation requests
+#   and decisions (HEM_REVISION_MISMATCH); principal signature covers the
+#   whole submission (JCS) rather than four fields.
+# - Security: substitution and designation abuse (18.15), duty flooding
+#   (18.16). Open: recording incapacity (17.7, OQ-HEM-INCAP).
+# - The trigger-class count is now thirteen (Classes 1-13); the ten
+#   interaction classes are a separate model.
 
 ---
 
@@ -103,7 +120,7 @@ Six Decision Types (APPROVE, APPROVE_WITH_CONSTRAINTS, REDIRECT, TERMINATE, DEFE
    HEM has always had six; HEM-04's own text miscounted this as five in two places (Section 8 intro and the Article 14 mapping table), invisible while -05 held Section 12 as a placeholder. Both corrected in -06. A seventh type, DENY (scoped to HEM-PRE-1/HEM-PRE-2 only), is tracked as SDB-HEM-02 in the reference implementation — pending confirmation of whether it should be a real decision type or folded into TERMINATE/REDIRECT.
 
 Joined verification for exact-action binding [NEW in -06]:
-   A principal's decision signature covers hem_id, principal_id, decision, and timestamp — not the action's arguments, target resource, or on-behalf-of principal. Those live in the HEM Escalation Request identified by hem_id, which carries its own kernel_signature. A party relying on a resolved decision as evidence a human authorized one SPECIFIC action MUST verify both signatures jointly. Verifying the principal's signature alone only establishes that the named principal approved an escalation with that hem_id, not which action it was for.
+   (CHANGED in -08) A principal's decision signature covers the JCS (RFC 8785) serialization of every field of the submission except the signature itself; in -06/-07 it covered only hem_id, principal_id, decision and timestamp. The GEC MUST reject a submission whose so_revision differs from the escalation request's (HEM_REVISION_MISMATCH). The action's arguments, target resource and on-behalf-of principal remain in the escalation request. Those live in the HEM Escalation Request identified by hem_id, which carries its own kernel_signature. A party relying on a resolved decision as evidence a human authorized one SPECIFIC action MUST verify both signatures jointly. Verifying the principal's signature alone only establishes that the named principal approved an escalation with that hem_id, not which action it was for.
 
 HEM_ALREADY_RESOLVED [NEW in -06]:
    A decision submission against a hem_id that is no longer HEM_PENDING (already HEM_RESOLVED, HEM_TIMEOUT, HEM_CHAIN_EXHAUSTED, or HEM_INACTIVE) MUST be rejected with this code, regardless of whether the resubmission is otherwise valid or identical to the decision that already resolved the event. Makes at-most-once reliance an explicit, testable MUST rather than an implied state-machine property, and corrects -04/-05 text that overstated what signature verification alone prevents (authenticity, not replay).
@@ -168,8 +185,10 @@ The following drafts depend on this draft:
 
 ## SECTION 8 — Datatracker Status
 
-Draft identifier: draft-sato-soos-hem-07 (editorial revision of -06)
-Current version: -07 (editorial nit-fix only; -06 shipped the baseline reconstruction + joined-verification and replay fixes)
+Draft identifier: draft-sato-soos-hem-08
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -08 (adds Classes 11-13, duty instances, non-blocking notices, check records, so_revision, whole-submission signature; -07 was editorial; -06 shipped the baseline reconstruction and the joined-verification and replay fixes)
 Status: Active Individual Submission, IETF Datatracker
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-hem/
 Draft page: https://soosproject.ai/drafts/hem
