@@ -1,5 +1,5 @@
 # SOOS — Distributed Governance Runtime (KEE-2/SOOS-DIST)
-# draft-sato-soos-dist-00
+# draft-sato-soos-dist-01 (Class B, self-published; not on the Datatracker)
 # https://soosproject.ai/drafts/kee2/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: 30 July 2026
@@ -114,13 +114,13 @@ Merkle DAG:
    soos.gar.anchor_gap_detected OTel event. Anchor gap >3x interval:
    MUST enter CEDAR_DENY-all mode.
 
-XPID Federation Certificate: [NEW in dist-00]
+ptxn_id Federation Certificate (named "XPID Federation Certificate" in dist-00; renamed in dist-01 because XPID is KIA's persistent per-agent identifier):
    A signed artifact enabling a remote cluster to verify a presented
-   XPID value. Contains: the XPID value, the ptxn_id of the
+   ptxn_id value. Contains: the ptxn_id value of the
    originating PEER transaction, the originating GEC's KIA attestation
    chain, and the originating GEC's signature over the tuple
-   (xpid, ptxn_id, verifying_cluster_id). A cluster MUST NOT accept
-   a raw XPID value without federation certificate verification.
+   (ptxn_id, verifying_cluster_id). A cluster MUST NOT accept
+   a raw ptxn_id value without federation certificate verification.
 
 ALE-DIST-01 through ALE-DIST-06: [NEW in dist-00]
    Catalog distribution event types added to the GAR ALE registry.
@@ -153,8 +153,8 @@ failure handling) that FROST does not specify.
 
 CAEP/SSF [RFC 9672]: KEE-1 P8 (revocation propagation) via CAEP/SSF
 applies within each KEE-2 kernel. KEE-2 Section 6 extends revocation
-propagation to cross-cluster XPID federation: a revoked GEC cannot
-produce valid XPID Federation Certificates.
+propagation to cross-cluster ptxn_id federation: a revoked GEC cannot
+produce valid ptxn_id Federation Certificates.
 
 Emerging AI governance frameworks: KEE-2 D4 Catalog Distribution Protocol is the
 technical mechanism by which AI governance frameworks achieve
@@ -180,7 +180,7 @@ This draft depends on:
 - KIA-03 (draft-sato-soos-kia-03) — FROST signing extended by D2
 - AEP-02 (draft-sato-soos-aep-02) — multi-agent sessions supported by D5
 - ACD-00 (draft-sato-soos-acd-00) — ACD session inheritance specified in D5
-- PEER-00 (draft-sato-soos-peer-00) — XPID model extended in Section 6
+- PEER (draft-sato-soos-peer-02) — per-handshake ptxn_id extended across clusters in Section 6
 
 No drafts in the current SOOS suite depend on KEE-2 (KEE-2 is a
 deployment compliance requirement, not a protocol extension). Drafts
@@ -192,13 +192,14 @@ kernel is KEE-1 or KEE-2 compliant.
 
 ## SECTION 6 — Vienna / Datatracker Status
 
-Draft identifier: draft-sato-soos-dist-00
-Session 1 status: Security Considerations (5 attack vectors) + §1-§3
-  complete. §4-§9, Appendix A worked example, and Privacy Considerations
-  to be authored in Session 2.
-Datatracker URL: https://datatracker.ietf.org/doc/draft-sato-soos-dist/
-Target: Post-Vienna submission (KEE-2 is ORDER 18, deferred from
-  pre-Vienna sprint per SOOS_UpgradeSprint_v19.md).
+Draft identifier: draft-sato-soos-dist-01
+Date: 18 August 2026 (expires 18 February 2027)
+Class: B (self-published at github.com/soosproject/soos-drafts; not
+  submitted to the Datatracker)
+Full text: https://github.com/soosproject/soos-drafts/blob/main/kee2/draft-sato-soos-dist-01.txt
+Status: -01 carries the full body for D1-D5 (Sections 4-9) in addition
+  to -00's Security Considerations; cross-cluster federation is for
+  ptxn_id.
 Register URL: https://soosproject.ai/drafts/kee2
 
 Open Issues:

@@ -1,7 +1,7 @@
 # Resource Governance Protocol (RGP)
 
 Layer 2 — Resource Declaration and Discovery
-**draft-sato-soos-rgp-01**
+**draft-sato-soos-rgp-02** · 7 September 2026
 [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-rgp/) · [SOOS Stack](/drafts/)
 
 ---
@@ -14,7 +14,11 @@ The design premise: resource assignment is a governance decision, not just a rou
 
 ---
 
-## What's new in RGP-01
+## What's new
+
+-02 is an editorial revision of -01 (KEE-1 citations made non-versioned); the content below is unchanged.
+
+## What was new in RGP-01
 
 **A new section closes a gap the suite had been quietly depending on without a mechanism.** DAM's Externally Ingested Artifact (EIA) class has always required ingestion to be validated against a resource's current RGP Trust Level and Governance Envelope — but until -01, no RGP section actually specified the request/response protocol at which that validation happens. §11, Resource Data Request, is that missing piece: the checkpoint where an agent submits a resource's raw response to the GEC, and the GEC's validation determines whether, and as what, that content becomes governed data.
 

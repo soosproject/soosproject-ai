@@ -1,5 +1,5 @@
 # SOOS — Cross-Principal Agent Communication (PEER)
-# draft-sato-soos-peer-00
+# draft-sato-soos-peer-02
 # https://soosproject.ai/drafts/peer/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: 2026-06-30
@@ -171,9 +171,9 @@ The following drafts depend on this draft (post-Vienna):
 
 ## SECTION 6 — Vienna / Datatracker Status
 
-Draft identifier:   draft-sato-soos-peer-00
-Submission:         July 11, 2026 (hard deadline, pre-Vienna)
-Version:            -00 (problem statement + architecture)
+Draft identifier:   draft-sato-soos-peer-02
+Submission:         September 7, 2026 (expires March 7, 2027)
+Version:            -02 (editorial: sibling citations; section structure unchanged since -00)
 Datatracker URL:    https://datatracker.ietf.org/doc/draft-sato-soos-peer/
 Web page:           https://soosproject.ai/drafts/peer
 llms.txt:           https://soosproject.ai/drafts/peer/llms.txt

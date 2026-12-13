@@ -1,7 +1,9 @@
 # The Distributed Governance Runtime (KEE-2/SOOS-DIST)
-Layer 0 — Execution Infrastructure (Distributed)
-**draft-sato-soos-dist-00**
-[Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-dist/) · [SOOS Stack](/drafts/)
+Layer 0 — Execution Infrastructure (Distributed) · Class B (self-published, not submitted to the Datatracker)
+**draft-sato-soos-dist-01** · 18 August 2026
+[Full text](https://github.com/soosproject/soos-drafts/blob/main/kee2/draft-sato-soos-dist-01.txt) · [SOOS Stack](/drafts/)
+
+**What's new in -01.** -00 led with its Security Considerations; -01 adds the full body for the five distributed properties. Cross-cluster federation (Section 6) now verifies **`ptxn_id`**, the per-handshake transaction identifier, through a **ptxn_id Federation Certificate**: earlier text called this value "XPID", which is KIA's name for the persistent per-agent identifier (renamed with KEE-1-02).
 
 ---
 
@@ -29,7 +31,7 @@ KEE-2 is the mechanism that makes machine-readable AI law work at scale. When a 
 
 **What to tell your coding assistant:**
 
-> "I am implementing a KEE-2-compliant SOOS Distributed Governance Runtime. KEE-2 extends KEE-1 [draft-sato-soos-kee-00] with five distributed properties. D1: Cedar cluster consensus via Raft/etcd with atomic Cedar Policy Set version transitions and a Cedar Evaluation Cache keyed by (action_type, context_hash, cap_profile_hash). D2: FROST threshold signing cluster with key ceremony, signer rotation, and quorum failure handling — threshold parameters MUST NOT be dynamically reduced. D3: Session Block GAR with Merkle DAG — one KIA threshold signature per block close, not per ALE; anchor interval ≤60s for government-tier; anchor gap >1.5x interval triggers soos.gar.anchor_gap_detected OTel event. D4: Catalog distribution protocol with 2-of-3 publisher key threshold validation, version monotone counter enforcement, and coordinated two-phase activation at effective_date. D5: ACD session inheritance for sub-agent delegation chains. XPID Cross-Cluster Federation requires XPID Federation Certificates — raw XPID values MUST NOT be accepted without GEC countersignature verification. Performance walls trigger D1–D5 compliance: W1 >1k Cedar eval/sec, W2 >100 KIA sign/sec, W3 >10k ALE/sec, W4 any shared-catalog fleet, W5 delegation chains >2 levels at scale."
+> "I am implementing a KEE-2-compliant SOOS Distributed Governance Runtime. KEE-2 extends KEE-1 [draft-sato-soos-kee-02] with five distributed properties. D1: Cedar cluster consensus via Raft/etcd with atomic Cedar Policy Set version transitions and a Cedar Evaluation Cache keyed by (action_type, context_hash, cap_profile_hash). D2: FROST threshold signing cluster with key ceremony, signer rotation, and quorum failure handling — threshold parameters MUST NOT be dynamically reduced. D3: Session Block GAR with Merkle DAG — one KIA threshold signature per block close, not per ALE; anchor interval ≤60s for government-tier; anchor gap >1.5x interval triggers soos.gar.anchor_gap_detected OTel event. D4: Catalog distribution protocol with 2-of-3 publisher key threshold validation, version monotone counter enforcement, and coordinated two-phase activation at effective_date. D5: ACD session inheritance for sub-agent delegation chains. XPID Cross-Cluster Federation requires XPID Federation Certificates — raw XPID values MUST NOT be accepted without GEC countersignature verification. Performance walls trigger D1–D5 compliance: W1 >1k Cedar eval/sec, W2 >100 KIA sign/sec, W3 >10k ALE/sec, W4 any shared-catalog fleet, W5 delegation chains >2 levels at scale."
 
 **Key schema fields:**
 
@@ -42,7 +44,7 @@ KEE-2 is the mechanism that makes machine-readable AI law work at scale. When a 
 | `anchor_interval_seconds` | integer | Configured Merkle DAG anchor interval (RECOMMENDED ≤60 for gov-tier) |
 | `effective_date` | string (ISO 8601) | Catalog update activation date; MUST NOT activate before this date |
 | `max_propagation_window_seconds` | integer | Maximum allowed catalog propagation delay for Tier 1 updates |
-| `xpid_federation_cert` | object | XPID Federation Certificate for cross-cluster XPID verification |
+| ptxn_id Federation Certificate | object | GEC-countersigned certificate for cross-cluster `ptxn_id` verification (Section 6) |
 
 ### Government and regulators
 
@@ -85,8 +87,8 @@ A Japan FIEA-regulated AI platform serving 50,000 concurrent agent sessions depl
 **National AI mandate activation — Japan**
 The Diet enacts a new AI prohibition effective 1 January. The national Catalog Authority (National Digital Authority + National Cybersecurity Authority + operator representative, 2-of-3 publisher key) publishes the updated CAP-RRS catalog via D4. Every kernel in every regulated operator's fleet validates the publisher key signature, acknowledges receipt in Phase 1, and activates atomically at midnight in Phase 2. At 12:01am, no agent in any fleet has executed the newly prohibited action. Auditors verify this from GAR records with Merkle inclusion proofs.
 
-**Disaster response multi-region cluster — MyAuberge / Ponyhouse Farm ATP**
-The ATP Foundation reference implementation deploys a three-region SOOS kernel cluster (Tokyo/Osaka/Nagoya) for disaster response coordination. The Master AI in Tokyo authorizes a Nagoya Local AI via a PEER transaction [draft-sato-soos-peer-00]. KEE-2 Section 6 (XPID Cross-Cluster Federation) governs how the Nagoya cluster verifies the XPID without having observed the PEER handshake. D5 (ACD Session Inheritance) allows the Local AI to act under the Master AI's delegation without a full ACD re-handshake on every resource request, reducing latency in time-critical disaster response operations.
+**Disaster response multi-region cluster (the draft's reference scenario)**
+A disaster response deployment runs a three-region SOOS kernel cluster (Tokyo/Osaka/Nagoya) for disaster response coordination. The Master AI in Tokyo authorizes a Nagoya Local AI via a PEER transaction [draft-sato-soos-peer-02]. KEE-2 Section 6 (ptxn_id Cross-Cluster Federation) governs how the Nagoya cluster verifies the `ptxn_id` without having observed the PEER handshake. D5 (ACD Session Inheritance) allows the Local AI to act under the Master AI's delegation without a full ACD re-handshake on every resource request, reducing latency in time-critical disaster response operations.
 
 ---
 
@@ -102,7 +104,7 @@ The ATP Foundation reference implementation deploys a three-region SOOS kernel c
 
 ## Security
 
-**Key security properties:** Cross-cluster XPID values MUST be verified via XPID Federation Certificates with GEC countersignatures. Merkle DAG anchor suppression detection is mandatory via independent watchdog. Catalog updates require 2-of-3 publisher key threshold before any kernel activates. FROST threshold parameters MUST NOT be dynamically reduced. Cross-region Cedar policy version divergence is bounded by the coordinated activation protocol and the cap_profile_hash routing requirement.
+**Key security properties:** Cross-cluster `ptxn_id` values MUST be verified via ptxn_id Federation Certificates with GEC countersignatures. Merkle DAG anchor suppression detection is mandatory via independent watchdog. Catalog updates require 2-of-3 publisher key threshold before any kernel activates. FROST threshold parameters MUST NOT be dynamically reduced. Cross-region Cedar policy version divergence is bounded by the coordinated activation protocol and the cap_profile_hash routing requirement.
 
 **Anchor suppression attack:** An adversary who suppresses Merkle DAG anchoring creates a window for undetectable GAR tampering. Defense: independent watchdog with separate anchor signing key; anchor gap >1.5x interval triggers soos.gar.anchor_gap_detected; gap >3x interval triggers CEDAR_DENY-all.
 
@@ -114,7 +116,7 @@ The ATP Foundation reference implementation deploys a three-region SOOS kernel c
 
 ## SOOS stack context
 
-KEE-2 sits at Layer 0 — Distributed Execution Infrastructure. It extends KEE-1 [draft-sato-soos-kee-00] with five distributed properties. It depends on: CAP-04, CAP-RRS-02, GAR-03, KIA-03, AEP-02, ACD-00, PEER-00. It is consumed by: all SOOS protocol layers when deployed at scale. Related drafts: [KEE-1](/drafts/kee) · [GAR](/drafts/gar) · [KIA](/drafts/kia) · [PEER](/drafts/peer) · [CAP-RRS](/drafts/cap-rrs).
+KEE-2 sits at Layer 0 — Distributed Execution Infrastructure. It extends KEE-1 [draft-sato-soos-kee-02] with five distributed properties. It depends on: CAP-04, CAP-RRS-02, GAR-03, KIA-03, AEP-02, ACD-00, PEER-00. It is consumed by: all SOOS protocol layers when deployed at scale. Related drafts: [KEE-1](/drafts/kee) · [GAR](/drafts/gar) · [KIA](/drafts/kia) · [PEER](/drafts/peer) · [CAP-RRS](/drafts/cap-rrs).
 
 ---
 

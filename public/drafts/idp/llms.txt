@@ -1,5 +1,5 @@
 # SOOS — Intent Declaration Primitive (IDP)
-# draft-sato-soos-idp-05
+# draft-sato-soos-idp-06
 # https://soosproject.ai/drafts/idp/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: July 2026
@@ -99,9 +99,10 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Vienna / Datatracker Status
 
-Draft identifier: draft-sato-soos-idp-05
-Submission date: July 2026 (target: July 11, 2026)
-Current version: -05
+Draft identifier: draft-sato-soos-idp-06
+Submission date: September 7, 2026
+Expires: March 7, 2027
+Current version: -06 (editorial revision of -05: array notation, sibling citations, line wrapping; normative content as -05)
 Status: Active Individual Submission, IETF Datatracker
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-idp/
 Draft page: https://soosproject.ai/drafts/idp

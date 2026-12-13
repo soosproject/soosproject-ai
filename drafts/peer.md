@@ -1,6 +1,8 @@
 # PEER — Cross-Principal Agent Communication
 Layer 6 — Cross-Principal Audit Correlation
-**draft-sato-soos-peer-00**
+**draft-sato-soos-peer-02** · Informational · 7 September 2026
+
+-02 is editorial (sibling citations updated); the section structure is unchanged since -00.
 [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-peer/) · [SOOS Stack](https://soosproject.ai)
 
 ---

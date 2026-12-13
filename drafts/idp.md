@@ -1,13 +1,17 @@
 # Intent Declaration Primitive
 
 Layer 2 — Session Foundation
-**draft-sato-soos-idp-05**
+**draft-sato-soos-idp-06** · 7 September 2026
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-idp/)
 See [SOOS Stack](/stack) implementation
 
 ---
 
-## What's new in IDP-05
+## What's new
+
+-06 is an editorial revision of -05 (array notation, sibling citations, line wrapping); the content below is unchanged.
+
+## What was new in IDP-05
 
 - **intake_endorsement operation (§4.6)** — a GEC service that processes a submitted EOD before session initiation and returns a GEC-signed Endorsed EOD. For Class 3 agents, an endorsed_eod_id in the IDP is now required. An IDP submitted in a Class 3 session without a valid Endorsed EOD is rejected. For Class 2 agents, endorsed_eod_id is recommended and its absence is logged.
 - **PD-EOD: Prompt-Derived EOD branch (§4.7)** — an EOD derived by the GEC from a natural-language prompt. Carries `derived: true`. Scope-bounding rule: the PD-EOD MUST NOT declare a target state outside the SO Type's state machine regardless of prompt content. HEM notification required before first external-system touch not covered by the prompt.
@@ -64,7 +68,7 @@ For GDPR DPIAs: The endorsed_eod_id in every IDP creates an unbroken chain from 
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS IDP-05 (draft-sato-soos-idp-05). Before any session begins (Class 3 required, Class 2 recommended), my agent must call the GEC's intake_endorsement operation with the EOD and principal credential. The GEC returns an Endorsed EOD with an endorsed_eod_id. Every IDP submitted during the session must carry this endorsed_eod_id. For natural-language-driven sessions, the GEC can derive a PD-EOD from the prompt (derived: true) — the scope-bounding rule applies; the PD-EOD cannot target states outside the SO Type's state machine. When my agent retries after DENY, the RETRY_CONTINUATION IDP's description must reference specific fields from the DENY enrichment response (the what_changed_guidance in the Enriched DENY Response tells me which ones). If I'm in PLAN_B_ACTIVE state, the IDP must carry plan_b_ref. If my agent's high-confidence declarations are frequently denied, CONFIDENCE_MISCALIBRATION_WARNING fires and the human principal is notified."
+> "I need to implement SOOS IDP (draft-sato-soos-idp-06; normative content as IDP-05). Before any session begins (Class 3 required, Class 2 recommended), my agent must call the GEC's intake_endorsement operation with the EOD and principal credential. The GEC returns an Endorsed EOD with an endorsed_eod_id. Every IDP submitted during the session must carry this endorsed_eod_id. For natural-language-driven sessions, the GEC can derive a PD-EOD from the prompt (derived: true) — the scope-bounding rule applies; the PD-EOD cannot target states outside the SO Type's state machine. When my agent retries after DENY, the RETRY_CONTINUATION IDP's description must reference specific fields from the DENY enrichment response (the what_changed_guidance in the Enriched DENY Response tells me which ones). If I'm in PLAN_B_ACTIVE state, the IDP must carry plan_b_ref. If my agent's high-confidence declarations are frequently denied, CONFIDENCE_MISCALIBRATION_WARNING fires and the human principal is notified."
 
 **Key schema fields:**
 

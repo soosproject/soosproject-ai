@@ -1,7 +1,9 @@
 # Kernel Execution Environment (KEE-1)
-Layer 0 — Execution Foundation
-**draft-sato-soos-kee-00**
-[Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-kee/) · [SOOS Stack](/stack)
+Layer 0 — Execution Foundation · Class B (self-published, not submitted to the Datatracker)
+**draft-sato-soos-kee-02** · 30 August 2026
+[Full text](https://github.com/soosproject/soos-drafts/blob/main/kee/draft-sato-soos-kee-02.txt) · [SOOS Stack](/stack)
+
+**What's new in -02.** The per-handshake identifier that Section 10 derives is renamed **`ptxn_id`**. It previously shared the name "XPID" with KIA's persistent per-agent identifier, although the two are computed differently and mean different things: KIA's XPID persists across sessions and can be checked against the Revocation Registry, while `ptxn_id` is a fresh value recomputed for each handshake (OQ-KEE-09, closed). KIA's XPID keeps its name. P1 is now described as Cedar cluster behaviour combined with kernel instance isolation.
 
 ---
 
@@ -27,9 +29,9 @@ Relevant WG engagements: RATS (GEC Manifest as RATS Evidence; L3 hardware attest
 
 ### App builders
 
-KEE-1 tells you exactly what to build. For the TypeScript SOOS SDK and Government Deployment Profile deployments, Section 9 (Linux Reference Implementation Profile) specifies every component: `cedar-policy` Rust crate for P1, TEE sidecar via Intel TDX/AMD SEV for P2, SQLite WAL for L1 GAR or PostgreSQL WAL for L2/L3, `opentelemetry-rust` at 100% sampling for P6, `uuid` Rust crate UUID-v5 for XPID derivation.
+KEE-1 tells you exactly what to build. For the TypeScript SOOS SDK and Government Deployment Profile deployments, Section 9 (Linux Reference Implementation Profile) specifies every component: `cedar-policy` Rust crate for P1, TEE sidecar via Intel TDX/AMD SEV for P2, SQLite WAL for L1 GAR or PostgreSQL WAL for L2/L3, `opentelemetry-rust` at 100% sampling for P6, `uuid` Rust crate UUID-v5 for `ptxn_id` derivation.
 
-The XPID derivation function (Section 10) is a complete normative API with TypeScript and Rust reference implementations: UUID-v5 over the concatenation of two KIA IDs, a timestamp, and two CSPRNG nonces. Side-effect-free, deterministic, no audit log entries.
+The `ptxn_id` derivation function (Section 10; called the XPID derivation function before -02) is a complete normative API with TypeScript and Rust reference implementations: UUID-v5 over the concatenation of two KIA IDs, a timestamp, and two CSPRNG nonces. Side-effect-free, deterministic, no audit log entries.
 
 Section 6 (Cedar Cluster Specification) tells you how to run a multi-node Cedar evaluation cluster with Raft/etcd: what quorum looks like, when to enter DENY-all mode, and how to do atomic policy hot-swap without an evaluation gap. Section 7 (FROST Signing Cluster) tells you the full key generation ceremony and signer rotation procedure.
 
@@ -49,7 +51,7 @@ The answer is in the eight properties. P5 (GEC Manifest Immutability) means the 
 
 **What to tell your coding assistant:**
 
-> "I am implementing the KEE-1 Kernel Execution Environment from draft-sato-soos-kee-00. KEE-1 defines eight mandatory properties for a SOOS kernel deployment. P1 (Cedar Policy Cluster): Cedar evaluation must be synchronous with agent authorization; policy updates must be atomic hot-swap via tokio::sync::RwLock; one Docker container per kernel instance for isolation. P2 (FROST Threshold Signing): FROST (2,3) default over Ed25519; each signer generates its own CSPRNG nonce per operation; MUST NOT pre-generate or cache nonces; threshold MUST NOT reduce below initial t. P3 (ACD Four-Check Sequence): before issuing an ACD Record, check (1) GEC Manifest currency per KIA-03 §5.4, (2) cedar_policy_hash computed freshly over active Cedar Policy Set, (3) KIA identity not revoked per KIA-03 §8, (4) agent XPID not revoked per KIA-03 §6.5. P4 (Catalog Authority): 2-of-3 publisher key on every CAP Profile update; each follower validates independently before Raft acknowledgement. P5 (GEC Manifest Immutability): SHA-256 hash-locked at init; recompute and verify at every access; mismatch → fail-closed. P6 (OTel Emission): soos.governance.* spans at 100% sampling at every Cedar eval, GAR write, HEM event, ACD handshake, and KIA signing. P7 (WAL Tamper Evidence): prev_span_hash on every ALE; Merkle root + KIA signature at Session Block close; block_id = OTel trace_id. P8 (Revocation Propagation): CAEP/SSF subscription; 30-second propagation timeout; CLEAN/PARTIAL/UNKNOWN completion states; fail-closed on uncertain revocation. XPID derivation: UUID-v5 over 'initiating_KIA_id|responding_KIA_id|initiated_at|initiating_nonce|responding_nonce' using SOOS Namespace UUID."
+> "I am implementing the KEE-1 Kernel Execution Environment from draft-sato-soos-kee-02. KEE-1 defines eight mandatory properties for a SOOS kernel deployment. P1 (Cedar Policy Cluster): Cedar evaluation must be synchronous with agent authorization; policy updates must be atomic hot-swap via tokio::sync::RwLock; one Docker container per kernel instance for isolation. P2 (FROST Threshold Signing): FROST (2,3) default over Ed25519; each signer generates its own CSPRNG nonce per operation; MUST NOT pre-generate or cache nonces; threshold MUST NOT reduce below initial t. P3 (ACD Four-Check Sequence): before issuing an ACD Record, check (1) GEC Manifest currency per KIA-03 §5.4, (2) cedar_policy_hash computed freshly over active Cedar Policy Set, (3) KIA identity not revoked per KIA-03 §8, (4) agent XPID not revoked per KIA-03 §6.5. P4 (Catalog Authority): 2-of-3 publisher key on every CAP Profile update; each follower validates independently before Raft acknowledgement. P5 (GEC Manifest Immutability): SHA-256 hash-locked at init; recompute and verify at every access; mismatch → fail-closed. P6 (OTel Emission): soos.governance.* spans at 100% sampling at every Cedar eval, GAR write, HEM event, ACD handshake, and KIA signing. P7 (WAL Tamper Evidence): prev_span_hash on every ALE; Merkle root + KIA signature at Session Block close; block_id = OTel trace_id. P8 (Revocation Propagation): CAEP/SSF subscription; 30-second propagation timeout; CLEAN/PARTIAL/UNKNOWN completion states; fail-closed on uncertain revocation. ptxn_id derivation (Section 10; formerly called XPID): UUID-v5 over 'initiating_KIA_id|responding_KIA_id|initiated_at|initiating_nonce|responding_nonce' using SOOS Namespace UUID."
 
 **Key implementation components:**
 
@@ -58,7 +60,7 @@ The answer is in the eight properties. P5 (GEC Manifest Immutability) means the 
 | Cedar evaluation | `cedar-policy` | P1 |
 | Async runtime | `tokio` | P1, P6 |
 | FROST signing | `frost-ed25519` | P2 |
-| UUID-v5 / XPID | `uuid` (v5 feature) | §10 |
+| UUID-v5 / `ptxn_id` | `uuid` (v5 feature) | §10 |
 | GAR storage (L1) | `rusqlite` (WAL mode) | P7 |
 | GAR storage (L2+) | `tokio-postgres` | P7 |
 | OTel emission | `opentelemetry` | P6 |
@@ -149,7 +151,7 @@ A SOOS-governed disaster response AI deploys on government cloud infrastructure 
 A financial firm deploying SOOS-governed trading agents uses FROST (2,3) with three Intel TDX sidecar signers on physically separate hosts (P2). Each signer generates its own CSPRNG nonce per signing operation; nonces are never pre-generated or cached. When one signer node goes offline for maintenance, the remaining two continue producing valid KIA signatures. When the node returns, it rejoins without a new key generation ceremony. The FSA compliance team verifies the FROST configuration in the GEC Manifest (`"frost:t-of-n:2-3"`) and confirms from the ACD Record four-check output that all four checks passed for each API access during the inspection period.
 
 **Developer PoC — single-node L1 deployment**
-A developer at a Japanese enterprise AI company runs the full SOOS kernel on her development laptop: one Docker container per kernel instance (P1), `cedar-policy` Rust crate in-process (P1), OS keystore for KIA key (L1 acceptable), SQLite WAL for GAR writes (P7), NTP via systemd-timesyncd (P3 Check 1), and UUID-v5 XPID derivation via `uuid` npm package (§10). The L1 deployment is fully KEE-1 conformant for development purposes. Her ACD Records declare `conformance_level: "KEE1-L1"` so regulated resource providers can reject them — by design, before she moves to L2 for production.
+A developer at a Japanese enterprise AI company runs the full SOOS kernel on her development laptop: one Docker container per kernel instance (P1), `cedar-policy` Rust crate in-process (P1), OS keystore for KIA key (L1 acceptable), SQLite WAL for GAR writes (P7), NTP via systemd-timesyncd (P3 Check 1), and UUID-v5 `ptxn_id` derivation via `uuid` npm package (§10). The L1 deployment is fully KEE-1 conformant for development purposes. Her ACD Records declare `conformance_level: "KEE1-L1"` so regulated resource providers can reject them — by design, before she moves to L2 for production.
 
 ---
 

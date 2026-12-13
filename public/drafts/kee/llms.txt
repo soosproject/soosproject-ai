@@ -1,5 +1,5 @@
 # SOOS — Kernel Execution Environment (KEE-1)
-# draft-sato-soos-kee-00
+# draft-sato-soos-kee-02 (Class B, self-published; not on the Datatracker)
 # https://soosproject.ai/drafts/kee/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: 13 July 2026
@@ -67,8 +67,9 @@ L1 (Software): OS keystore, Docker isolation, SQLite WAL, NTP. Acceptable for de
 **Government Deployment Profile (§8):**
 Jurisdiction-neutral normative configuration profile for national government AI governance deployments. Requires L3. Three publisher key holder roles: National Digital Authority, National Cybersecurity Authority, operator (specific holders designated by deploying government authority). Statute reference URIs: machine-verifiable URIs resolving to canonical statutory text (Section 8.3); Japan e-Gov URI scheme cited as conformant example. Personal data protection enforcement chain: purpose limitation, data minimization, third-party provision, GAR minimum field set (Section 8.4). Cloud deployment: compatible with AWS Nitro Enclaves/CloudHSM, Google Confidential Computing, Azure Confidential Computing (Section 8.5). No specific national program is assumed by this profile — national configuration is established by the deploying government authority.
 
-**XPID Derivation Function:**
-`derive_xpid(initiating_KIA_id, responding_KIA_id, initiated_at, initiating_nonce, responding_nonce) → UUID-v5`. Namespace: SOOS Namespace UUID (IANA-assigned; pending pre-submission). Name: UTF-8 of `initiating_KIA_id|responding_KIA_id|initiated_at|initiating_nonce|responding_nonce`. MUST be deterministic and side-effect-free. Both nonces MUST be CSPRNG-generated immediately before the call. Sub-agent XPIDs use a different derivation (KIA-03 §6.2), not this function.
+**ptxn_id Derivation Function (Section 10; renamed from "XPID" in -02, OQ-KEE-09 closed):**
+The output is a fresh per-handshake transaction identifier, distinct from KIA's persistent per-agent XPID, which keeps its name. It MUST NOT be used to derive KIA XPIDs for sub-agents.
+`derive_ptxn_id(initiating_KIA_id, responding_KIA_id, initiated_at, initiating_nonce, responding_nonce) → UUID-v5`. Namespace: SOOS Namespace UUID (IANA-assigned; pending pre-submission). Name: UTF-8 of `initiating_KIA_id|responding_KIA_id|initiated_at|initiating_nonce|responding_nonce`. MUST be deterministic and side-effect-free. Both nonces MUST be CSPRNG-generated immediately before the call. Sub-agent XPIDs use a different derivation (KIA-03 §6.2), not this function.
 
 **2-of-3 Publisher Key:**
 Threshold signature requirement on CAP Profile updates: valid update requires signatures from at least 2 of 3 configured publisher key holders. Validation at Raft leader AND at each follower independently before Raft acknowledgement. Key holder roles: National Digital Authority (national digital governance), National Cybersecurity Authority (national cybersecurity), operator (deploying organization). Specific holders designated by the deploying government authority per Section 8.2.
@@ -119,9 +120,11 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Vienna / Datatracker Status
 
-Draft identifier: draft-sato-soos-kee-00
-Submission date: 13 July 2026 (pre-Vienna)
-Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-kee/
+Draft identifier: draft-sato-soos-kee-02
+Date: 30 August 2026 (expires 28 February 2027)
+Class: B (self-published at github.com/soosproject/soos-drafts; not submitted to the Datatracker)
+Full text: https://github.com/soosproject/soos-drafts/blob/main/kee/draft-sato-soos-kee-02.txt
+Changes: -02 renames the Section 10 derivation output from XPID to ptxn_id; P1 described as Cedar cluster behaviour combined with kernel instance isolation.
 soosproject.ai page: https://soosproject.ai/drafts/kee
 llms.txt canonical path: https://soosproject.ai/drafts/kee/llms.txt
 
@@ -129,7 +132,7 @@ Draft stats: 2,462 lines / 114KB. Three sessions (Session 1: §1–§3 + Securit
 
 Vienna WG engagement targets:
 - RATS: GEC Manifest as RATS Evidence (KIA-03 §11); L3 hardware attestation chain as RATS Endorsement/Attestation Result chain; KEE-1 P3 four-check sequence as structured attestation verification procedure
-- WIMSE: FROST (2,3) threshold signing cluster as workload identity HA pattern; XPID derivation as cross-principal correlation primitive for workload-to-workload governance
+- WIMSE: FROST (2,3) threshold signing cluster as workload identity HA pattern; ptxn_id derivation as a per-handshake cross-principal correlation primitive for workload-to-workload governance
 - SCITT: P7 WAL Tamper Evidence as SCITT-compatible append-only evidence model; Merkle inclusion proofs for regulatory audit queries
 
 Japan government track significance:

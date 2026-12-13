@@ -1,5 +1,5 @@
 # SOOS — Resource Governance Protocol (RGP)
-# draft-sato-soos-rgp-01
+# draft-sato-soos-rgp-02
 # https://soosproject.ai/drafts/rgp/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 4, 2026
@@ -90,7 +90,7 @@ Activity Travel Protocol (ATP) Layer 2: ATP Capability Declarations are the appl
 
 ## SECTION 5 — Normative SOOS Cross-References
 
-Versions below are those cited by RGP-01 as of its submission.
+Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
    SOV (draft-sato-soos-sov-03) -- Resource Map SO is a Sovereign Object instance; output_da_type uses the SO Type Registry
@@ -112,10 +112,11 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-rgp-01
-Submission date: September 4, 2026
+Draft identifier: draft-sato-soos-rgp-02
+Submission date: September 7, 2026
+Expires: March 7, 2027
 Expires: March 4, 2027
-Current version: -01
+Current version: -02 (editorial revision of -01: KEE-1 citations made non-versioned; normative content as -01)
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-rgp/
