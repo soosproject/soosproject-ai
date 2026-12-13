@@ -1,216 +1,157 @@
 # Japan e-LAWS LRI Profile for CAP-RRS
-Informational Profile — Japan Jurisdiction
-**draft-sato-soos-cap-rrs-jp-00**
-[Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-jp/) ·
-[SOOS Stack](https://soosproject.ai) ·
-[CAP-RRS (base specification)](https://soosproject.ai/drafts/cap-rrs)
+
+Informational Profile — Japan Jurisdiction · Class B (self-published, not submitted to the Datatracker)
+**draft-sato-soos-cap-rrs-jp-01** · 25 October 2026
+[Full text](https://github.com/soosproject/soos-drafts/blob/main/cap-rrs-jp/draft-sato-soos-cap-rrs-jp-01.txt) ·
+[CAP-RRS (base specification)](/drafts/cap-rrs) ·
+Cited by [CAP-RRS-04](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/) and [CAP-RRS-OP-00](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/)
 
 ---
 
 ## The problem
 
-Japan's e-LAWS database has made statutory text machine-readable.
-The Digital Agency's XML schema gives every Article, Paragraph, and Item a
-stable XPath address. The law can be retrieved. It cannot yet be enforced.
+Japan's law data (e-LAWS, published through e-Gov) is already machine-structured.
+Every Article, Paragraph and Item has a stable address in the XML, and the
+e-Gov Law API (Version 2) serves the text and its amendment history. The law
+can be retrieved. It cannot yet be enforced: the schema records structure, not
+meaning. A provision that gives a mayor the power to order evacuation is a
+string inside a `<Sentence>` element, indistinguishable from a definition or a
+transitional rule.
 
-The CAP-RRS Regulation Record Specification defines the bridge: a structured
-intermediate form between statutory text and the Cedar policy that a governed
-AI agent evaluates before every action. The Law Reference Interface (LRI)
-links each Cedar policy back to the statute it encodes and the authority that
-certified the encoding.
+CAP-RRS defines the bridge: the Regulation Record, a structured form between
+legal text and the Cedar policy a governed AI agent evaluates before it acts,
+and the Law Reference Interface (LRI), which links each record to the provision
+it encodes and to the authority that certified the encoding.
 
-This document specifies how that generic mechanism is applied in Japan:
-which e-LAWS fields bind to which LRI fields, which authority endorses which
-type of statute, and what happens — automatically — when a statute is amended
-or an interpretive ruling supersedes the basis on which a Cedar policy was
-certified.
+This profile says how that generic mechanism applies in Japan: which e-LAWS
+fields bind to which LRI fields, how provisions are addressed, which authority
+endorses which tier of law, and what happens when a statute is amended or its
+interpretation changes.
 
-**The positioning:**
 > 法令のAXが作るのは「読める法律」です。SOOSが作るのは「守られる法律」です。
 >
 > Law AX creates laws that can be read. SOOS creates laws that are enforced.
 
 ---
 
+## What's new in -01
+
+-01 corrects several errors in -00 and aligns the profile with CAP-RRS-04.
+
+**Corrections**
+- **Law IDs.** Basic Act on Disaster Control Measures `336AC0000000223`; APPI `415AC0000000057`; Disaster Relief Act `322AC0000000118`; Act on Support for Reconstructing Livelihoods of Disaster Victims `410AC0100000066`. The -00 values were wrong. Law IDs MUST now come from the e-Gov Law API, never from a heuristic or a language model.
+- **XPath.** Articles are addressed with a descendant step (`MainProvision//Article[@Num='N']`), because chapter nesting changes on amendment. Branch-numbered articles use an underscore: Article 49-11 is `@Num='49_11'`. The -00 form addressed a different provision.
+- **version_identifier** is the PromulgationDate (公布日) of the latest amendment, not the enforcement date. Enforcement dates, including staged ones, go in `enforcement_schedule`, so a record is suspended when an amendment takes effect, not when it is promulgated.
+- **APPI numbering** follows the 2021 amendment (Article 20, formerly 17; Article 27, formerly 23).
+- **Endorsers.** Acts and Cabinet Orders are endorsed by the administering ministry (所管府省), not the Cabinet Legislation Bureau. The Bureau examines legislation; it does not administer it. It remains required for elevated cases.
+- **Register sharing.** The -00 framing of municipal register sharing under APPI business-operator rules is withdrawn: a municipality acts as a public body (JP-OQ-05).
+- **Article 49-11.** Paragraphs 2 and 3 were described in reverse in -00. Individual evacuation plans are Article 49-15, not 49-13.
+
+**New**
+- Regulator verification of design intent (§7.3): the endorsing ministry runs verification scenarios against the compiled policy before it signs.
+- Office identifiers (§4.7) and delegation binding to Cabinet Orders, ordinances and local ordinances (§4.8).
+- Local disaster management plans as sources for operation-procedure records (§9, informative), feeding [CAP-RRS-OP](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/).
+- Sentence patterns and temporal terms that signal each rule type in Japanese statutes (Appendix C, informative).
+- Four worked examples, including grants of authority in the disaster domain.
+- Open issues JP-OQ-05 to JP-OQ-15; JP-OQ-09 to JP-OQ-12 resolved by CAP-RRS-04.
+
+**Version note.** The -01 text names its parent as `draft-sato-soos-cap-rrs-07`, the working number of what was published on 13 December 2026 as **CAP-RRS-04**. The section numbers it cites match CAP-RRS-04.
+
+---
+
 ## Messages to key audiences
 
-### IETF Working Groups
+### IETF participants
 
-This is an informational LRI profile document for draft-sato-soos-cap-rrs-02
-Section 9. It specifies no new normative mechanisms; all MUST/MUST NOT
-requirements are inherited from CAP-RRS-02. The profile's contribution is:
-
-(1) A concrete instantiation of the LRI generic model for a real, published
-statutory database (e-LAWS, Japan Ministry of Internal Affairs /
-Digital Agency). The XPath addressing conventions in Section 4.2 demonstrate
-that the LRI abstract fields (`law_id`, `article_ref`, `version_identifier`,
-`amendment_detection_endpoint`) have unambiguous bindings in Japan's actual
-legal infrastructure.
-
-(2) Three APPI Chapter IV worked examples (Section 6) providing the first
-published mapping from Japanese personal information law to CAP-RRS Regulation
-Records.
-
-(3) A Japan-specific treatment of `INTERPRETATION_SUPERSEDED` (Section 8)
-covering four interpretive instrument categories unique to Japan's legal
-system: Cabinet Orders, 解釈指針, 内閣法制局意見, and court judgments.
-
-(4) The `resolution_basis` field applied to real statutory conflict cases
-(OQ-BOSAI-001 §49の11 internal contradiction; OQ-BOSAI-002 dual command
-authority) arising from 防災 law analysis.
-
-Open profile questions (JP-OQ-01 through JP-OQ-04) require engagement with
-the Digital Agency, 内閣法制局, and 全国知事会. Parallel informational
-profiles for EU (ELI binding) and US (USLM binding) are anticipated post-Vienna.
+This is an informational LRI profile of CAP-RRS Section 9. It defines no new
+protocol mechanism; every normative requirement (the five LRI requirements,
+the Statute-Primacy Rule, the Operational Requirements) is inherited. Its
+contribution is a concrete binding of the abstract LRI fields to a real,
+published statutory database, with XPath conventions that resolve against the
+actual XML, and a worked treatment of grants of authority, internal conflicts
+and consent asymmetries. Parallel profiles for other legal systems (for
+example ELI in the EU, USLM in the US) would follow the same pattern.
 
 ### App builders
 
-If you are building an AI agent governed by Japanese law, this document
-specifies how to construct the `authority_source` block in your Regulation
-Records.
+If you are building an agent that must follow Japanese law, this profile tells
+you how to fill the `authority_source` block of a Regulation Record:
 
-The three essential lookups before authoring any Japan-jurisdiction Regulation
-Record:
+1. **Law ID (法令ID).** Query the e-Gov Law API and confirm the returned title and law number. Never construct the ID from the law number.
+2. **article_ref.** Use the descendant XPath form with Arabic numerals and underscores for branch numbers.
+3. **Endorser.** Look up the law tier in the endorsement table below.
 
-1. **法令ID**: query `https://laws.e-gov.go.jp/api/2/lawdata/{law_id}` and
-   confirm the law name matches your statute.
-2. **article_ref XPath**: use Arabic numerals in @Num attributes
-   (Article '17', not '十七'). The XPath must resolve against
-   XMLSchemaForJapaneseLaw_v3.xsd.
-3. **Designated endorser**: consult the LawType-to-endorser table in Section 5.
-   Acts and Cabinet Orders → 内閣法制局.
-   Ministerial Ordinances → the responsible ministry's legal unit.
-
-For disaster response use cases (防災), note that §49の11 internal conflicts
-require `resolution_basis: "internal_conflict_resolution"` and elevated
-内閣法制局 endorsement, not just the standard statute endorser.
-
-The C-Law-ed Code system automates Steps 1–3 and generates the LRI block.
-Field `interpretation_endpoint` is auto-populated from the provisional SOOS
-registry at `https://clawed.soosproject.com/jp/interpretations/{law_id}/`.
+A record using the profile carries `"profile": "https://laws.e-gov.go.jp/lri/v1"`.
+A system not configured for the Japan profile MUST reject such a record.
 
 ### Regulators and policy teams
 
-This document answers the question the AI臨調 ディスカッションペーパー
-(Themes 21 and 22) identifies but does not resolve:
+The question this profile answers is: who decides that a piece of code
+correctly represents a provision? The answer here is the ministry that
+designed and administers it. Before endorsing a record, the ministry runs a set
+of concrete scenarios (who acts, what they do, in what situation, and the
+intended outcome: permit, deny or route to a human) against the compiled
+policy, and signs only if every scenario produces the intended outcome. The
+scenarios travel with the record and the endorsement covers them.
 
-> 「自然言語の法文をコードへ変換する際の解釈確定権限の所在」
-> — Who has the authority to determine which code interpretation is authoritative?
+When an interpretation changes, through a Cabinet Order, interpretive guidance,
+a Cabinet Legislation Bureau opinion or a court judgment, the affected policy
+is suspended and routed for re-endorsement. Actions taken before the change
+keep, in their GAR audit record, the endorsement that was valid at the time.
+Whether that safe harbor has legal effect is a matter for Japanese law.
 
-The LRI `endorsement` block is the answer: the authority that signs the
-`endorsement_claim` JWT is the authority whose interpretation governs.
-For Acts and Cabinet Orders, that is 内閣法制局. For Ministerial Ordinances,
-the responsible ministry. The signed JWT is an immutable, machine-verifiable
-record of that authority's certification.
-
-When an interpretation changes — through a Cabinet Order, 解釈指針, or court
-judgment — the Cedar policy **automatically lapses** and no governed AI agent
-may act under the affected provision without re-endorsement. The GAR audit
-record of any prior action carries the `endorsed_at` timestamp and the
-then-current `resolution_basis`, constituting the machine-native 信頼保護
-(trust protection) instrument for that action.
-
-This directly addresses Theme 22: 「解釈変更時の遡及効と信頼保護の規律」.
+The profile is designed to use e-LAWS and the e-Gov Law API as they are. Its
+proposed catalog location (e-Gov, alongside the Law API) and the use of the
+e-Gov domain for the profile URI would require the Digital Agency's agreement
+(JP-OQ-08); until then, the SOOS project runs a provisional catalog whose
+records are marked as not endorsed by any authority.
 
 ### Agentic AI and coding assistants
 
-> You are constructing a Japan-jurisdiction CAP-RRS Regulation Record using
-> the e-LAWS LRI profile (profile URI: https://laws.e-gov.go.jp/lri/v1).
-> Complete the `authority_source` block using the following bindings:
-> `law_id` = e-LAWS 法令ID (15-char alphanumeric);
-> `article_ref` = XPath 1.0 expression against XMLSchemaForJapaneseLaw_v3.xsd
-> using @Num with Arabic numerals;
-> `version_identifier` = ISO8601 date of most recent amendment EnforcementDate
-> from e-LAWS API v2;
-> `amendment_detection_endpoint` = https://laws.e-gov.go.jp/api/2/updatelawlists/{date};
-> `interpretation_endpoint` = https://clawed.soosproject.com/jp/interpretations/{law_id}/{article_ref};
-> `authority_id` from the LawType-to-endorser table in Section 5.1;
-> `resolution_basis` from: statute_clear | interpretive_ruling |
-> internal_conflict_resolution | cross_statute_coordination.
-> If resolution_basis is internal_conflict_resolution, authority_id MUST be
-> https://www.clb.go.jp/authority regardless of LawType.
+> You are constructing a Japan-jurisdiction CAP-RRS Regulation Record using the
+> e-LAWS LRI profile (`https://laws.e-gov.go.jp/lri/v1`). Obtain `law_id` from
+> the e-Gov Law API and confirm the title; never generate it. `article_ref` is
+> an XPath 1.0 expression using the descendant form
+> `/Law/LawBody/MainProvision//Article[@Num='N']/Paragraph[@Num='M']`, Arabic
+> numerals, and underscores for branch numbers (`'49_11'`). `version_identifier`
+> is the PromulgationDate of the latest amendment; enforcement dates go in
+> `enforcement_schedule`. Choose `resolution_basis` from `statute_clear`,
+> `interpretive_ruling`, `internal_conflict_resolution`,
+> `cross_statute_coordination`. If it is `internal_conflict_resolution`, the
+> endorsement MUST include the Cabinet Legislation Bureau. Any field you propose
+> MUST be logged as machine-proposed and reviewed by a person before endorsement.
 
-Key XPath patterns:
-
-| Legal unit | XPath |
+| Legal unit | XPath (descendant form) |
 |---|---|
-| Article N | `/Law/LawBody/MainProvision/Article[@Num='N']` |
-| Article N, Paragraph M | `.../Article[@Num='N']/Paragraph[@Num='M']` |
-| Chapter C, Article N | `.../Chapter[@Num='C']/Article[@Num='N']` |
-| Supplementary Provision | `/Law/LawBody/SupplProvision/Article[@Num='N']` |
+| Article N | `/Law/LawBody/MainProvision//Article[@Num='N']` |
+| Paragraph M | `…//Article[@Num='N']/Paragraph[@Num='M']` |
+| Item K | `…/Paragraph[@Num='M']/Item[@Num='K']` |
+| Branch-numbered article 49-11 | `…//Article[@Num='49_11']` |
+| Original supplementary provisions | `/Law/LawBody/SupplProvision[not(@AmendLawNum)]/Article[@Num='N']` |
 
-**Critical**: @Num ALWAYS uses Arabic numerals. `@Num='17'` not `@Num='十七'`.
-
-`resolution_basis` vocabulary:
-
-| Value | Meaning | Required authority |
-|---|---|---|
-| `statute_clear` | Clear statutory provision | Designated per LawType table |
-| `interpretive_ruling` | External interpretive instrument | Designated + `resolution_instrument_id` |
-| `internal_conflict_resolution` | Conflict within a statute | 内閣法制局 (elevated, always) |
-| `cross_statute_coordination` | Cross-statute coordination rule | Co-endorsement required |
-
-### Government and regulators
-
-This document specifies the technical binding layer that connects Japan's
-existing legal infrastructure (e-LAWS, 法令API v2, XMLSchemaForJapaneseLaw v3)
-to the SOOS enforcement layer — without requiring changes to the Digital Agency's
-systems.
-
-The integration architecture:
-
-```
-e-LAWS (デジタル庁)         CAP-RRS LRI Profile (this document)
-─────────────────────────────────────────────────────────────────
-法令ID          →       law_id
-XMLSchema v3 XPath  →   article_ref
-最終改正施行日    →   version_identifier
-updatelawlists API  →   amendment_detection_endpoint
-(future) 解釈API   →   interpretation_endpoint
-```
-
-The Digital Agency acts as catalog authority for Japan-jurisdiction Regulation
-Records: operating the Constitutional Mandate Registry (CMR) instance,
-maintaining the endorsement authority registry, and publishing update
-notifications when records are added or versioned.
-
-IPA (情報処理推進機構) acts as co-endorser for technology-layer compliance
-records — certifying that the Cedar policy correctly implements the legal
-obligation at the AI agent runtime layer.
-
-**For the 防災庁 track**: this document establishes the endorsement model for
-disaster response AI governance before 防災庁 begins operations in autumn 2026.
-The dual command authority case (防災庁 + 都道府県知事 co-endorsement) and the
-§49の11 internal conflict case are documented in Appendix B.
-
-Japan LRI profile registration in the CAP-RRS IANA registry:
-`https://laws.e-gov.go.jp/lri/v1`
-
-Founding Period participation and Digital Agency coordination inquiries:
-tomsato@myauberge.jp
+Paragraph 1 is present as `Paragraph[@Num='1']` even where the printed text does not number it.
 
 ---
 
 ## Core technology
 
-**Problem:** Japan's e-LAWS XML schema makes statutory provisions addressable
-but does not define which provisions prohibit or permit AI agent actions, or
-who certifies that a Cedar policy correctly encodes a provision.
+**Problem:** e-LAWS makes provisions addressable, but nothing says which
+provisions constrain an agent's action, or who certifies that a policy encodes
+a provision correctly.
 
-**Mechanism:** The Japan LRI profile binds the generic LRI fields (from
-CAP-RRS §9) to e-LAWS API v2 fields, specifying XPath addressing and
-the endorsement authority table that maps each LawType to its designated
-certifying authority.
+**Mechanism:** the profile binds the LRI fields to e-LAWS: `law_id` (Law ID from
+the API), `article_ref` (XPath), `version_identifier` (promulgation date),
+`amendment_detection_endpoint` (the e-Gov Law API update list), a provisional
+`interpretation_endpoint` for interpretive instruments, and `retrieved_at`. It
+adds an endorsement table, office identifiers for grants of authority, and a
+binding for delegations to subordinate instruments.
 
-**Output:** A Regulation Record with a fully-populated `authority_source`
-block — including a signed endorsement JWT from the designated authority —
-that the Constitutional Mandate Registry accepts and the GEC can compile
-to an active Cedar policy.
+**Output:** a Regulation Record with a complete `authority_source` block and a
+signed endorsement that a GEC can compile to an active Cedar policy.
 
-**Who verifies it:** The GAR audit record carries the `endorsed_at` timestamp
-and `resolution_basis` for every agent action governed by the Cedar policy.
-Regulators, auditors, and courts can verify — from the immutable GAR record —
-which version of which statutory provision governed an action at which moment.
+**Who verifies it:** every governed action's GAR record carries the endorsement
+and `resolution_basis` in force at the time, so anyone can check which version
+of which provision governed it.
 
 ---
 
@@ -218,160 +159,151 @@ which version of which statutory provision governed an action at which moment.
 
 | Law tier | e-LAWS LawType | Designated endorser |
 |---|---|---|
-| Constitution | Constitution | 内閣法制局 |
-| Act (法律) | Act | 内閣法制局 |
-| Cabinet Order (政令) | CabinetOrder | 内閣法制局 |
-| Ministerial Ordinance (省令) | MinisterialOrdinance | 所管省庁 法令担当部局 |
-| Prefecture Ordinance (条例) | Misc | 都道府県 法務・法制担当部局 |
-| Municipal Rule (規則) | Misc | 市区町村法務担当 + prefecture co-endorsement |
+| Constitution | Constitution | Cabinet Legislation Bureau (内閣法制局) |
+| Act (法律) | Act | Administering ministry (所管府省) |
+| Cabinet Order (政令) | CabinetOrder | Administering ministry |
+| Ministerial Ordinance (省令) | MinisterialOrdinance | Ministry legal unit |
+| Prefectural ordinance (条例) | not in e-LAWS | Prefectural legal affairs unit |
+| Municipal ordinance or rule | not in e-LAWS | Municipal legal unit, prefectural co-endorsement (JP-OQ-01) |
 
-**Elevated authority rule**: when `resolution_basis` is
-`internal_conflict_resolution`, 内閣法制局 endorsement is required regardless
-of LawType. Resolving a conflict *within* a statute is a constitutional act;
-only 内閣法制局 may certify it.
+**Elevated cases.** `internal_conflict_resolution` (resolving a conflict within
+one statute) requires the Cabinet Legislation Bureau as endorser or co-endorser.
+`cross_statute_coordination` requires co-endorsement by the administering
+ministry of every statute in scope, with quorum "all", and every co-endorser's
+signature must be verified before the record is active. The Information-technology
+Promotion Agency (IPA) may co-endorse records whose obligations need technical
+implementation, certifying that the compiled policy enforces them.
+
+Local ordinances are not in e-LAWS, so a sub-profile for them is future work.
+Mapping every law to its administering ministry needs data the e-Gov Law API
+does not yet provide (JP-OQ-15).
 
 ---
 
-## APPI Chapter IV: three worked examples
+## Worked examples
 
-**APPI Article 17(1) — Prohibition on improper acquisition**
-The simplest case: a clear prohibition (`resolution_basis: statute_clear`).
-`law_id`: 325AC0000000089. `article_ref`: `/Law/LawBody/MainProvision/
-Chapter[@Num='4']/Article[@Num='17']/Paragraph[@Num='1']`.
-Endorsed by 内閣法制局 (Act-level provision). Active after endorsement;
-lapses automatically on any APPI Chapter 4 amendment.
+The examples show encoding mechanics. They are not legal opinions, and the
+endorsements in them are illustrative.
 
-**APPI Article 24 + 基本法 §49の11 (名簿 sharing in disaster context)**
-A cross-statute coordination case (`resolution_basis: cross_statute_coordination`).
-The ordinary APPI §24 prohibition on third-party provision is suspended by the
-disaster exception in 基本法 §49の11. Cedar policy encodes a CONDITIONAL_PERMIT.
-Co-endorsement required: 内閣法制局 (APPI basis) + 防災庁 (名簿共有 authority).
-`co_endorsement_quorum: all`.
+**1. APPI Article 20(1): no improper acquisition.** A clear prohibition
+(`statute_clear`). `law_id` `415AC0000000057`; `article_ref`
+`/Law/LawBody/MainProvision//Article[@Num='20']/Paragraph[@Num='1']`. Endorsed by
+the Personal Information Protection Commission, which administers APPI.
 
-**APPI Article 24 (個別避難計画 consent asymmetry)**
-An internal conflict case (`resolution_basis: internal_conflict_resolution`).
-The provision family for individual evacuation plan sharing has a consent
-asymmetry that is not formally settled by statute. 内閣法制局 endorsement
-required (elevated). On issuance of a Cabinet Order settling the asymmetry,
-`resolution_basis` transitions to `interpretive_ruling` and standard endorsement
-authority is restored.
+**2. Basic Act Article 60(1): evacuation instruction.** A grant of authority
+(`rule_type: authority_grant`). The municipal mayor may instruct residents to
+evacuate; every other principal, including any AI agent, is routed to the mayor
+through HEM. The mayor's judgment that evacuation is necessary is a human
+judgment: an agent cannot assert it. It comes from the mayor's decision or from
+a standing determination made in advance (for example, for tsunami warnings).
+The holder is named with the office identifier `jp.municipal.mayor`.
+
+**3. Basic Act Article 49-11: evacuation support register.** Paragraph 2 makes
+advance provision of register information a duty conditioned on the person's
+consent; paragraph 3 gives the mayor a power to provide it without consent when
+a disaster has occurred or is likely and the mayor deems it particularly
+necessary. The statute does not say when one regime gives way to the other. Two
+records encode the provision; the paragraph 3 record resolves that transition,
+so it is `internal_conflict_resolution` and needs the Cabinet Legislation Bureau
+until an instrument fixes the transition point.
+
+**4. Basic Act Article 49-15: individual evacuation plans.** Advance provision
+of plan information needs two consents (the person and the support implementer),
+whereas the register needs one. Each provision is encoded as written; a record
+that reconciles them is an interpretive act with its own endorsement
+requirements (§6.5).
 
 ---
 
 ## Use cases
 
-**Disaster response AI governance (防災庁 track)**
-A prefecture deploys a disaster response AI agent that must share evacuation
-register data during a declared disaster. Before the agent acts, the GEC
-evaluates a Cedar policy encoding the 基本法 §49の11 sharing exception. The
-policy's `authority_source` carries co-endorsement from 内閣法制局 and 防災庁.
-When the Diet amends 基本法 following a major event, the `amendment_detection_
-endpoint` detects the change within 24 hours, `CATALOG_VERSION_CONFLICT` is
-raised, the policy suspends, and HEM escalation ensures no agent acts under the
-stale rule until re-endorsement is complete.
+**Disaster response.** A municipality's disaster agent prepares an evacuation
+instruction. The GEC evaluates the Article 60 record: the agent may draft and
+recommend, but issuing is routed to the mayor. When the Basic Act is amended,
+amendment detection raises `CATALOG_VERSION_CONFLICT` and the policy is
+suspended when the amendment takes effect, until it is re-endorsed.
 
-**Personal information compliance for enterprise AI (APPI)**
-An enterprise deploying a Japan-jurisdiction AI agent imports the APPI Chapter
-IV Regulation Record package from the Constitutional Mandate Registry. The
-GEC compiles the package to Cedar policies — no Cedar is authored by hand.
-When the Personal Information Protection Commission issues a 解釈指針 clarifying
-Article 24's scope, the `interpretation_endpoint` detects the ruling within
-24 hours. `INTERPRETATION_SUPERSEDED` is raised. The GAR record of every
-prior agent action carries the `endorsed_at` timestamp of the then-valid
-interpretation: machine-native 信頼保護 for the enterprise's compliance audit.
+**Local disaster management plans.** Municipal plans (地域防災計画) are required
+by statute and must not conflict with the prefectural plan. Encoded as
+operation-procedure records, each step that exercises a statutory power links to
+the Regulation Record for that power: a step with no linked authority is flagged
+as a possible gap, and a step whose authority is amended is flagged for review
+with the law.
 
-**Cabinet Office Law as Code onboarding**
-A government ministry uses C-Law-ed Code to translate ministerial ordinance
-provisions into Regulation Records. The system generates the LRI `authority_source`
-block automatically from e-LAWS API responses, populates the correct XPath
-`article_ref`, and routes the draft to the ministry's legal unit for endorsement.
-The endorsed record is published to the Digital Agency CMR instance. The ministry's
-AI agents import and activate the compliance package without manual Cedar authoring.
+**Personal information compliance.** An enterprise agent imports APPI records
+from the catalog; no Cedar is written by hand. When interpretive guidance
+changes the reading of a provision, `INTERPRETATION_SUPERSEDED` suspends the
+affected policy, while earlier actions keep their record of the endorsement then
+in force.
+
+**Law as Code tooling.** A converter such as C-Law-ed Code retrieves the text,
+Law ID, XPath and version from the e-Gov Law API, proposes the operative clause
+and checks, logs every machine-proposed field, and routes the draft through
+publisher review and regulator verification before endorsement.
 
 ---
 
 ## How this builds on existing work
 
-**CAP-RRS-02 (draft-sato-soos-cap-rrs-02)**: This document is entirely downstream
-of CAP-RRS-02. The LRI generic model (§9), Statute-Primacy Rule (§10), and
-Operational Requirements (§11) in CAP-RRS-02 are the normative base. This
-document specifies only the Japan-specific bindings.
+**CAP-RRS ([-04](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/))** is
+the normative base: the LRI generic schema (§9), the Statute-Primacy Rule (§10)
+and the Operational Requirements (§11). This profile adds only Japan-specific
+bindings. Where the two conflict, CAP-RRS governs.
 
-**e-LAWS / 法令API v2 (Digital Agency)**: The Digital Agency's infrastructure
-is the data source. This document is designed to be invisible at the Digital
-Agency layer — the e-LAWS API is queried as-is; no changes to Digital Agency
-systems are required for this profile to work.
+**e-LAWS and the e-Gov Law API** are the data source, used as they are.
 
-**CAP-04 (draft-sato-soos-cap-04)**: CAP is the enforcement layer. CAP-RRS
-is the corpus management layer. This document is the Japan-jurisdiction corpus
-binding. The chain: CAP (enforcement) → CAP-RRS (compilation) → this document
-(Japan statutory sources).
+**CAP ([-06](https://datatracker.ietf.org/doc/draft-sato-soos-cap/))** is the
+enforcement layer. The chain: CAP (enforcement) → CAP-RRS (records and
+compilation) → this profile (Japanese statutory sources) →
+[CAP-RRS-OP](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/)
+(operation procedures that exercise statutory powers).
 
 ---
 
 ## Related work
 
-**AI臨調 ディスカッションペーパー (Themes 21 and 22)**: This document directly
-addresses the 解釈確定権限 (interpretive authority) question identified in
-Theme 22. The `endorsement_claim` JWT is the machine-readable equivalent of
-a正文 designation; the `INTERPRETATION_SUPERSEDED` event is the machine-native
-解釈変更通知; the GAR record is the 信頼保護 instrument.
+**AI臨調 discussion paper (Themes 21 and 22).** The paper asks who has authority
+to fix the interpretation when legal text is converted to code, and how
+retroactivity and trust protection apply when interpretations change. The
+endorsement model, `INTERPRETATION_SUPERSEDED` and the GAR record are this
+profile's answers.
 
-**OSCAL**: SOOS CAP-RRS is the first IETF draft to bridge OSCAL-formatted
-controls and the IETF enforcement layer. The Japan LRI profile parallels how
-OSCAL handles jurisdiction-specific profiles — just as NIST 800-53 and ISO 27001
-are OSCAL catalog profiles, the Japan e-LAWS binding, EU ELI binding, and US
-USLM binding are LRI profiles of the same underlying mechanism.
+**OSCAL.** As NIST SP 800-53 and ISO 27001 are profiles of one control format,
+the Japan e-LAWS binding is one profile of the LRI; EU and US profiles would sit
+beside it.
 
 ---
 
 ## Security
 
-**Key security properties:**
-- Endorsement claims are signed JWTs; forgery requires the endorsing authority's
-  private key
-- Amendment detection is cryptographically bound to the e-LAWS HTTPS endpoint;
-  response tampering is detectable
-- The provisional interpretation registry authenticates responses; transition to
-  Digital Agency-operated endpoint removes SOOS from the trust chain
-- Endorsing authority URIs are allow-listed; impersonation by similar-domain
-  adversaries is blocked at the CMR layer
+- Endorsements are signed; forging one requires the authority's key. Key compromise affects every record that key endorsed, so catalogs must support key rotation and GECs must pin keys.
+- `law_id`, `article_ref` and `version_identifier` must come from the e-Gov Law API, never from a language model. Machine-proposed content is logged and reviewed by a person before endorsement.
+- Every `article_ref` is re-resolved at each amendment check. A reference that no longer resolves to exactly one element is treated as an amendment.
+- Responses from the provisional interpretation registry must be signed. A government-operated endpoint would remove the SOOS project from that trust chain.
 
-**Endorsement key compromise**: if 内閣法制局's signing key is compromised,
-all Acts and Cabinet Orders endorsed with that key are affected. The CMR MUST
-implement 30-day-notice key rotation and GECs MUST maintain pinned key caches.
+---
 
-**Formal analysis status**: the endorsement JWT cryptographic scheme inherits
-its security properties from the JWT specification (RFC 7519). No Japan-specific
-formal analysis has been performed.
+## Open issues
+
+Fifteen open issues are listed in §10 of the text. The main ones: prefectural
+co-endorsement (JP-OQ-01); APPI rules for public bodies (JP-OQ-05); XPath
+stability across the corpus (JP-OQ-06); references to the Disaster Management
+Agency once it is established (JP-OQ-07); catalog hosting on e-Gov (JP-OQ-08);
+who records that an office holder cannot act (JP-OQ-14); and a mapping from
+each law to its administering ministry (JP-OQ-15).
 
 ---
 
 ## SOOS stack context
 
-This document is an informational profile of CAP-RRS Layer 1. It does not
-introduce a new layer in the SOOS stack; it specifies how Layer 1 is instantiated
-for Japan.
-
-Profiles this document: CAP-RRS-02 (draft-sato-soos-cap-rrs-02) — specifically
-Sections 9, 10, and 11.
-
-Parallel profiles (post-Vienna): EU ELI LRI profile · US USLM LRI profile
-
-Downstream from this profile: every Japan-jurisdiction Regulation Record deployed
-in the Constitutional Mandate Registry.
-
-Related drafts: [CAP](https://soosproject.ai/drafts/cap) ·
-[CAP-RRS](https://soosproject.ai/drafts/cap-rrs) ·
-[GAR](https://soosproject.ai/drafts/gar) ·
-[HEM](https://soosproject.ai/drafts/hem)
+An informational profile of CAP-RRS (Layer 3, Policy). It adds no layer to the
+stack. Related drafts: [CAP](/drafts/cap) · [CAP-RRS](/drafts/cap-rrs) ·
+[GAR](/drafts/gar) · [HEM](/drafts/hem)
 
 ---
 
 ## Contribute
 
-- [File an issue on GitHub](https://github.com/soosproject/soos-specs/issues)
-- [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-jp/)
-- [DR-CAPRRS-INTERP-01](https://soosproject.ai/drafts/cap-rrs-jp) (June 24, 2026)
-- [DR-CAPRRS-INTERP-02](https://soosproject.ai/drafts/cap-rrs-jp) (June 25, 2026)
-- Contact: tomsato@myauberge.jp / デジタル庁・内閣府連携: tomsato@myauberge.jp
+- [Full text of -01](https://github.com/soosproject/soos-drafts/blob/main/cap-rrs-jp/draft-sato-soos-cap-rrs-jp-01.txt)
+- [File an issue](https://github.com/soosproject/soos-drafts/issues)
+- Contact: [tomsato@myauberge.jp](mailto:tomsato@myauberge.jp)
