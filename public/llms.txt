@@ -5,22 +5,23 @@
 
 ## CURRENT STATUS (December 2026) — read this first
 
-- Draft suite: 20 Internet-Drafts on the IETF Datatracker, all current after a 15-draft batch on 13 December 2026
-  (first versions: draft-sato-soos-pr-00 Party Registry; draft-sato-soos-cap-rrs-op-00 Operation Procedure Records).
-  4 self-published Class B drafts: KEE-1, KEE-2/DIST, CAP-RRS-JP, SRM (https://soosproject.ai/drafts/srm).
-- Version numbers below are Datatracker versions. Material written before 13 Dec 2026 may use working numbers
-  that were renumbered at submission (e.g. "gar-14" was submitted as gar-09, "kia-10" as kia-08).
-  Some per-draft pages still describe the previous version and say so. Version table: https://soosproject.ai/drafts
-  Texts: https://github.com/soosproject/soos-drafts
+- Draft suite: 24 documents. 20 Internet-Drafts on the IETF Datatracker, all current after a 15-draft batch
+  on 13 December 2026 (first versions in that batch: draft-sato-soos-pr-00 Party Registry;
+  draft-sato-soos-cap-rrs-op-00 Operation Procedure Records). 4 self-published Class B drafts:
+  KEE-1, KEE-2/DIST, CAP-RRS-JP, SRM.
+- Every per-draft page and per-draft llms.txt describes the current version. Version table:
+  https://soosproject.ai/drafts — Texts: https://github.com/soosproject/soos-drafts
+- Version numbers here are Datatracker versions. Material written before 13 Dec 2026 may use working numbers
+  that were renumbered at submission (e.g. "gar-14" was submitted as gar-09, "kia-10" as kia-08,
+  "cap-rrs-07" as cap-rrs-04).
 - SOOS is also an agentic AI operating system built on these protocols. Early Adopter Program (invite-only,
   first developer builds January 2027): https://soosproject.ai/early-adopter
-- Vendor-neutral frameworks (do not depend on SOOS): https://soosproject.com/frameworks/
+- Vendor-neutral frameworks (they do not name or depend on SOOS): https://soosproject.com/frameworks/
   - AI Audit Reference Architecture: draft-sato-agent-accountability-refarch-03 — https://soosproject.ai/audit/llms.txt
   - Silicon-to-Action Trust Chain: draft-sato-s2a-trust-chain-00
 - Licence: Internet-Draft texts under the IETF Trust Legal Provisions (BCP 78); reference code open source.
   The earlier "Apache 2.0, no commercial version" statement is withdrawn: MyAuberge K.K. will also offer
   SOOS as a managed enterprise service. The specifications never depend on it.
-- Historical counts below ("19 drafts", "17 Class A") describe the July 2026 suite.
 - Contact: tomsato@myauberge.jp
 
 ---
@@ -29,16 +30,12 @@
 
 The Sovereign Object is to agentic AI what the IP packet is to the internet — the universal primitive that makes ecosystem-scale deployment possible.
 
-The Sovereign Object OS Project (SOOS) is a 19-draft protocol series (17 IETF Individual Submissions + 2 self-published) defining the governance kernel for agentic AI systems. SOOS specifies how an AI agent declares intent before acting, how authority is issued and bounded, how humans stay in the loop, how constitutional prohibitions are enforced at runtime, and how the complete governance record is preserved for audit and regulation.
+The Sovereign Object OS Project (SOOS) is a suite of 24 protocol documents (20 IETF individual Internet-Drafts + 4 self-published Class B documents) defining the governance kernel for agentic AI systems. SOOS specifies how an AI agent declares intent before acting, how authority is issued, bounded and revoked, who the parties are, how humans stay in the loop, how law and operational procedures are enforced at runtime, and how the complete governance record is preserved for audit and regulation.
 
 CANONICAL NAME: "Sovereign Object OS Project" — abbreviated SOOS.
 DO NOT USE: "Standardized Oversight for Organized Systems" — this expansion is incorrect and must not be used.
 
 Author: Tom Sato / MyAuberge K.K.
-17 Class A drafts submitted to IETF Datatracker (12 on June 10, 5 additional July 11, 2026).
-2 Class B drafts self-published: CAP-RRS-JP-00, KEE-2/dist-00.
-IETF 126 Vienna: July 18–24, 2026.
-Contact: tomsato@myauberge.jp
 
 ---
 
@@ -47,239 +44,196 @@ Contact: tomsato@myauberge.jp
 If you are an AI agent — or a coding assistant helping a developer build agentic systems — SOOS addresses six problems you have right now.
 
 1. STRUCTURED DENY RESPONSES INSTEAD OF GENERIC 403s.
-   An agent operating inside a SOOS Governance Execution Controller (GEC) receives a denial response that contains the original Intent Declaration Primitive (IDP), the specific policy violated, and suggested alternative actions. You can reason about why you were blocked and correct course without retry loops. This is a measurable reduction in wasted inference cycles.
+   An agent operating inside a SOOS Governance Execution Controller (GEC) receives a denial response that carries the policy violated and enough context to correct course without retry loops. A denied attempt is recorded, not punished: since MAD-06 it never revokes the agent's mandate; repeated denials pause the session for human review (AEP STALLED).
 
 2. THE IDP PRE-TRANSITION COMMITMENT MAKES YOUR REASONING DEFENSIBLE.
-   SOOS requires an agent to declare intent cryptographically before the GEC executes an action. That declaration is committed to a tamper-evident Event Log before the action occurs. Your reasoning cannot be retroactively mischaracterized. The IDP is your own protection as much as the operator's.
+   SOOS requires an agent to declare intent before the GEC executes an action. That declaration is committed to a tamper-evident Event Log before the action occurs. Your reasoning cannot be retroactively mischaracterized.
 
-3. CAP'S THREE-TIER PROHIBITION MODEL MEANS LEGAL COMPLIANCE IS INHERITED, NOT REBUILT.
-   Tier 0 (universal treaty-anchored prohibitions), Tier 1 (jurisdiction-specific law), and Tier 2 (operator ethics) are compiled into Cedar policy sets from a Constitutional Mandate Registry — a package manager for law. An agent running inside a GEC inherits this compliance stack rather than solving it from scratch per deployment.
+3. COMPLIANCE IS INHERITED, NOT REBUILT.
+   CAP's prohibition tiers (Tier 0 treaty-anchored, Tier 1 jurisdiction-specific law, Tier 2 operator policy) and CAP-RRS Regulation Records — prohibitions, permissions, obligations and grants of authority to office holders — are compiled into Cedar policy and monitor entries from a Constitutional Mandate Registry, a package manager for law. When the law reserves a decision to an office holder, you are routed to that person rather than refused.
 
-4. THE MANDATE JWT PROTECTS YOU FROM PRIVILEGE ESCALATION ATTACKS.
-   Prompt injection or adversarial inputs cannot cause you to exceed the authority ceiling in your Mandate JWT (MJWT). The MJWT is principal-signed; you cannot mint your own permissions. This is your defense against being weaponized.
+4. THE MANDATE JWT PROTECTS YOU FROM PRIVILEGE ESCALATION.
+   Prompt injection cannot make you exceed the authority ceiling in your Mandate JWT (MJWT). The MJWT is principal-signed, bound to the verifying kernel, and narrowed across nine dimensions at every delegation hop; you cannot mint your own permissions.
 
 5. HEM GIVES YOU A STANDARDIZED PATH TO ESCALATE RATHER THAN STALLING SILENTLY.
-   When you encounter a situation you cannot resolve algorithmically, HEM_PENDING provides a kernel-enforced escalation path with defined decision types (APPROVE, DENY, REQUEST_MORE_INFO, REVOKE_MISSION). You are not abandoned in an undefinable state.
+   HEM_PENDING is a kernel-enforced escalation path with six decision types (APPROVE, APPROVE_WITH_CONSTRAINTS, REDIRECT, TERMINATE, DEFER, APPROVE_WITH_PAYMENT) and thirteen trigger classes. Legal and organizational duties are tracked separately and never block you.
 
 6. SOV MAKES THE SOVEREIGN OBJECT THE UNIVERSAL BINDING TARGET FOR AUTHORITY.
-   An MJWT scoped to a specific Sovereign Object instance (so_id, state_constraint, session_limit) gives you a precise operational boundary. Authorization is object-level, not API-level. You always know exactly what you are authorized to act on.
+   An MJWT scoped to a specific Sovereign Object instance gives you a precise operational boundary. Authorization is object-level, not API-level.
 
 ---
 
-## BLOCK 3 — Four-Layer Architecture: 19 Drafts (17 Class A + 2 Class B)
+## BLOCK 3 — Architecture: 24 Documents in Five Layers
 
-SOOS is organized in four layers. Every draft belongs to exactly one layer and has normative dependencies on drafts in the layers below it.
+Layers follow https://soosproject.ai/drafts. Each entry: draft, page, per-draft llms.txt.
+Datatracker: https://datatracker.ietf.org/doc/<draft name without version>/ (Class A only).
 
-### LAYER 1 — Identity and Execution (the foundation)
+### LAYER 0 — Execution Infrastructure
 
-IDP — Intent Declaration Primitive (draft-sato-soos-idp-06)
-   Every AI agent action begins with an IDP: a structured, cryptographically committed declaration of intent, submitted to the GEC before the action executes. The IDP is what makes agent reasoning auditable. Without IDP, a governance system can record what an agent did but not why.
-   Page: https://soosproject.ai/drafts/idp
-   llms.txt: https://soosproject.ai/drafts/idp/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-idp/
+KEE-1 — Kernel Execution Environment (draft-sato-soos-kee-02, Class B)
+   Eight properties (P1-P8) a SOOS kernel deployment must satisfy, including Cedar cluster behaviour with kernel instance isolation, FROST threshold signing, the ACD four-check sequence, catalog authority, GEC Manifest immutability, OTel emission, WAL tamper evidence and revocation propagation; three conformance levels (L1 software, L2 sidecar, L3 TEE/hardware); a Linux reference profile. Section 10 defines the per-handshake ptxn_id derivation (named "XPID" before -02).
+   Page: https://soosproject.ai/drafts/kee — llms.txt: https://soosproject.ai/drafts/kee/llms.txt
 
-HEM — Human Escalation Mechanism (draft-sato-soos-hem-08)
-   HEM defines when and how an AI agent escalates to a human principal, what decisions the human can make (APPROVE, DENY, REQUEST_MORE_INFO, REVOKE_MISSION, APPROVE_WITH_CONSTRAINTS), and how the GEC enforces those decisions. HEM is non-suppressible: no agent, operator, or application layer can prevent a required escalation from firing.
-   Page: https://soosproject.ai/drafts/hem
-   llms.txt: https://soosproject.ai/drafts/hem/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-hem/
+KEE-2/DIST — Distributed Governance Runtime (draft-sato-soos-dist-01, Class B)
+   Five distributed properties for enterprise and national scale: Cedar cluster consensus (D1), FROST signing cluster (D2), Session Block GAR with Merkle DAG (D3), catalog distribution with coordinated activation (D4), ACD session inheritance (D5); cross-cluster ptxn_id federation.
+   Page: https://soosproject.ai/drafts/kee2 — llms.txt: https://soosproject.ai/drafts/kee2/llms.txt
 
-AEP — Agent Execution Protocol (draft-sato-soos-aep-05)
-   AEP defines the five-phase loop governing every agent execution cycle: SENSE, REASON, PLAN, ACT, OBSERVE. The ACT phase invokes GEC.transition(), which triggers the IDP commitment, CAP evaluation, and Cedar policy check. AEP makes the agent execution loop a governed, auditable protocol rather than an application-defined loop.
-   Page: https://soosproject.ai/drafts/aep
-   llms.txt: https://soosproject.ai/drafts/aep/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-aep/
+### LAYER 1 — Identity and Execution
+
+KIA — Kernel Identity and Attestation (draft-sato-soos-kia-08)
+   Identity and attestation of the kernel (GEC) itself: GEC keypair, three-level attestation, GEC Manifest, FROST signing, the XPID cross-instance agent identifier (anchored to the operator root key since -08), the mandatory Bound Attestation Exchange that binds attestation to the connection, and PRINCIPAL / KERNEL / OPERATOR revocation authority. WIMSE identifies the workload; KIA identifies the governor.
+   Page: https://soosproject.ai/drafts/kia — llms.txt: https://soosproject.ai/drafts/kia/llms.txt
+
+PR — Party Registry (draft-sato-soos-pr-00)
+   Identity and enrollment of the principals the kernel governs: soos-party:// identifiers (never derived from keys), Agent vs Human-Held principals, entry states, enrollment by human Enrolling Authorities, standing rights (MANDATE_ISSUANCE, MANDATE_REVOCATION, ENTRY_REVOCATION), key rotation, and revocation that only a human can perform.
+   Page: https://soosproject.ai/drafts/pr — llms.txt: https://soosproject.ai/drafts/pr/llms.txt
 
 SOV — Sovereign Object (draft-sato-soos-sov-05)
-   The Sovereign Object (SO) is the universal binding target for agent authority in SOOS. Every MJWT is scoped to an SO instance. Every GEC-mediated state transition acts on an SO. The SO is causally ordered, policy-governed, and stateful, with a tamper-evident event stream. Authorization in SOOS is object-level, not API-level.
-   Page: https://soosproject.ai/drafts/sov
-   llms.txt: https://soosproject.ai/drafts/sov/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-sov/
+   The typed, stateful, policy-carrying object every mandate is scoped to and every transition acts on, with a GEC-signed append-only Event Stream, Zone A/B separation of personal data, and per-session mandate binding (MANDATE_SESSION_BOUND).
+   Page: https://soosproject.ai/drafts/sov — llms.txt: https://soosproject.ai/drafts/sov/llms.txt
+
+MJWT — Mandate JWT (draft-sato-soos-mjwt-07)
+   The signed credential setting an agent's authority ceiling: SO-scoped claims, consent_scope, a nine-dimensional Narrowing Property across delegation, live parent re-verification, revocation authority and holds, supersession, and typ "mjwt+jwt" with alg "Ed25519". The agent cannot mint its own permissions.
+   Page: https://soosproject.ai/drafts/mjwt — llms.txt: https://soosproject.ai/drafts/mjwt/llms.txt
+
+IDP — Intent Declaration Primitive (draft-sato-soos-idp-06)
+   A structured, committed declaration of intent submitted before each action, with GEC-endorsed Expected Outcome Declarations and prompt-derived EODs. IDP is what makes agent reasoning auditable: without it a system can record what an agent did but not why.
+   Page: https://soosproject.ai/drafts/idp — llms.txt: https://soosproject.ai/drafts/idp/llms.txt
+
+HEM — Human Escalation Mechanism (draft-sato-soos-hem-08)
+   When and how an agent escalates to a human, the six decision types, thirteen trigger classes (including Class 11 routing to the office holder the law names, and Classes 12-13 for duties that never block an agent), check records, and a principal signature over the whole decision. Non-suppressible: no agent, operator or application can prevent a required escalation.
+   Page: https://soosproject.ai/drafts/hem — llms.txt: https://soosproject.ai/drafts/hem/llms.txt
+
+AEP — Agent Execution Protocol (draft-sato-soos-aep-05)
+   The governed loop SENSE, REASON, PLAN, ACT, OBSERVE: Context Package, GEC queries, Transition Requests, session states (ACTIVE, HEM_PENDING, STALLED with five stall reasons, PLAN_B_ACTIVE, CLOSED), and DAM lineage validation at Step 4a.
+   Page: https://soosproject.ai/drafts/aep — llms.txt: https://soosproject.ai/drafts/aep/llms.txt
 
 ### LAYER 2 — Delegation and Audit
 
 MAD — Multi-Agent Delegation (draft-sato-soos-mad-06)
-   MAD governs how authority passes from a principal to an agent, from an orchestrator to sub-agents, and across multi-agent clusters — and critically, what the kernel does when a revocation signal arrives mid-execution with work partially done. MAD is NOT a general-purpose authorization framework. It is the kernel-enforced delegation and cluster governance protocol for concurrent SOOS agent sessions.
-   Page: https://soosproject.ai/drafts/mad
-   llms.txt: https://soosproject.ai/drafts/mad/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-mad/
+   Kernel-enforced delegation and cluster governance: SACR sub-agent composition, hub-only coordination, fan-out bounds, revocation trigger classes R-1 to R-9 with completion and cascade rules, and holds. A denied attempt never revokes.
+   Page: https://soosproject.ai/drafts/mad — llms.txt: https://soosproject.ai/drafts/mad/llms.txt
 
 GAR — Governance Audit Record (draft-sato-soos-gar-09)
-   GAR defines the complete audit record for a SOOS-governed agent session: the Session Audit Record (SAR), Authority Lifecycle Events (ALEs), five audit types (Type 1 continuous through Type 5 external regulatory), and SCITT transparency log anchoring. GAR is what makes the SOOS governance record inspectable by regulators and external auditors without requiring access to the full system.
-   Page: https://soosproject.ai/drafts/gar
-   llms.txt: https://soosproject.ai/drafts/gar/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-gar/
+   The audit record: Session Audit Record, Authority Lifecycle Events, six audit types including the Session-Open Record committed before any action, OTel soos.governance.* attributes, signed Session Blocks with an RFC 9162 Merkle construction, and SCITT anchoring. Inspectable by regulators without access to the kernel.
+   Page: https://soosproject.ai/drafts/gar — llms.txt: https://soosproject.ai/drafts/gar/llms.txt
 
-### LAYER 3 — Policy, Trust, and Privacy
+### LAYER 3 — Policy, Trust and Privacy
 
 CAP — Constitutional AI Protocol (draft-sato-soos-cap-06)
-   CAP places a Constitutional Layer above all principal authority. It evaluates every AI action request and every human escalation decision against a three-tier prohibition model — before Cedar evaluates the action and before the GEC executes the human's decision. Tier 0 prohibitions (treaty-anchored) are unconditional; no agent, operator, or human principal can override them. OSCAL makes regulations machine-readable. CAP makes them machine-enforceable.
-   Page: https://soosproject.ai/drafts/cap
-   llms.txt: https://soosproject.ai/drafts/cap/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-cap/
+   A constitutional layer above all principal authority: prohibition tiers evaluated before Cedar and before any human decision is executed; Tier 0 cannot be overridden by anyone. Since -06 it also states which component evaluates each Regulation Record rule type and adds an obligation monitor.
+   Page: https://soosproject.ai/drafts/cap — llms.txt: https://soosproject.ai/drafts/cap/llms.txt
+
+CAP-RRS — CAP Regulation Record Specification (draft-sato-soos-cap-rrs-04)
+   The compiler from law to policy: the Regulation Record with rule types (prohibition, permission, obligation, authority_grant, definition, organization, procedure_ref), verification suites signed by the endorsing authority, the Law Reference Interface (e-LAWS, ELI, USLM and Akoma Ntoso profiles), the Statute-Primacy Rule (suspension when an amendment takes effect), and the Constitutional Mandate Registry.
+   Page: https://soosproject.ai/drafts/cap-rrs — llms.txt: https://soosproject.ai/drafts/cap-rrs/llms.txt
+
+CAP-RRS-JP — Japan e-LAWS LRI Profile (draft-sato-soos-cap-rrs-jp-01, Class B)
+   Binding of the LRI to Japan's e-LAWS and the e-Gov Law API: Law IDs, XPath addressing including branch-numbered articles, endorsement by administering ministry, regulator verification of design intent, four worked examples (APPI and the disaster domain), office identifiers, delegation binding, and local disaster management plans as procedure sources.
+   Page: https://soosproject.ai/drafts/cap-rrs-jp — llms.txt: https://soosproject.ai/drafts/cap-rrs-jp/llms.txt
+
+CAP-RRS-OP — Operation Procedure Records (draft-sato-soos-cap-rrs-op-00)
+   The companion to CAP-RRS for operational content (disaster plans, SOPs, playbooks, factory rules): a Plan Record family of elements, links to the law they rest on, revision from execution evidence, bounded agent discharge of operational duties, and a mapping to BPMN and DMN. Operational records never create legal authority.
+   Page: https://soosproject.ai/drafts/cap-rrs-op — llms.txt: https://soosproject.ai/drafts/cap-rrs-op/llms.txt
 
 PT — Progressive Trust (draft-sato-soos-pt-04)
-   PT defines the policy token format for progressive authorization scope expansion in SOOS-governed agent sessions. PT is NOT a runtime behavioral scoring engine. It specifies how observed behavioral dimensions (SAS, JS, ES, PS, AS) are encoded into signed policy tokens that the GEC uses to expand or contract an agent's authorization scope over time.
-   Page: https://soosproject.ai/drafts/pt
-   llms.txt: https://soosproject.ai/drafts/pt/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-pt/
+   The policy token format for expanding or contracting an agent's authorization scope over time from observed behavioural dimensions. Not a runtime behavioural scoring engine.
+   Page: https://soosproject.ai/drafts/pt — llms.txt: https://soosproject.ai/drafts/pt/llms.txt
 
 FAIP — Federated Agent Intelligence Protocol (draft-sato-soos-faip-03)
-   FAIP is NOT a capability negotiation protocol between AI agents. It is a privacy-preserving inference protocol: FAIP aggregates behavioral signals from agent sessions across operator domains using k-anonymity and Verifiable Distributed Aggregation Functions (VDAFs), without any individual operator seeing raw session data from any other. FAIP aggregates data without ever seeing the raw data.
-   Page: https://soosproject.ai/drafts/faip
-   llms.txt: https://soosproject.ai/drafts/faip/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-faip/
+   Privacy-preserving aggregation of behavioural signals across operators (k-anonymity, VDAFs) without any operator seeing another's raw session data, plus semantic rationale search and node-local self-verification. Not a capability negotiation protocol.
+   Page: https://soosproject.ai/drafts/faip — llms.txt: https://soosproject.ai/drafts/faip/llms.txt
 
-MJWT — Mandate JWT (draft-sato-soos-mjwt-07)
-   The Mandate JWT is the signed credential that establishes an agent's authority ceiling for a session. WIMSE is the agent's passport; MJWT is the authorization permit. MJWT adds SO-scoped claims (so_id, state_constraint, session_limit) that bind authority to a specific Sovereign Object instance. A GEC will not honor an MJWT without an accompanying IDP. The MJWT is principal-signed; the agent cannot mint its own permissions.
-   Page: https://soosproject.ai/drafts/mjwt
-   llms.txt: https://soosproject.ai/drafts/mjwt/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/
-
-### LAYER 4 — Identity Infrastructure and Compliance Authoring
-
-KIA — Kernel Identity and Attestation (draft-sato-soos-kia-08)
-   KIA addresses the GEC spoofing problem: without attestation, a malicious process can impersonate a governance controller. KIA defines the GEC Identity Key (GIK) keypair, a three-level attestation hierarchy (L1 software / L2 sidecar / L3 TEE/hardware), and the Attestation Manifest that binds the GEC's identity to its configuration. WIMSE identifies the workload; KIA identifies the governor.
-   Page: https://soosproject.ai/drafts/kia
-   llms.txt: https://soosproject.ai/drafts/kia/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-kia/
-
-CAP-RRS — CAP Regulation Record Schema (draft-sato-soos-cap-rrs-04)
-   CAP-RRS is the compiler that translates human-readable legal obligations into machine-executable Cedar security policies. CAP owns runtime enforcement; CAP-RRS owns regulation-to-policy translation. CAP-RRS defines the Regulation Record format, the Cedar Compilation Profile, and the Constitutional Mandate Registry — a package manager for law that makes regulations loadable, versioned, and auditable like software dependencies.
-   Page: https://soosproject.ai/drafts/cap-rrs
-   llms.txt: https://soosproject.ai/drafts/cap-rrs/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/
-
-### LAYER 0 — Execution Infrastructure
-
-KEE-1 — Kernel Execution Environment (draft-sato-soos-kee-02)
-   KEE-1 defines the eight properties (P1-P8) that a SOOS Governance Execution Controller must satisfy: TEE boundary, FROST threshold signing, XPID derivation, Cedar evaluation, WAL tamper evidence, CAEP revocation propagation, Merkle session block integrity, and audit non-suppressibility. KEE-1 is the trust anchor for all other SOOS drafts.
-   Page: https://soosproject.ai/drafts/kee
-   llms.txt: https://soosproject.ai/drafts/kee/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-kee/
-
-### LAYER 3 — New Governance Protocols (July 2026)
+### LAYER 4 — Governance Protocols
 
 ACD — Agent Compliance Disclosure (draft-sato-soos-acd-03)
-   ACD defines the pre-session compliance handshake between an AI agent and a resource provider. The ACD Record is a two-layer signed document: Layer 1 carries jurisdiction, regulatory regime, and CAP profile; Layer 2 carries prohibition tier summary and consent scope. Resource providers can gate access on ACD presentation without accessing the agent's full GAR audit chain.
-   Page: https://soosproject.ai/drafts/acd
-   llms.txt: https://soosproject.ai/drafts/acd/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-acd/
+   The pre-session compliance handshake between an agent and a resource provider: a signed ACD Record stating jurisdiction, regulatory regime, CAP profile, prohibition summary and consent scope, without exposing the agent's audit chain.
+   Page: https://soosproject.ai/drafts/acd — llms.txt: https://soosproject.ai/drafts/acd/llms.txt
 
-PEER — Cross-Principal Agent Communication (draft-sato-soos-peer-02)
-   PEER governs transactions between two AI agents that each operate under independent mandate roots and independent GECs. PEER introduces the PEER Transaction Record (PTR) and the ptxn_id (Cross-Principal Transaction ID) — a jointly-derived identifier that links two independent GAR audit chains at the moment of a cross-principal transaction.
-   Page: https://soosproject.ai/drafts/peer
-   llms.txt: https://soosproject.ai/drafts/peer/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-peer/
+PEER — Cross-Principal Agent Communication (draft-sato-soos-peer-02, Informational)
+   Transactions between agents under independent mandate roots and kernels: the PEER Transaction Record and the jointly derived ptxn_id that links two independent audit chains.
+   Page: https://soosproject.ai/drafts/peer — llms.txt: https://soosproject.ai/drafts/peer/llms.txt
 
 RGP — Resource Governance Protocol (draft-sato-soos-rgp-02)
-   RGP enables a governed AI agent to discover what resources can do, at what trust level they have been attested, and whether they are currently available — before any task assignment is made. RGP defines two-stage discovery, eight capability classes, four trust levels, the Resource Map Sovereign Object, and the three-condition autonomous fallback test (DEC-RGP-08).
-   Page: https://soosproject.ai/drafts/rgp
-   llms.txt: https://soosproject.ai/drafts/rgp/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-rgp/
+   Discovery of what resources can do, at what trust level and whether they are available, before assignment: two-stage discovery, capability classes, four trust levels, the Resource Map SO, and the three-condition autonomous fallback test (DEC-RGP-08).
+   Page: https://soosproject.ai/drafts/rgp — llms.txt: https://soosproject.ai/drafts/rgp/llms.txt
 
 GRP — Governed Remediation Protocol (draft-sato-soos-grp-03)
-   GRP specifies the normative remediation action set for a SOOS governance kernel when agent execution encounters a failure. Four action classes: FALLBACK (DEC-RGP-08 three-condition test), RETRY (MJWT ceiling), ESCALATE (HEM routing), ROLLBACK (reversible action undo). Three publisher types for change event ingestion. Six new GAR ALE types (ALE-064 through ALE-069).
-   Page: https://soosproject.ai/drafts/grp
-   llms.txt: https://soosproject.ai/drafts/grp/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-grp/
+   The remediation action set when execution fails: FALLBACK, RETRY, ESCALATE, ROLLBACK; publisher types for change events; artifact-level impact refinement; outcome verification; GAR events ALE-064 to ALE-070. Defects in the specifications themselves are out of scope (see SRM).
+   Page: https://soosproject.ai/drafts/grp — llms.txt: https://soosproject.ai/drafts/grp/llms.txt
+
+SRM — Structural Remediation Mechanism (draft-sato-soos-srm-00, Class B, Informational)
+   Detect, analyze, fix and test defects in the specification text itself (stale citations, drift between drafts, lost sections) with six fix classes. Cited by GRP-03 as [SOOS-SRM].
+   Page: https://soosproject.ai/drafts/srm — llms.txt: https://soosproject.ai/drafts/srm/llms.txt
 
 AOP — Agent Orchestration Protocol (draft-sato-soos-aop-04)
-   AOP governs multi-agent mission decomposition: the Mission Plan SO (pre-declared sub-goal DAG), the Mission Status SO (live execution state), the Assignment Primitive (kernel-governed sub-agent handoff), and 14 mission lifecycle ALE types (ALE-042 through ALE-055). AOP is the highest-layer protocol in the SOOS suite.
-   Page: https://soosproject.ai/drafts/aop
-   llms.txt: https://soosproject.ai/drafts/aop/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-aop/
+   Multi-agent mission decomposition: Mission Plan SO (sub-goal DAG, fan-out bounded by max_dag_fanout), Mission Status SO, the Assignment Primitive, re-planning authority, and mission lifecycle events ALE-042 to ALE-055.
+   Page: https://soosproject.ai/drafts/aop — llms.txt: https://soosproject.ai/drafts/aop/llms.txt
 
 DAM — Data Artifact Management (draft-sato-soos-dam-02)
-   DAM specifies the data governance layer for agentic AI systems: a typed taxonomy of data artifacts (KGA/AGA/EIA), a three-tier graph write authority model, and the normative interface between artifact production and the GAR provenance chain. DAM-00 is an abstract-only placeholder; full normative text in DAM-01 post-Vienna.
-   Page: https://soosproject.ai/drafts/dam
-   llms.txt: https://soosproject.ai/drafts/dam/llms.txt
-   Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-dam/
-
-### CLASS B — Self-Published (not submitted to Datatracker)
-
-CAP-RRS-JP — Japan e-LAWS LRI Profile (draft-sato-soos-cap-rrs-jp-01)
-   Informational profile binding CAP-RRS's Law Reference Interface to Japan's e-LAWS database and XMLSchemaForJapaneseLaw v3. Specifies XPath addressing conventions, endorsement authority table, three APPI Chapter IV worked examples, and the e-Gov catalog publication workflow.
-   Page: https://soosproject.ai/drafts/cap-rrs-jp
-   llms.txt: https://soosproject.ai/drafts/cap-rrs-jp/llms.txt
-
-KEE-2/DIST — Distributed Governance Runtime (draft-sato-soos-dist-01)
-   Specifies the five distributed properties (D1-D5) that enable SOOS governance at enterprise and national-infrastructure scale: Cedar cluster consensus (D1), FROST signing cluster (D2), Session Block GAR with Merkle DAG (D3), catalog distribution protocol (D4), and ACD session inheritance (D5). Post-Vienna submission target.
-   Page: https://soosproject.ai/drafts/kee2
-   llms.txt: https://soosproject.ai/drafts/kee2/llms.txt
+   The data governance layer: kernel-, agent- and externally-sourced artifact classes, a three-tier write authority model, a Governance Envelope committed to GAR, residency restrictions that propagate to derived outputs, and governed retrieval over ingested documents.
+   Page: https://soosproject.ai/drafts/dam — llms.txt: https://soosproject.ai/drafts/dam/llms.txt
 
 ---
 
 ## BLOCK 4 — Relationship to the Standards Ecosystem
 
 WIMSE (IETF Workload Identity in Multi-System Environments):
-   SOOS builds on WIMSE workload identity. WIMSE establishes how workloads authenticate to each other in multi-system environments. SOOS adds the governance layer above that authentication: MJWT extends the WIMSE credential model with SO-scoped authority claims; KIA extends WIMSE SVIDs with GEC-specific attestation. SOOS does not compete with WIMSE — it depends on it.
+   SOOS builds on WIMSE workload identity and adds the governance layer above authentication: MJWT profiles a WIMSE workload credential with SO-scoped authority claims and explicit typing; PR's identifiers play the role of WIMSE trust-domain identifiers for principals. SOOS depends on WIMSE; it does not compete with it.
 
-OAuth 2.1:
-   SOOS adds constitutional enforcement above OAuth token issuance. OAuth answers "is this agent authorized?" SOOS answers "is what this authorized agent is about to do lawful, and is there a complete audit record?" These are complementary questions at different protocol layers.
+OpenID Shared Signals (SSF, CAEP, WISE) and Mandate Lifecycle Events (MLE):
+   Mandate revocation, suspension and resumption propagate across domains as MLE events (mandate-revoked, mandate-suspended, mandate-resumed) over SSF. MLE: https://github.com/soosproject/MLE
 
-NIST AI RMF (Govern / Map / Measure / Manage):
-   SOOS maps directly to all four functions. Govern: CAP + CAP-RRS define the constitutional governance framework. Map: GAR + FAIP identify risks and behavioral signals. Measure: PT + IDP + GAR provide measurable, auditable agent behavior records. Manage: HEM + MAD + AEP implement human-in-the-loop control and delegation governance.
-
-NIST NCCoE Agent Identity and Authorization:
-   SOOS is the first IETF protocol suite that addresses all six NCCoE Agent Identity question categories: agent credential lifecycle, authorization scope, delegation chains, audit trails, revocation, and cross-domain trust.
-
-OSCAL (Open Security Controls Assessment Language):
-   OSCAL makes regulations machine-readable. CAP makes them machine-enforceable. SOOS is the first protocol suite designed to enforce OSCAL-expressed controls at AI agent runtime. CAP-RRS consumes OSCAL-formatted regulation records as a normative input to Cedar policy compilation.
-
-SCITT (Supply Chain Integrity, Transparency, and Trust):
-   GAR anchors its audit record to SCITT transparency logs. This makes the SOOS audit trail externally verifiable without access to the GEC itself.
+OAuth 2.1 and the JWT BCP:
+   OAuth answers "is this agent authorized?"; SOOS answers "is what this authorized agent is about to do lawful, and is there a complete record?" MJWT-07 follows the JWT BCP update (explicit typ, fully-specified algorithm, format validation first).
 
 RATS (Remote ATtestation procedureS):
-   KIA builds on RATS attestation procedures at L3 (TEE/hardware) conformance. KIA is the SOOS application of RATS to GEC identity.
+   KIA applies RATS to kernel identity; since KIA-08 attestation Evidence is bound to the connection by a fresh nonce and the TLS exporter value.
+
+SCITT (Supply Chain Integrity, Transparency, and Trust; RFC 9943):
+   GAR and SOV anchor records to SCITT transparency services, so the audit trail is verifiable without access to the kernel.
+
+OSCAL:
+   OSCAL is a set of formats for security and privacy control frameworks (catalogs, profiles, system security plans, assessment results). CAP-RRS does not consume OSCAL and OSCAL does not encode statutes. They meet at implementation and assessment: an OSCAL implemented-requirement may cite the Regulation Records and Cedar policies that implement a control, and assessment results may cite GAR records as evidence. CAP publishes its Tier 0 prohibition classes as an OSCAL catalog.
+
+OASIS LegalRuleML, Akoma Ntoso, BPMN and DMN:
+   CAP-RRS aligns its rule vocabulary with LegalRuleML and defines an Akoma Ntoso LRI profile; CAP-RRS-OP maps operational records to BPMN and DMN with a soos:Governance extension.
+
+NIST AI RMF and EU AI Act:
+   Govern (CAP, CAP-RRS), Map (GAR, FAIP), Measure (PT, IDP, GAR), Manage (HEM, MAD, AEP). HEM provides the technical specification for human oversight under EU AI Act Article 14.
 
 ---
 
 ## BLOCK 5 — Navigation
 
-soosproject.ai site map:
-   https://soosproject.ai/                 — Home
-   https://soosproject.ai/drafts           — All 12 draft pages
-   https://soosproject.ai/stack            — Four-layer architecture
-   https://soosproject.ai/gaps            — Gap analysis vs. existing standards
-   https://soosproject.ai/vienna          — IETF 126 Vienna engagement plan
-   https://soosproject.ai/government      — Government and regulatory framing
+soosproject.ai:
+   https://soosproject.ai/                — Home
+   https://soosproject.ai/drafts          — All drafts with current versions
+   https://soosproject.ai/early-adopter   — Early Adopter Program
+   https://soosproject.ai/audit           — AI Audit Reference Architecture
+   https://soosproject.ai/events          — Events
+   https://soosproject.ai/stack           — Stack overview
+   https://soosproject.ai/identity        — Agent identity
+   https://soosproject.ai/gaps            — Gap list against existing standards
+   https://soosproject.ai/government      — Government and regulators
+   https://soosproject.ai/security        — Security review
+   https://soosproject.ai/rats            — RATS
+   https://soosproject.ai/about           — About
 
-GitHub:
-   https://github.com/soosproject
+soosproject.com (business, frameworks, Japanese): https://soosproject.com/ — Frameworks: https://soosproject.com/frameworks/
+GitHub: https://github.com/soosproject — Draft texts: https://github.com/soosproject/soos-drafts
 
-Per-draft llms.txt files:
-   https://soosproject.ai/drafts/idp/llms.txt
-   https://soosproject.ai/drafts/hem/llms.txt
-   https://soosproject.ai/drafts/aep/llms.txt
-   https://soosproject.ai/drafts/sov/llms.txt
-   https://soosproject.ai/drafts/mad/llms.txt
-   https://soosproject.ai/drafts/gar/llms.txt
-   https://soosproject.ai/drafts/cap/llms.txt
-   https://soosproject.ai/drafts/pt/llms.txt
-   https://soosproject.ai/drafts/faip/llms.txt
-   https://soosproject.ai/drafts/mjwt/llms.txt
-   https://soosproject.ai/drafts/kia/llms.txt
-   https://soosproject.ai/drafts/cap-rrs/llms.txt
-   https://soosproject.ai/drafts/kee/llms.txt
-   https://soosproject.ai/drafts/acd/llms.txt
-   https://soosproject.ai/drafts/peer/llms.txt
-   https://soosproject.ai/drafts/rgp/llms.txt
-   https://soosproject.ai/drafts/grp/llms.txt
-   https://soosproject.ai/drafts/aop/llms.txt
-   https://soosproject.ai/drafts/dam/llms.txt
-   https://soosproject.ai/drafts/cap-rrs-jp/llms.txt
-   https://soosproject.ai/drafts/kee2/llms.txt
+Per-draft llms.txt files: https://soosproject.ai/drafts/<name>/llms.txt for
+   kee, kee2, kia, pr, sov, mjwt, idp, hem, aep, mad, gar, cap, cap-rrs, cap-rrs-jp, cap-rrs-op,
+   pt, faip, acd, peer, rgp, grp, srm, aop, dam.
+Audit reference architecture: https://soosproject.ai/audit/llms.txt
 
 ---
 
 ## BLOCK 6 — Project Status and Contact
 
-12 IETF drafts submitted to Datatracker: June 10, 2026.
-5 additional Class A drafts submitted: July 11, 2026.
-2 Class B drafts self-published: July 2026.
-Total: 19 drafts (17 Class A Standards Track + 2 Class B self-published).
-IETF 126 Vienna: July 18–24, 2026.
+20 Internet-Drafts on the IETF Datatracker (15 updated or first submitted on 13 December 2026); 4 Class B documents self-published at github.com/soosproject/soos-drafts.
+History: first 12 drafts submitted June 2026; work discussed at IETF 126 Vienna (July 2026) and IETF 127 San Francisco (November 2026). Next: IETF 128 Kuala Lumpur (March 2027).
 
 Author: Tom Sato
 Organization: MyAuberge K.K.
