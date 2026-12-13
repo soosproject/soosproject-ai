@@ -1,0 +1,151 @@
+# SOOS — Data Artifact Management (DAM)
+# draft-sato-soos-dam-02
+# https://soosproject.ai/drafts/dam/llms.txt
+# Author: Tom Sato / MyAuberge K.K.
+# Last updated: December 13, 2026
+
+---
+
+## SECTION 1 — Canonical One-Liner
+
+DAM (Data Artifact Management) is the data-governance layer of SOOS. It defines
+a typed taxonomy of the data artifacts agentic systems produce and consume (KGA
+kernel-generated, AGA agent-generated, EIA externally ingested), a Governance
+Envelope that travels with each artifact, a three-tier write authority model, a
+data location and usage model (retention defaults, downstream consumption,
+external disclosure, data residency narrowing, governed retrieval over
+documents), and the mandatory link from every artifact to the GAR provenance
+chain. DAM does not specify encoding formats or storage systems.
+
+Version -02 (13 December 2026) is the current version. -01 replaced the -00
+placeholder with the full specification; -02 makes no normative change (it
+corrects one cross-document comparison in the data residency rationale and
+updates sibling citations).
+
+---
+
+## SECTION 2 — Problem Statement
+
+Without DAM, an agentic system cannot make machine-readable claims about what
+data it produced, under what authority, with what retention obligation, what it
+was built from, or how it connects to the audit record. Supplier API responses,
+agent-written documents and kernel audit records are treated as undifferentiated
+data, so privacy restrictions do not propagate, poisoned inputs cannot be traced
+to the outputs they affected, and retention is undefined.
+
+---
+
+## SECTION 3 — Key Normative Concepts
+
+These terms are normative in DAM-02 and must not be paraphrased away:
+
+DA-Type: {CLASS}/{subtype}, e.g. KGA/GAR_SESSION_BLOCK, AGA/ITINERARY,
+EIA/SUPPLIER_API_RESP. Registered KGA sub-types: GAR_SESSION_BLOCK, GAR_SAR,
+GAR_ALE, IDP_EVENT, SACR, EOD_ENDORSEMENT, AEP_SESSION_STATE, DRR, PRD. New EIA
+sub-type: RETRIEVED_PASSAGE. AGA and EIA sub-type lists otherwise open
+(OQ-DAM-01).
+
+Write authority tiers:
+   Tier 1 — kernel-only write (KGA). No agent, operator or resource may write or
+      delete a KGA. Retention KERNEL_PERMANENT; deletion only by legal order,
+      recorded in GAR. A KGA's da_id equals the identifier of the GAR record it
+      represents. Tamper evidence inherited from GAR.
+   Tier 2 — agent-write with kernel audit (AGA). The kernel logs production to
+      GAR immediately, before the agent can suppress or modify that record.
+   Tier 3 — external-write with kernel validation (EIA). Before ingestion the
+      kernel validates the resource's RGP Trust Level (TRUST-0 to TRUST-3) and RGP
+      declaration against the CAP profile rules. Not the RGP Resource Envelope,
+      which is a budget/scope ceiling. EIA not_after equals the resource's RGP
+      valid_until (Staleness Bound) at ingestion.
+
+Lifecycle states: PENDING -> (DRAFT) -> COMMITTED -> VALID -> EXPIRED |
+SUPERSEDED | REVOKED. Terminal states are final. KGA never reaches EXPIRED. Every
+transition is its own causally linked GAR record.
+
+Governance Envelope fields: da_id (UUID v7 or the GAR record id), da_type,
+provenance, access_policy (Cedar policy reference), temporal_validity,
+retention_requirement (KERNEL_PERMANENT | SESSION_SCOPED | OPERATOR_DEFINED |
+REGULATORY_MINIMUM), lifecycle_state, supersedes, eod_ref (AGA),
+classifier_evaluated (EIA, REQUIRED), derived_from (AGA: direct_inputs,
+context_inputs), retrieval_derivation (EIA/RETRIEVED_PASSAGE: parent_da_id),
+external_disclosure (AGA: HUMAN_PRINCIPAL | EXTERNAL_THIRD_PARTY), data_residency
+(AGA, EIA).
+
+governance_envelope_hash: SHA-256 over canonical JSON of the envelope, written
+to GAR when the artifact first reaches VALID and recomputed on every later
+transition. A mismatch signals tampering.
+
+Mandatory GAR provenance record per artifact: da_type, da_id,
+producing_session_id, producing_agent_xpid (GEC's XPID for KGA), mandate_ref
+(MJWT jti), governance_envelope_hash.
+
+Revision model: an artifact is never mutated in place. A revision is a new
+artifact with supersedes = prior da_id; the prior artifact's transition to
+SUPERSEDED is a separate GAR record.
+
+eod_ref (resolves OQ-DAM-03): an AGA produced as a mission's primary output MUST
+carry the eod_id of the EOD (AEP or AOP) whose target_state names its da_type.
+
+classifier_evaluated (resolves OQ-DAM-02): set by the kernel at ingestion to
+whether an external classifier per CAP Section 16 actually evaluated the
+content. false is not a fault but makes the absence of screening auditable.
+
+Data residency narrowing rule: an AGA's data_residency MUST be at least as
+restrictive as the most restrictive among its derived_from.direct_inputs
+(tier3_eligible/tier2_eligible false beats true; shorter retention_days; longer
+anonymization_delay_days; a jurisdiction restriction carries forward).
+context_inputs do not trigger narrowing. For KGA/IDP_EVENT, data_residency
+mirrors the IDP record's own field. Enforced at AEP Step 4a.
+
+Retention defaults: AGA and EIA default to SESSION_SCOPED; deployments SHOULD
+configure OPERATOR_DEFINED for deliverables; EIA overridden to
+REGULATORY_MINIMUM where law requires.
+
+KGA reads: direct reads are gated by access_policy; aggregate in-flight analytics
+over GAR are governed by FAIP's tier eligibility, not by access_policy.
+
+Governed retrieval (Section 7.7, EIA/RETRIEVED_PASSAGE): validation pass (parent
+EIA exists and is VALID, else DA_RETRIEVAL_PARENT_UNRESOLVED; requester
+authorized under the parent's access_policy, else DA_RETRIEVAL_UNAUTHORIZED;
+each passage screened by the configured classifier on its own) then commit pass
+(mint the passage; residency = parent's; not_after <= parent's). Nothing is
+written if validation fails. Chunking, embeddings and similarity search are out
+of scope.
+
+---
+
+## SECTION 4 — Relationship to Other Documents
+
+GAR (draft-sato-soos-gar-09): provenance chain, Session Blocks, tamper evidence
+for KGA, Rationale Store for DRR/PRD.
+AEP (draft-sato-soos-aep-05): da_production field and Step 4a lineage and
+residency validation; EOD schema.
+AOP (draft-sato-soos-aop-04): mission and sub-goal EODs for eod_ref.
+RGP (draft-sato-soos-rgp-02): Trust Levels, declarations, Staleness Bound,
+output_da_type.
+CAP (draft-sato-soos-cap-06): Section 16 external classifier requirement.
+SOV (draft-sato-soos-sov-05): Zone A/B split, the candidate pattern for OQ-DAM-05.
+FAIP (draft-sato-soos-faip-03): governs aggregate analytics over GAR.
+IDP (draft-sato-soos-idp-06): data_residency source for KGA/IDP_EVENT.
+KEE-1: enforcement boundary for Tier 1 writes.
+
+---
+
+## SECTION 5 — Open Issues
+
+OQ-DAM-01 AGA and EIA sub-type registries. OQ-DAM-04 cross-mission AGA reuse
+under a different mandate. OQ-DAM-05 content-versus-audit-trail separation for
+erasure requests. Resolved: OQ-DAM-02 (EIA poisoning defense), OQ-DAM-03 (AGA to
+EOD linkage).
+
+---
+
+## SECTION 6 — Datatracker Status
+
+Draft identifier: draft-sato-soos-dam-02
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -02
+Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-dam/
+Draft page: https://soosproject.ai/drafts/dam
+Root llms.txt: https://soosproject.ai/llms.txt
