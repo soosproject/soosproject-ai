@@ -1,12 +1,7 @@
 # Kernel Identity and Attestation
 
-::: warning Earlier version
-This page describes an earlier version (-06). [-08](https://datatracker.ietf.org/doc/draft-sato-soos-kia/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 0 — Foundation
-**draft-sato-soos-kia-06**
+**draft-sato-soos-kia-08** · submitted 13 December 2026
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-kia/)
 See [SOOS Stack](/stack) implementation
 
@@ -22,7 +17,17 @@ Without KIA, governance claims are assertions from an unverified system. With KI
 
 ---
 
-## What's new in KIA-06
+## What's new in -08
+
+-08 strengthens conformance in three areas. No existing requirement is weakened, except one prohibition that turned out to forbid the fix.
+
+**XPID is now stable across routine key rotation (§6.2, derivation version 2.0).** Through -07 the XPID was anchored to the GEC's own operational signing keypair (`kernel_keypair_fingerprint`). That keypair rotates on a routine schedule, so every rotation silently changed the XPID of every agent under that GEC, defeating the identifier's own "stable" property. -08 anchors it to `operator_identity`, the fingerprint of the **Operator Root Keypair**, which is held outside the GEC and rotated far less often. A GEC may still compute 1.x XPIDs to correlate older audit history, but must declare the version it used. Rotating the Operator Root still changes every XPID; peers then need a signed old-to-new mapping.
+
+**Attestation is now bound to the connection (§4.5, rewritten; §15.11, rewritten).** -03 to -07 claimed KIA "structurally prevents" the CVE-2026-33697 attestation-relay class because identity is anchored to the hardware-backed GEC keypair. That analysis was wrong: the GEC Manifest is a static signed document with no freshness, so a relay could present it with valid signatures, and the old optional handshake accepted it. **Anchoring** (who produced the Evidence) and **binding** (that it was produced for this connection, now) are different properties, and both are needed. -08 replaces the handshake with a **mandatory Bound Attestation Exchange**: the agent proves possession of its key first, then the GEC signs a fresh agent nonce together with a TLS 1.3 exporter value for this connection; hardware Evidence (required at L3) carries a digest of both. A relay holds two connections with different exporter values, so it fails on both sides. The earlier `MUST NOT` on transport-derived binding values is withdrawn. Appraisal fails closed, and new sections cover freshness, hardware identity diversion, connection pooling and TLS termination, and Evidence exposure (§15.15–15.18).
+
+**Three revocation authorities (§8).** "Only a human-held principal may revoke" contradicted kernel-initiated revocations elsewhere in the suite. Revocation is now by **PRINCIPAL**, **KERNEL** (on its own verified evidence; not delegable to agents) or **OPERATOR** authority. Rebuilding the Revocation Registry keeps each entry on the proof its authority carries (CONF-KIA-25); external signals place a **hold**, not a revocation (CONF-KIA-26); a compromised GEC key requires OPERATOR revocation of every mandate it signed (CONF-KIA-27). Propagation uses the [Mandate Lifecycle Events](https://github.com/soosproject/MLE) (`mandate-revoked`, `mandate-suspended`, `mandate-resumed`); the KIA-specific CAEP `mandate_revoked` event is withdrawn. These changes are aligned with MJWT-07, MAD-06, [PR-00](https://datatracker.ietf.org/doc/draft-sato-soos-pr/) and GAR-09.
+
+## Added in -06
 
 **GEC Manifest schema fully restored.** A WIMSE-style security review pass found that eight fields present in the original -02 schema — including `attestation_certificate`, the field the CVE-2026-33697 defense (§15.11) already assumed was present — had been silently absent from -03 through -05, despite -03's changelog claiming the schema was "carried forward from -02 in full." All eight are restored in -06; none is removed or renamed. If you built against -03, -04, or -05, check your Manifest schema against the current §5.2 text directly.
 
@@ -58,7 +63,7 @@ To engage: [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-k
 
 **FROST for HA deployments**: if you're running SOOS in a multi-region or high-availability configuration where no single node can hold the signing key, FROST (§4.1, now citing published RFC 9591) is a normative option. Key requirements: per-operation nonce generation (no caching), quorum enforcement (refuse to sign rather than degrade to single-signer), `deployment_constraints[]` declaration in the GEC Manifest. One new wrinkle: a quorum-failure alert is now a documented exception that signs with whatever partial quorum remains (CONF-KIA-24) rather than blocking entirely.
 
-**XPID for cross-instance audit**: a stable per-agent identifier computable by any instance with the GEC Manifest and Party Registry, recorded automatically on every GAR span. Move to derivation version 1.1 (§6.2) — the new dedicated namespace UUID closes a theoretical collision surface the 1.0 derivation had.
+**XPID for cross-instance audit**: a stable per-agent identifier computable by any instance with the GEC Manifest and Party Registry, recorded automatically on every GAR span. Since -08 the XPID uses derivation version 2.0 (§6.2), anchored to the operator's root key so it survives routine GEC key rotation; -06 introduced the dedicated KIA namespace UUID.
 
 The XPID revocation gap (OQ-S-XPID-REV) is still known: XPID doesn't get invalidated when a mandate is revoked, only the jti does. Mitigation unchanged: always check jti against the Revocation Registry (CONF-KIA-23) — don't rely solely on XPID for access control decisions.
 
@@ -72,7 +77,7 @@ The XPID revocation gap (OQ-S-XPID-REV) is still known: XPID doesn't get invalid
 
 **A named availability tradeoff, not just a security one (§15.13, new).** Compromising confidentiality or integrity under FROST requires an attacker to reach t participants. Denying availability requires isolating only n − t + 1 — a meaningfully easier bar that gets *easier*, not harder, as operators choose t closer to n for stronger security margins. This is now explicit in the specification with placement and monitoring recommendations, rather than an implicit tradeoff operators had to infer themselves.
 
-**Structural CVE class defenses**: §15.10 and §15.11 document that the CVE-2025-13609 (identity takeover) and CVE-2026-33697 (attestation relay) classes are structurally prevented by KIA's architecture — with the -06 Manifest-schema restoration, §15.11's defense text and the actual schema now agree.
+**CVE class defenses**: §15.10 addresses the CVE-2025-13609 identity-takeover class. §15.11, rewritten in -08, addresses the CVE-2026-33697 attestation-relay class through the Bound Attestation Exchange: the earlier claim that anchoring alone "structurally prevents" relay is withdrawn, with an explanation of why it was wrong.
 
 **New Privacy Considerations (§16).** The XPID is a stable, cross-context, third-party-recomputable identifier by design — the kind of identifier GDPR Art. 4(1) and APPI linkability analysis exist to address. This document now says so directly, names the tradeoff between immutability and rotation, and flags it as unresolved: no rotation mechanism is specified yet.
 
@@ -82,13 +87,14 @@ For audit purposes: the GEC Manifest's `xpid_derivation_version` field lets audi
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS KIA-06 (Kernel Identity and Attestation, draft-sato-soos-kia-06). Use the current §5.2 GEC Manifest schema directly — do not build against a -03, -04, or -05 copy, since those were missing eight normative fields (manifest_version, manifest_id, issued_at, soos_conformance_version, cedar_policy_set_hashes[], so_type_registry_hash, xstate_definition_hashes[], attestation_certificate) that are restored in -06. For FROST: each signing participant must generate a fresh nonce per operation. If the cluster drops below quorum (t participants), refuse to sign any artifact except the KERNEL_AUDIT_ANOMALY alert itself, which signs with whatever partial quorum is available or goes out-of-band unsigned if fewer than two participants remain (CONF-KIA-24) — do not degrade to single-signer for anything else. The threshold parameter t must not be reduced without a new key ceremony. For XPID: use derivation version 1.1 — namespace UUID 447994dc-9ddf-578f-a851-3a77d8f7ae42 (a dedicated KIA namespace, not the reused DNS namespace 1.0 used), name = kernel_keypair_fingerprint + ':' + party_registry_entry_hash. Record in every GAR span as soos.governance.xpid. Never accept client-supplied XPID as authoritative — always recompute from inputs. For federation: always check mandate jti against local Revocation Registry even if XPID is valid (OQ-S-XPID-REV known gap). New conformance requirements: CONF-KIA-16 through CONF-KIA-24."
+> "I need to implement SOOS KIA-08 (Kernel Identity and Attestation, draft-sato-soos-kia-08). Derive XPIDs with version 2.0 (anchor: operator_identity, the Operator Root Keypair fingerprint), complete the Bound Attestation Exchange (§4.5) on every network connection before presenting a mandate JWT, and treat revocation as PRINCIPAL, KERNEL or OPERATOR authority. Use the current §5.2 GEC Manifest schema directly — do not build against a -03, -04, or -05 copy, since those were missing eight normative fields (manifest_version, manifest_id, issued_at, soos_conformance_version, cedar_policy_set_hashes[], so_type_registry_hash, xstate_definition_hashes[], attestation_certificate) that are restored in -06. For FROST: each signing participant must generate a fresh nonce per operation. If the cluster drops below quorum (t participants), refuse to sign any artifact except the KERNEL_AUDIT_ANOMALY alert itself, which signs with whatever partial quorum is available or goes out-of-band unsigned if fewer than two participants remain (CONF-KIA-24) — do not degrade to single-signer for anything else. The threshold parameter t must not be reduced without a new key ceremony. For XPID: use derivation version 1.1 — namespace UUID 447994dc-9ddf-578f-a851-3a77d8f7ae42 (a dedicated KIA namespace, not the reused DNS namespace 1.0 used), name = kernel_keypair_fingerprint + ':' + party_registry_entry_hash. Record in every GAR span as soos.governance.xpid. Never accept client-supplied XPID as authoritative — always recompute from inputs. For federation: always check mandate jti against local Revocation Registry even if XPID is valid (OQ-S-XPID-REV known gap). New conformance requirements: CONF-KIA-16 through CONF-KIA-24."
 
-**Key schema additions in KIA-06:**
+**Key schema fields (as of -08):**
 
 | Field | Type | Description |
 |---|---|---|
-| `xpid_derivation_version` | string | `"1.1"` (current), `"1.0"` (backward-compat only), or `"none"` |
+| `xpid_derivation_version` | string | `"2.0"` (current, since -08), `"1.1"` / `"1.0"` (backward-compat only), or `"none"` |
+| `key_storage_class` | string | Optional, new in -08 |
 | `attestation_certificate` | object | **Restored in -06** — GEC Attestation Certificate, embedded in full |
 | `manifest_version`, `manifest_id`, `issued_at`, `soos_conformance_version`, `cedar_policy_set_hashes[]`, `so_type_registry_hash`, `xstate_definition_hashes[]` | various | **Restored in -06** — all normative since -02, silently absent in -03 through -05 |
 | FROST `deployment_constraints[]` entry | string | `"frost:t-of-n:<t>-<n>"` |
@@ -115,7 +121,7 @@ function deriveXPID(
 
 **Key custody for high-risk AI**: FROST threshold signing provides multi-party key custody that can be mapped to regulatory requirements for dual control over critical AI infrastructure. For jurisdictions requiring human oversight at the key management layer, the t-of-n signing cluster provides an auditable human-controlled signing quorum — and -06's §15.13 now documents explicitly that the choice of t relative to n is a security/availability tradeoff, not a security-only parameter, which is directly relevant to any procurement or audit standard that evaluates availability alongside integrity.
 
-**Structural CVE defenses with normative analysis**: §15.10 and §15.11 document the specific attack classes that KIA's architecture structurally prevents. As of -06, the underlying schema these defenses depend on has been verified complete — a real gap existed for three revisions where the documented defense assumed a field the schema didn't actually specify.
+**CVE defenses with normative analysis**: §15.10 (identity takeover) and §15.11 (attestation relay). -08 corrected §15.11: anchoring identity in hardware is necessary but not sufficient against relay; the Evidence must also be bound to the connection, which the Bound Attestation Exchange now does.
 
 **A new, explicit Privacy Considerations section (§16)** addresses the linkability properties of a persistent cross-context identifier under GDPR Art. 4(1) and APPI — relevant to any DPIA or privacy conformance review of a KIA-conformant deployment.
 
@@ -141,7 +147,7 @@ For collaboration on jurisdiction-specific attestation requirements: [tomsato@my
 
 The attack: register a new agent with a different TPM device while claiming an existing agent's UUID, overwriting the legitimate agent's identity.
 
-KIA's structural prevention: the XPID is not an asserted value. It is derived deterministically from the GEC's `kernel_keypair_fingerprint` and the agent's Party Registry entry hash. An attacker cannot claim an existing XPID without possessing the original key material or compromising the Party Registry entry. Any XPID presented without matching derivation inputs is immediately detectable. §15.10 documents this with full normative analysis.
+KIA's structural prevention: the XPID is not an asserted value. It is derived deterministically from the operator's `operator_identity` (since -08; `kernel_keypair_fingerprint` through -07) and the agent's Party Registry entry hash. An attacker cannot claim an existing XPID without possessing the original key material or compromising the Party Registry entry. Any XPID presented without matching derivation inputs is immediately detectable. §15.10 documents this with full normative analysis.
 
 **CVE-2026-33697 class: Attestation channel binding relay**
 
@@ -181,7 +187,7 @@ Following an unexpected agent action, a security team needs to prove that the go
 
 ## Security
 
-**Key security properties:** GEC keypair is hardware-rooted and transport-independent. FROST threshold signing distributes key material across t-of-n secure elements. XPID is derivation-based and non-forgeable without key material. INV-9 signs every Event Log entry. Attestation relay attacks of the CVE-2026-33697 class are structurally prevented — and the GEC Manifest schema this depends on is now verified complete after the -06 restoration.
+**Key security properties:** GEC keypair is hardware-rooted. FROST threshold signing distributes key material across t-of-n secure elements. XPID is derivation-based and non-forgeable without the Operator Root key material. INV-9 signs every Event Log entry. Attestation relay of the CVE-2026-33697 class is addressed by binding the GEC's signature to a fresh nonce and the TLS exporter value of the connection (§4.5), not by anchoring alone.
 
 **FROST nonce reuse (§15.8):** Critical security failure in FROST — nonce reuse exposes secret shares. Defense: per-operation nonce generation (CONF-KIA-16, CONF-KIA-17), nonce state must never be checkpointed or persisted.
 
