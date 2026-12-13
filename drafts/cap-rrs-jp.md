@@ -187,7 +187,7 @@ Japan LRI profile registration in the CAP-RRS IANA registry:
 `https://laws.e-gov.go.jp/lri/v1`
 
 Founding Period participation and Digital Agency coordination inquiries:
-tom@myauberge.com
+tomsato@myauberge.jp
 
 ---
 
@@ -374,4 +374,4 @@ Related drafts: [CAP](https://soosproject.ai/drafts/cap) ·
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-jp/)
 - [DR-CAPRRS-INTERP-01](https://soosproject.ai/drafts/cap-rrs-jp) (June 24, 2026)
 - [DR-CAPRRS-INTERP-02](https://soosproject.ai/drafts/cap-rrs-jp) (June 25, 2026)
-- Contact: tom@myauberge.com / デジタル庁・内閣府連携: tom@myauberge.com
+- Contact: tomsato@myauberge.jp / デジタル庁・内閣府連携: tomsato@myauberge.jp

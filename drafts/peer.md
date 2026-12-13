@@ -151,7 +151,7 @@ its originating mandate — even when the two agencies operate under different
 GEC deployments and different policy configurations.
 
 Founding Period participation and bilateral coordination inquiries:
-tom@myauberge.com
+tomsato@myauberge.jp
 
 ---
 
@@ -320,4 +320,4 @@ Related drafts: [CAP](https://soosproject.ai/drafts/cap) ·
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-peer/)
 - [DR-PEER-01 architecture record](https://soosproject.ai/drafts/peer) (June 27, 2026)
 - [DR-PEER-02 competitive landscape](https://soosproject.ai/drafts/peer) (June 29, 2026)
-- Contact: tom@myauberge.com
+- Contact: tomsato@myauberge.jp

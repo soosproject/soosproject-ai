@@ -124,4 +124,4 @@ KEE-2 sits at Layer 0 — Distributed Execution Infrastructure. It extends KEE-1
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-dist/)
 - [KEE-1 (single-node foundation)](/drafts/kee)
 - [PEER (cross-cluster transactions)](/drafts/peer)
-- Contact: tom@myauberge.jp
+- Contact: tomsato@myauberge.jp
