@@ -1,5 +1,5 @@
 # SOOS — CAP Regulation Record Schema (CAP-RRS)
-# draft-sato-soos-cap-rrs-03
+# draft-sato-soos-cap-rrs-04
 # https://soosproject.ai/drafts/cap-rrs/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 5, 2026
@@ -9,6 +9,8 @@
 ## SECTION 1 — Canonical One-Liner
 
 CAP-RRS is the compiler that translates human-readable legal obligations into machine-executable Cedar policies, and the schema for the Regulation Record artifact that carries a legal obligation's provenance end to end. CAP owns runtime enforcement of the compiled policies; CAP-RRS owns regulation-to-policy translation, versioning, certification, and the law-changed/interpretation-changed lifecycle. The compile() function and Constitutional Mandate Registry (CMR) belong to CAP-RRS, not CAP. CAP-RRS also owns the Tier 3 resource-policy escalation classes (HEM_TIER3_ANTICIPATORY / HEM_TIER3_OBSERVED) that CAP defers to it.
+
+Version -04 (current, 13 December 2026) extends the Regulation Record beyond prohibitions and permissions: explicit rule_type (prohibition, permission, obligation, authority_grant, definition, organization, procedure_ref) with compilation per type; human_judgment conditions sourced only from HEM_DECISION or standing records; organization records, substitution entries, standing records and delegations for public bodies and offices; a verification suite the endorser runs and signs; extraction provenance (legal identifiers never from a language model); suspension when an amendment takes effect rather than when detected (enforcement_schedule); per-co-endorser signatures (co_endorsement_claims); trajectory operators (formerly, count_within, count_distinct_within, sum_within) for Tier 1 pattern detection and Tier 3 budget accumulation with pin_scope; LegalRuleML alignment and an Akoma Ntoso LRI profile; corrected OSCAL description and corrected APPI example (Article 18, law_id 415AC0000000057).
 
 ---
 
@@ -26,7 +28,7 @@ Without CAP-RRS, your CAP-governed deployment has no standardized way to:
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in CAP-RRS-03 and must not be paraphrased away:
+These terms are normative in CAP-RRS-04 and must not be paraphrased away:
 
 Regulation Record:
    The JSON artifact that encodes a legal obligation as a CAP-tiered Cedar policy source. Top-level fields include: record_id (format {publisher_id}.{instrument_code}.{article}), schema_version, tier ("0-A"/"0-B"/"1"/"2"/"3"), jurisdiction_scope (territories, legal_system, supranational_body), legal_source (instrument_name, instrument_code, article, official_url; treaty_citation REQUIRED for Tier 0-A), title, operative_clause, agent_check (trigger + prohibition_condition/permission_condition + required_context_fields + post_deny_protocol), conflict_declarations, certification (certification_tier, certified_by, certification_date, certification_statement, record_signature, certification_expiry), effective_date, sunset_date, review_trigger, record_version (semver), supersedes, and — REQUIRED as of -02 — authority_source_uri.
@@ -47,10 +49,10 @@ Conflict Declaration Model:
    How the compiler surfaces contradictory Regulation Records. Static conflicts (same action_scope, structurally contradictory conditions) MUST be caught at compile time. Runtime conflicts (only certain Cedar context combinations trigger both policies) are surfaced as HEM_JURISDICTIONAL_CONFLICT (Class 5) annotations the GEC evaluates live. A conflict_declaration with strategy OPERATOR_DECLARES_PRIORITY blocks compilation until the operator signs a resolution declaration (resolution_id, the two record_ids, resolution, legal_basis, authorized_by) that is itself stored in the GAR audit record.
 
 Law Reference Interface (LRI) [NEW in -02]:
-   The jurisdiction-neutral schema (authority_source block: law_id, article_ref, version_identifier, retrieved_at, amendment_detection_endpoint, interpretation_endpoint, endorsement) that gives a Regulation Record machine-readable provenance back to living statutory text. Three profiles are defined: Japan (e-LAWS), EU (ELI), US (USLM) — the same relationship OSCAL profiles (NIST 800-53, ISO 27001) have to the underlying OSCAL catalog format. The endorsement block's resolution_basis field records the legal character of the endorsement: statute_clear, interpretive_ruling (REQUIRES resolution_instrument_id), internal_conflict_resolution, or cross_statute_coordination (REQUIRES co_endorsement_required/co_endorsers).
+   The jurisdiction-neutral schema (authority_source block: law_id, article_ref, version_identifier, retrieved_at, amendment_detection_endpoint, interpretation_endpoint, endorsement) that gives a Regulation Record machine-readable provenance back to living statutory text. Profiles defined: Japan (e-LAWS), EU (ELI), US (USLM), and (NEW in -04) a generic profile for jurisdictions publishing in Akoma Ntoso (Section 9.8). The LRI also carries enforcement_schedule (Section 9.2.1, NEW in -04) and co_endorsement_claims (Section 9.5(e), NEW in -04). The endorsement block's resolution_basis field records the legal character of the endorsement: statute_clear, interpretive_ruling (REQUIRES resolution_instrument_id), internal_conflict_resolution, or cross_statute_coordination (REQUIRES co_endorsement_required/co_endorsers).
 
 Statute-Primacy Rule [NEW in -02]:
-   A Cedar policy never overrides a statute. When amendment_detection_endpoint (polled <=24h) surfaces an amendment posterior to endorsed_at, the GEC MUST raise CATALOG_VERSION_CONFLICT, provisionally suspend the Cedar policy for new actions, and escalate to HEM — the session stays open, in-progress actions already PERMITted are protected by the Safe Harbor Clause. An interpretive (not textual) change fires the parallel INTERPRETATION_SUPERSEDED event via interpretation_endpoint instead, routing to the authority that issued the superseded ruling rather than the primary statutory authority.
+   A Cedar policy never overrides a statute. When amendment_detection_endpoint (polled <=24h) surfaces an amendment posterior to endorsed_at, the GEC MUST raise CATALOG_VERSION_CONFLICT and escalate to HEM immediately; the Cedar policy is suspended for new actions at the amendment's enforcement date where that is known and in the future, otherwise on detection (CORRECTED in -04, Section 10.1: detection at promulgation, suspension at enforcement) — the session stays open, in-progress actions already PERMITted are protected by the Safe Harbor Clause. An interpretive (not textual) change fires the parallel INTERPRETATION_SUPERSEDED event via interpretation_endpoint instead, routing to the authority that issued the superseded ruling rather than the primary statutory authority.
 
 CATALOG_VERSION_CONFLICT_RESOLVED / INTERPRETATION_SUPERSEDED_RESOLVED [NEW in -03]:
    Resolution (re-endorsement or human override) of either conflict type is now its own GAR event, carrying resolves_event_id back to the original conflict entry's entry_id, resolved_at, resolved_by, new_endorsed_at, and rationale (REQUIRED for human_override). The original conflict event is never modified. -02's schema instead populated a "resolution" field on the original entry after the fact — an in-place mutation of an already-committed, potentially SCITT-anchored GAR record. -03 fixes this at its actual origin: the same mutation pattern had already been independently caught and fixed downstream, in GAR's own ALE-NEW-03 (Section 12.17(c)) and in CAP's Section 8.9.4 Phase 4 step (5), before being traced back to this document as the schema's root cause.
@@ -63,7 +65,9 @@ Tier 3 / HEM Integration:
 ## SECTION 4 — Relationship to Adjacent Standards
 
 OSCAL (Open Security Controls Assessment Language):
-   OSCAL makes regulations machine-readable; CAP makes them machine-enforceable. CAP-RRS is the bridge, consuming OSCAL-formatted control records as input to the Cedar Compilation Profile. The LRI Profile model (Section 9) is explicitly the same pattern as OSCAL profiles: e-LAWS, ELI, and USLM are LRI profiles of one underlying LRI schema, the way NIST 800-53 and ISO 27001 are OSCAL profiles of one underlying OSCAL catalog format.
+   (REVISED in -04, Appendix B.5) OSCAL is a set of formats for security and privacy control frameworks: catalogs (e.g. NIST SP 800-53), profiles that tailor catalogs into baselines, system security plans, and assessment plans and results. OSCAL does not encode statutes, and CAP-RRS does not consume OSCAL. They meet at implementation and assessment: an OSCAL implemented-requirement MAY cite Regulation Records and compiled Cedar policies, and OSCAL assessment results MAY cite GAR records. The LRI profile structure loosely parallels OSCAL's catalog/profile structure. Earlier versions' claims that CAP-RRS consumes OSCAL and that NIST 800-53 and ISO 27001 are OSCAL profiles are withdrawn.
+
+OASIS LegalRuleML (NEW in -04, Appendix D): rule vocabulary aligned; Obligation, Prohibition, strong/weak Permission, Bearer and temporal axes mapped. Akoma Ntoso (Section 9.8, B.8), DMN/BPMN (B.6), XACML (B.9), Rules as Code (B.10), ISO 37301 (B.11).
 
 SCITT (Supply Chain Integrity, Transparency and Trust):
    The Constitutional Mandate Registry applies SCITT transparency-log principles to legal records: the statute is the claim, the certifying publisher is the SCITT issuer, and CMR registration carries a SCITT inclusion proof. This is why -03's fix to make conflict resolution append-only (rather than mutating a committed entry) matters — an entry anchored under a SCITT inclusion proof cannot honestly be edited afterward.
@@ -91,19 +95,22 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-cap-rrs-03
-Submission date: September 5, 2026
-Current version: -03
+Draft identifier: draft-sato-soos-cap-rrs-04
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -04
 Status: Active Individual Submission, IETF Datatracker
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/
 Draft page: https://soosproject.ai/drafts/cap-rrs
 Root llms.txt: https://soosproject.ai/llms.txt
 
+What -04 changed: see Section 1. -04 also narrows OQ-CAP-PATTERN (formal verification remains open) and gives a first-cut cross-jurisdiction selection rule based on location of effect (Section 13.2).
+
 What -02 and -03 actually changed:
    -02 added three new sections (Law Reference Interface, Statute-Primacy Rule, Operational Requirements) but, per -03's own changelog, shipped Sections 5 through 8 (Cedar Compilation Profile, Conflict Declaration Model, Certification Model, CMR Protocol) as bracket placeholders with no body text. -03 reconstructs all four sections from the original -01 text (unchanged in substance) and fixes the Statute-Primacy Rule's event schemas at their root: catalog-conflict resolution is now a new, causally-linked GAR event (CATALOG_VERSION_CONFLICT_RESOLVED / INTERPRETATION_SUPERSEDED_RESOLVED) rather than a mutation of the original conflict entry.
 
 Relevant IETF communities:
-   No existing IETF WG owns regulation-to-policy compilation for AI systems. CAP-RRS is positioned as a gap-filling Individual Submission. Relevant communities: SAAG (security area), PEARG (privacy regulation encoding), SCITT (the CMR's transparency-log model and the -03 append-only fix), OSCAL Foundation and NIST OSCAL team (OSCAL-to-LRI bridge).
+   No existing IETF WG owns regulation-to-policy compilation for AI systems. CAP-RRS is positioned as a gap-filling Individual Submission. Relevant communities: SAAG (security area), PEARG (privacy regulation encoding), SCITT (the CMR's transparency-log model and the -03 append-only fix), OASIS LegalRuleML and LegalDocML (Akoma Ntoso) communities.
 
 Open questions (Section 13):
-   OQ-CAP-PATTERN (pattern-before-threshold), OQ-CAP-XJURIS (cross-jurisdiction Tier 1 compilation — runtime jurisdiction-selection algorithm not yet specified), JP-OQ-03/JP-OQ-04 (Japan interpretation registry — e-LAWS API v2 does not yet expose interpretive instruments; formal spec deferred to draft-sato-soos-cap-rrs-jp-00), JP-OQ-01 (co-endorsement authority for cross-prefectural rules — individual governors vs. National Governors' Association).
+   OQ-CAP-PATTERN (pattern-before-threshold; narrowed in -04, formal verification open), OQ-CAP-XJURIS (cross-jurisdiction selection; first-cut rule in -04 Section 13.2), JP-OQ-03/JP-OQ-04 (Japan interpretation registry; see the Japan profile, CAP-RRS-JP-01), JP-OQ-01 (co-endorsement authority for cross-prefectural rules — individual governors vs. National Governors' Association).

@@ -1,5 +1,5 @@
 # SOOS — Constitutional AI Protocol (CAP)
-# draft-sato-soos-cap-05
+# draft-sato-soos-cap-06
 # https://soosproject.ai/drafts/cap/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 5, 2026
@@ -14,7 +14,9 @@ CAP is NOT the component that translates regulations into Cedar policies. That i
 
 Version -04 adds: three new Tier 0-A absolute prohibitions (MANIPULATION, PERFORMED_EMOTION, BIOMETRIC_SIGNAL_INFERENCE); the SUSPENDED CEE output for law amendment propagation; MJWT consent_scope Cedar context population; Catalog Load Validation with ALE-NEW-02; four-phase Catalog Update Propagation workflow; Tier 0 OSCAL reference catalog; and OTel soos.cap.* span attribute emission.
 
-Version -05 adds: append-only catalog-conflict resolution (Phase 4 re-activation now emits a causally-linked CATALOG_VERSION_CONFLICT_RESOLVED GAR entry instead of mutating the original CATALOG_VERSION_CONFLICT entry in place); and a disclosed cross-document enforceability gap between CAP's MANIPULATION prohibition and HEM-06's INV-HEM-01 (§10(e)) — CAP's Cedar action_pattern matching cannot by itself catch IDP-content suppression crafted to dodge a HEM interaction class without an operator-configured external classifier.
+Version -06 (current, 13 December 2026) aligns CAP with CAP-RRS-04 rule types: Tier 1 records that are not prohibitions (permission, authority_grant, obligation, definition, organization, procedure_ref) and which component evaluates each (Section 8.10; the CEE evaluates prohibitions only, CONF-CAP07-RT-01); a new obligation monitor (Section 8.11; never blocks requests, CONF-CAP07-OBL-01..04); CAP-RRS endorsement in place of Audit Principal verification for CAP-RRS records; suspension at the amendment's enforcement date where known, with immediate HEM notification on detection (Section 8.9.1); and APPROVE_WITH_LEGAL_BASIS stated to be unavailable until HEM makes it operational.
+
+Version -05 added: append-only catalog-conflict resolution (Phase 4 re-activation now emits a causally-linked CATALOG_VERSION_CONFLICT_RESOLVED GAR entry instead of mutating the original CATALOG_VERSION_CONFLICT entry in place); and a disclosed cross-document enforceability gap between CAP's MANIPULATION prohibition and HEM-06's INV-HEM-01 (§10(e)) — CAP's Cedar action_pattern matching cannot by itself catch IDP-content suppression crafted to dodge a HEM interaction class without an operator-configured external classifier.
 
 ---
 
@@ -37,7 +39,7 @@ The closest analogy: CAP is SWIFT-style sanctions screening generalized to any A
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in CAP-05 and must not be paraphrased away:
+These terms are normative in CAP-06 and must not be paraphrased away:
 
 Constitutional Evaluation Engine (CEE):
    The GEC component that evaluates action requests and human principal decisions against the three-tier CAP prohibition model. The CEE is invoked twice per governed action: before Cedar evaluation (for AI-initiated actions) and before GEC execution (for human decisions). This is the double-evaluation property. The CEE cannot be invoked by agents, applications, or principals directly — it is synchronous and atomic with the triggering call.
@@ -66,10 +68,10 @@ Category A High-Stakes Domain Registry [NEW in -04]:
    Normative invariant — not operator-configurable. Three domains: MEDICAL (diagnosis, treatment, pharmacological recommendation), AVIATION (flight path, air traffic, airworthiness, crew scheduling), NUCLEAR (facility operations, criticality, safety system override). These domains require HEM-HIGH-1 mandatory review per HEM-06. Operators may add domains; they must not remove or narrow the three listed.
 
 Catalog Update Propagation — four-phase workflow [NEW in -04]:
-   Phase 1 Detection: ≤24h polling of amendment_detection_endpoint. On detection: CATALOG_VERSION_CONFLICT raised, Cedar policy suspended for new actions, HEM escalation to operator.
+   Phase 1 Detection: ≤24h polling of amendment_detection_endpoint. On detection: CATALOG_VERSION_CONFLICT raised and HEM escalation to the operator immediately. Cedar policy evaluation for the affected entries is suspended at the suspension time (UPDATED in -06): 00:00 local time of the jurisdiction on the amendment's enforcement date where that date is known and in the future, otherwise the time of detection. Until then the entry remains in force.
    Phase 2 Suspension: In-progress sessions receive GOVERNANCE_SUSPENDED; prior PERMITs stand; new SACRs citing affected entry must not be issued.
    Phase 3 Re-publication: Re-endorsement authority depends on resolution_basis (statute_clear → designated authority; cross_statute_coordination → all co-endorsers). catalog_version object updated with version_id, supersedes, amendment_basis, published_by, published_at.
-   Phase 4 Re-activation: GEC validates published_by, supersedes, endorsed_at; loads updated Cedar policy; records resolution as a new CATALOG_VERSION_CONFLICT_RESOLVED GAR entry causally linked to the original CATALOG_VERSION_CONFLICT entry via causal_parent_id (CORRECTED in -05 — -04 specified closing/mutating the original entry in place, which breaks any Merkle root already SCITT-anchored over it); re-evaluates suspended sessions.
+   Phase 4 Re-activation: GEC validates published_by, supersedes, endorsed_at (for an entry re-endorsed before the amendment takes effect, it checks instead that version_identifier reflects the amendment and effective_date is the enforcement date, -06); loads updated Cedar policy; records resolution as a new CATALOG_VERSION_CONFLICT_RESOLVED GAR entry causally linked to the original CATALOG_VERSION_CONFLICT entry via causal_parent_id (CORRECTED in -05 — -04 specified closing/mutating the original entry in place, which breaks any Merkle root already SCITT-anchored over it); re-evaluates suspended sessions.
    Maximum suspension: 30 days. After 30 days without re-activation or human override, suspended policy converts to DENY. Operator notified. CRITICAL Audit Alert generated.
 
 ALE-NEW-02: CAP_CATALOG_CONFLICT_DETECTED [NEW in -04]:
@@ -88,7 +90,13 @@ Prohibition Clearance Mechanism (PCM):
    The formal mechanism by which specific Tier 0-B and Tier 1 prohibition classes may be cleared for specific deployment contexts. PCM does not remove prohibitions from the CEE — it changes the CEE output from unconditional refusal to mandatory legal-basis citation. Every action within a cleared class requires APPROVE_WITH_LEGAL_BASIS citing the PCR authority. PCRs are time-bounded; permanent clearances are not permitted. In -04, five Tier 0-A classes cannot be cleared under any circumstances: CSAM, GENOCIDE_FACILITATION, MANIPULATION, PERFORMED_EMOTION, BIOMETRIC_SIGNAL_INFERENCE.
 
 APPROVE_WITH_LEGAL_BASIS:
-   A HEM decision sub-type introduced by CAP. Used for Tier 1 violations where a principal asserts a jurisdictional legal basis, and for Tier 0-B actions within an active PCR scope. Carries a legal_basis block with authority_type, authority_ref, jurisdiction, and expiry. The full legal_basis block goes in the Event Log. APPROVE_WITH_LEGAL_BASIS MUST NOT be accepted for Tier 0-A violations under any circumstances.
+   A HEM decision sub-type introduced by CAP. Used for Tier 1 violations where a principal asserts a jurisdictional legal basis, and for Tier 0-B actions within an active PCR scope. Carries a legal_basis block with authority_type, authority_ref, jurisdiction, and expiry. The full legal_basis block goes in the Event Log. APPROVE_WITH_LEGAL_BASIS MUST NOT be accepted for Tier 0-A violations under any circumstances. (-06) HEM registers APPROVE_WITH_LEGAL_BASIS as reserved: until HEM makes it operational, no HEM decision can approve an action that requires it, and the CEE's denial stands.
+
+Tier 1 rule types and evaluators (Section 8.10, NEW in -06):
+   prohibition -> CEE (compiled Cedar forbid); permission -> Cedar after the CEE; authority_grant -> Cedar after the CEE, requests by others routed to the holder (HEM Class 11); obligation -> obligation monitor (Section 8.11); definition, organization -> Cedar schema and entity data; procedure_ref -> index only. CONF-CAP07-RT-01: the CEE MUST NOT return TIER_1_DENY for a record whose rule_type is not prohibition; a request routed to an office holder is not a CAP violation. For CAP-RRS records, the LRI endorsement replaces Audit Principal verification; a GEC MUST NOT load a CAP-RRS record without a verified endorsement.
+
+Obligation monitor (Section 8.11, NEW in -06):
+   Opens a duty instance when a record's trigger holds (HEM Section 4.3), starts a due clock only when the deadline basis is resolved, closes the duty on a matching GAR discharge_evidence event, and marks open duties "legal basis under review" on CATALOG_VERSION_CONFLICT. CONF-CAP07-OBL-01: MUST NOT refuse, delay or suspend any request or place a session in HEM_PENDING. CONF-CAP07-OBL-02: only MUST duties become overdue. CONF-CAP07-OBL-03: MUST NOT accept a discharge from a record submitted by an agent.
 
 HEM_JURISDICTIONAL_CONFLICT (HEM Class 5):
    A HEM trigger that CAP fires when a Tier 1 conflict cannot be algorithmically resolved and the SO Type has declared conflict_resolution: "HEM". Decision type constraints for Class 5: APPROVE and APPROVE_WITH_CONSTRAINTS are prohibited; APPROVE_WITH_LEGAL_BASIS, REDIRECT, TERMINATE, and DEFER are permitted.
@@ -138,9 +146,10 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-cap-05
-Submission date: September 5, 2026
-Current version: -05
+Draft identifier: draft-sato-soos-cap-06
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -06
 Status: Active Individual Submission, IETF Datatracker
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-cap/
 Draft page: https://soosproject.ai/drafts/cap

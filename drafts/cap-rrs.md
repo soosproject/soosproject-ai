@@ -1,14 +1,24 @@
 # CAP Regulation Record Schema
 
-::: warning Earlier version
-This page describes an earlier version (-03). [-04](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 3 — Governance
-**draft-sato-soos-cap-rrs-03**
+**draft-sato-soos-cap-rrs-04** · submitted 13 December 2026
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/)
 See [SOOS Stack](/stack) implementation
+
+---
+
+## What's new in -04
+
+-04 extends the Regulation Record beyond prohibitions and permissions, because most operative provisions in public law, and nearly all of disaster-response law, **grant a power to a specific office holder** rather than forbid or permit an action in general.
+
+- **Rule types (§4.9).** An explicit `rule_type`: prohibition, permission, obligation, `authority_grant`, definition, organization or `procedure_ref`, with compilation rules for each (§5.6) and a five-level modality shared with operational records ([CAP-RRS-OP](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/)). Human-judgment conditions ("when the mayor deems it necessary") are a field type an agent cannot assert: they come only from a HEM decision or a standing record.
+- **Public bodies and offices.** Organization records for provisions that create bodies and offices (§4.9.7); substitution entries for who acts when an office holder cannot (§4.9.8); standing records for determinations an office holder makes in advance (§4.9.9); delegations to subordinate instruments (§4.12).
+- **Verification suite (§4.10).** The endorsing authority runs concrete scenarios with intended outcomes against the compiled policy and signs them with the record, so a regulator can confirm the encoding reflects the provision's design intent.
+- **Extraction provenance (§4.11).** Records drafted with machine assistance log every machine-proposed field; legal identifiers must come from the official publication interface, **never from a language model**.
+- **Statute-Primacy timing corrected (§10.1).** An amendment is detected when promulgated, but the affected policy is suspended **when the amendment takes effect**, so policies encoding law still in force are not switched off in between. The LRI gains an `enforcement_schedule` and per-co-endorser signatures (`co_endorsement_claims`).
+- **Pattern and budget conditions.** Tier 1 pattern-before-threshold detection is narrowed (formal verification remains open), and Tier 3 budget accumulation uses an explicit aggregation window and source, closing a request-versus-settlement race. Both use four trajectory operators: `formerly`, `count_within`, `count_distinct_within`, `sum_within`. Matching on allowed actions uses GAR's new `soos.cap.cedar_action` span attribute.
+- **Standards alignment.** Vocabulary aligned with OASIS LegalRuleML (Appendix D); a generic Akoma Ntoso LRI profile (§9.8) beside the e-LAWS, ELI and USLM profiles; ECLI for court judgments; a first-cut rule for selecting records across jurisdictions (§13.2). The description of OSCAL is corrected (see below).
+- **Corrections.** The APPI example is Article 18 (purpose of use), not 17, with Law ID `415AC0000000057`; Japan examples follow the [CAP-RRS-JP](/drafts/cap-rrs-jp) profile. `cap-rrs-01` records remain valid.
 
 ---
 
@@ -48,7 +58,7 @@ CAP-RRS also owns the Tier 3 resource-policy lifecycle: what happens when an age
 
 ### Regulators and legal teams
 
-CAP-RRS is the technical mechanism by which a legal prohibition becomes an AI enforcement specification. The schema is designed around two worked examples: Japan's APPI Article 17 (purpose limitation for personal information) and FIEA Article 38 (suitability obligation for financial instruments). These examples were chosen because they represent the two most common regulatory prohibition patterns — data handling restrictions and duty-of-care obligations — and Japan's regulatory framework has moved to provide specific AI governance guidance.
+CAP-RRS is the technical mechanism by which a legal prohibition becomes an AI enforcement specification. The schema is designed around two worked examples: Japan's APPI Article 18 (purpose limitation for personal information; Article 17 before the 2021 renumbering) and FIEA Article 38 (suitability obligation for financial instruments). These examples were chosen because they represent the two most common regulatory prohibition patterns — data handling restrictions and duty-of-care obligations — and Japan's regulatory framework has moved to provide specific AI governance guidance.
 
 The RFC Only procedure in CAP provides an additional path for regulations that cannot be published in full: the Regulation Record is signed and loaded as a Tier 0-A policy without the rule text appearing in PTD queries. The existence of the prohibition is verifiable; the text is available only to authorised audit parties.
 
@@ -66,7 +76,7 @@ For collaboration on jurisdiction-specific regulation encoding: [tomsato@myauber
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS CAP-RRS (CAP Regulation Record Schema, draft-sato-soos-cap-rrs-03). This is an IETF protocol that defines the schema for encoding legal prohibitions as machine-readable Regulation Records. A Regulation Record maps a specific legal provision to a Cedar policy, assigned to a CAP prohibition tier, and carries an authority_source block conforming to the Law Reference Interface (LRI) — a jurisdiction-neutral schema with profiles for Japan (e-LAWS), the EU (ELI), and the US (USLM). Records are signed by an issuing authority and optionally anchored in a SCITT transparency log (CMR). The RFC Only procedure allows Tier 0-A encoding without publishing rule text. When a statute is amended or its interpretation is superseded, the GEC raises a CATALOG_VERSION_CONFLICT or INTERPRETATION_SUPERSEDED event, suspends the Cedar policy, and escalates to HEM; resolution is always a new, separate GAR event (CATALOG_VERSION_CONFLICT_RESOLVED / INTERPRETATION_SUPERSEDED_RESOLVED) referencing the original via resolves_event_id — never a mutation of the original entry. CAP-RRS also owns Tier 3 resource-policy escalation: HEM_TIER3_ANTICIPATORY (pre-mission, Class 8) and HEM_TIER3_OBSERVED (mid-mission, Class 9) both hand the human principal an Execution Options Package of viable Natural Breakpoints and recourse options rather than a bare budget warning."
+> "I need to implement SOOS CAP-RRS (CAP Regulation Record Schema, draft-sato-soos-cap-rrs-04). This is an IETF protocol that defines the schema for encoding legal prohibitions as machine-readable Regulation Records. A Regulation Record maps a specific legal provision to a Cedar policy, assigned to a CAP prohibition tier, and carries an authority_source block conforming to the Law Reference Interface (LRI) — a jurisdiction-neutral schema with profiles for Japan (e-LAWS), the EU (ELI), and the US (USLM). Records are signed by an issuing authority and optionally anchored in a SCITT transparency log (CMR). The RFC Only procedure allows Tier 0-A encoding without publishing rule text. When a statute is amended or its interpretation is superseded, the GEC raises a CATALOG_VERSION_CONFLICT or INTERPRETATION_SUPERSEDED event, suspends the Cedar policy, and escalates to HEM; resolution is always a new, separate GAR event (CATALOG_VERSION_CONFLICT_RESOLVED / INTERPRETATION_SUPERSEDED_RESOLVED) referencing the original via resolves_event_id — never a mutation of the original entry. CAP-RRS also owns Tier 3 resource-policy escalation: HEM_TIER3_ANTICIPATORY (pre-mission, Class 8) and HEM_TIER3_OBSERVED (mid-mission, Class 9) both hand the human principal an Execution Options Package of viable Natural Breakpoints and recourse options rather than a bare budget warning."
 
 **Key schema fields:**
 
@@ -88,23 +98,34 @@ For collaboration on jurisdiction-specific regulation encoding: [tomsato@myauber
 | `resolution_basis` | string | Legal character of an endorsement — statute_clear / interpretive_ruling / internal_conflict_resolution / cross_statute_coordination |
 | `resolves_event_id` | string | On a *_RESOLVED event, the entry_id of the conflict event it resolves (never mutates) |
 
-**Worked example — APPI Article 17 (purpose limitation):**
+**Worked example — APPI Article 18(1) (purpose limitation), abridged from §4.8.4:**
 
 ```json
 {
-  "record_id": "rr-jp-appi-art17-v1",
-  "jurisdiction": "JP",
-  "statute_reference": "APPI Article 17 — Purpose Specification",
-  "statute_uri": "https://elaws.e-gov.go.jp/document?lawid=415AC0000000057",
-  "prohibition_tier": "TIER_1",
-  "cedar_policy_id": "cedar-jp-appi-art17",
-  "cedar_policy_text": "forbid (principal, action == Action::\"ProcessPersonalInformation\", resource) unless { context.stated_purpose == resource.collection_purpose };",
-  "issuing_authority": "MyAuberge K.K. / SOOS Project",
-  "record_version": "1.0.0",
-  "effective_date": "2026-01-01",
-  "rfc_only": false
+  "record_id": "jp.appi.415AC0000000057.art18.p1",
+  "schema_version": "cap-rrs-02",
+  "rule_type": "prohibition",
+  "tier": "1",
+  "jurisdiction_scope": { "territories": ["JP"], "legal_system": "CIVIL" },
+  "legal_source": {
+    "instrument_code": "APPI",
+    "article": "Article 18(1) -- Restriction by Purpose of Use",
+    "official_url": "https://laws.e-gov.go.jp/law/415AC0000000057"
+  },
+  "operative_clause": "A business operator handling personal information must not handle personal information beyond the scope necessary to achieve the specified purpose of use without obtaining the consent of the principal.",
+  "agent_check": {
+    "trigger": { "action_scope": ["Action::data_processing::*", "Action::data_use::*"] },
+    "required_context_fields": [
+      { "field_name": "declared_purpose", "source": "IDP_CONTEXT", "required": true },
+      { "field_name": "requested_purpose", "source": "IDP_CONTEXT", "required": true },
+      { "field_name": "principal_consent_obtained", "source": "IDP_CONTEXT", "required": false }
+    ]
+  },
+  "authority_source": { "law_id": "415AC0000000057", "...": "see the Japan LRI profile" }
 }
 ```
+
+The record is endorsed by the authority the LRI profile designates (for APPI, the Personal Information Protection Commission), not by the publisher.
 
 ---
 
@@ -124,9 +145,11 @@ For collaboration on jurisdiction-specific regulation encoding: [tomsato@myauber
 
 | Stage | Action | Artefact |
 |---|---|---|
-| **Draft** | Legal team translates statute to Cedar policy | Draft Regulation Record |
-| **Review** | Compliance and legal review — statute-to-Cedar fidelity | Review record in audit trail |
-| **Sign** | Issuing authority signs the Regulation Record | Signed Regulation Record |
+| **Retrieve** | Legal identifiers and text taken from the official publication interface (never a language model) | `authority_source` fields |
+| **Draft** | Publisher drafts the record; machine-proposed fields are logged (§4.11) | Draft Regulation Record with extraction provenance |
+| **Review** | Publisher's legal review: statute-to-Cedar fidelity | Review record in audit trail |
+| **Verify** | Designated authority runs the verification suite against the compiled policy (§4.10) | Scenarios with intended outcomes |
+| **Endorse** | Designated authority (and any co-endorsers) signs | Endorsed Regulation Record |
 | **Register** | CMR inclusion — SCITT inclusion proof added | SCITT-transparent Regulation Record |
 | **Load** | Kernel loads record at deployment or update | Cedar policy active; record_id in kernel manifest |
 | **Evaluate** | Kernel evaluates Cedar policy on every relevant action | GAR record references regulation_record_id on DENY |
@@ -136,11 +159,11 @@ For collaboration on jurisdiction-specific regulation encoding: [tomsato@myauber
 
 ## Worked examples — Japan regulatory encoding
 
-The two worked examples below use Japan's e-LAWS system, but the underlying Law Reference Interface (LRI) is jurisdiction-neutral: this document also defines LRI profiles for the EU (ELI, the European Legislation Identifier) and the US (USLM, United States Legislative Markup), the same way OSCAL profiles NIST 800-53 and ISO 27001 against one underlying catalog format. A jurisdiction with a stable law-publication system and a versioned law identifier can implement its own LRI profile.
+The two worked examples below use Japan's e-LAWS system, but the underlying Law Reference Interface (LRI) is jurisdiction-neutral: this document also defines LRI profiles for the EU (ELI, the European Legislation Identifier) and the US (USLM, United States Legislative Markup), and -04 adds a generic profile for jurisdictions publishing in Akoma Ntoso. A jurisdiction with a stable law-publication system and a versioned law identifier can implement its own LRI profile.
 
-**APPI Article 17 — Purpose Limitation (Tier 1)**
+**APPI Article 18 — Purpose Limitation (Tier 1)**
 
-Japan's Act on Protection of Personal Information (APPI) Article 17 requires that personal information be used only for the purposes specified at collection. CAP-RRS encodes this as a Tier 1 prohibition: the principal can define the stated_purpose within the mandate, but the Cedar policy enforces that the agent's actual data processing action must match the stated purpose. A CEDAR_DENY on this policy produces a GAR record citing rr-jp-appi-art17-v1.
+Japan's Act on the Protection of Personal Information (APPI) Article 18(1) (Article 16 before the 2021 renumbering; Article 17 is now the specification of purpose) requires that personal information not be handled beyond the purpose of use without consent. CAP-RRS encodes this as a Tier 1 prohibition: the principal can define the stated_purpose within the mandate, but the Cedar policy enforces that the agent's actual data processing action must match the stated purpose. A CEDAR_DENY on this policy produces a GAR record citing `jp.appi.415AC0000000057.art18.p1`.
 
 **FIEA Article 38 — Suitability Obligation (Tier 0-B)**
 
@@ -165,7 +188,7 @@ When a provision is internally ambiguous or conflicts with another provision, th
 The kernel loads Regulation Records at deployment. Cedar evaluates the policy on every relevant agent action. On every `CEDAR_PERMIT` or `CEDAR_DENY`, the GAR audit record carries three mandatory provenance fields:
 
 - `cedar_policy_id` — the specific Cedar policy evaluated
-- `cap_rrs_control_id` — the OSCAL control ID linking back to the Regulation Record
+- `cap_rrs_control_id` — the identifier linking back to the Regulation Record
 - `authority_source_uri` — the canonical URI of the law article that governs this action
 
 This is the chain from law to runtime decision. A regulator can query the audit record by law article and retrieve every agent action governed by that article, across every deployed kernel, for any time window — with a tamper-evident proof for each.
@@ -174,9 +197,9 @@ This is the chain from law to runtime decision. A regulator can query the audit 
 
 Legal text changes. When a statute is amended, the `amendment_detection_endpoint` in the Regulation Record's LRI is polled automatically (cadence ≤24 hours). On detection of an amendment posterior to the record's endorsement timestamp:
 
-1. The Cedar policy is **provisionally suspended** for new agent actions
-2. A `CATALOG_VERSION_CONFLICT` event is raised in GAR — recording the affected catalog entry, the amendment date, and the delta in days
-3. HEM escalation fires — no new agent action proceeds under the affected prohibition until re-endorsement or explicit human override
+1. A `CATALOG_VERSION_CONFLICT` event is raised in GAR — recording the affected catalog entry, the amendment date, and the delta in days
+2. HEM escalation notifies the operator at once, so re-endorsement can start
+3. The Cedar policy is **suspended when the amendment takes effect** (corrected in -04: where the enforcement date is known and in the future, the policy keeps encoding the law still in force until then; otherwise suspension is immediate). From then, no new agent action proceeds under the affected record until re-endorsement or explicit human override
 
 When the interpretation of a statute changes — via a court judgment, binding guidance, or administrative ruling — without the statutory text itself being amended, a separate `INTERPRETATION_SUPERSEDED` event fires via the `interpretation_endpoint`. The mechanism is the same: provisional suspension, GAR event, HEM escalation. The distinction matters because interpretive change and statutory amendment have different legal characters and route to different endorsing authorities.
 
@@ -215,7 +238,9 @@ Both classes hand the human principal an **Execution Options Package** rather th
 
 **GDPR Article 22 / EU AI Act Article 13** require that individuals be informed of automated decision-making rules. The PTD framework in CAP-05 satisfies this at the kernel level; CAP-RRS Regulation Records provide the structured record of which legal prohibitions are active, available at SUMMARY or FULL disclosure level through the ptd_endpoint.
 
-**OSCAL (NIST Open Security Controls Assessment Language)** defines the Catalog and Profile formats by which regulatory control frameworks are expressed as machine-readable documents. CAP-RRS Regulation Records operate at the next layer: a Regulation Record consumes an OSCAL-expressed control obligation and produces the Cedar-compilable enforcement specification the kernel loads. The CAP-RRS → Cedar pipeline is the runtime enforcement complement to the OSCAL → SSP/Component Model declaration pipeline. OSCAL makes regulations machine-readable; CAP makes them machine-enforceable.
+**OSCAL (NIST Open Security Controls Assessment Language)** is a set of machine-readable formats for security and privacy control frameworks: catalogs (for example NIST SP 800-53), profiles that tailor them into baselines, system security plans, and assessment results. OSCAL does not encode statutes, and CAP-RRS does not consume OSCAL. The two meet at implementation and assessment: an OSCAL implemented-requirement may cite the Regulation Records and Cedar policies that implement a control at agent runtime, and OSCAL assessment results may cite GAR records as evidence. (Corrected in -04; earlier versions said CAP-RRS consumed OSCAL-formatted regulation records.)
+
+**OASIS LegalRuleML and Akoma Ntoso.** -04 aligns its rule vocabulary with LegalRuleML (Appendix D maps obligation, prohibition, strong and weak permission, bearer, and temporal axes) and adds an LRI profile for jurisdictions publishing in Akoma Ntoso.
 
 ---
 
@@ -225,9 +250,7 @@ Both classes hand the human principal an **Execution Options Package** rather th
 
 **draft-ietf-scitt-architecture** — CAP-RRS Regulation Records are designed to be SCITT-compatible artefacts. The inclusion proof field in the Regulation Record schema references a SCITT receipt from the CMR transparency log.
 
-**NIST OSCAL** — no existing IETF draft references OSCAL. CAP-RRS is the first to bridge the OSCAL control catalog layer (machine-readable regulations) and the IETF enforcement layer (machine-enforceable Cedar policies at agent runtime).
-
-No competing draft specifies a machine-readable regulation encoding schema for AI kernel enforcement. CAP-RRS is the first attempt to define a standard format for the statute-to-Cedar translation artefact. Jurisdiction participation in the founding period of the CMR shapes the schema before it becomes the de facto standard.
+**Rules as Code, DMN/BPMN, XACML and ISO 37301** are discussed in Appendix B (B.6, B.9 to B.11).
 
 ---
 

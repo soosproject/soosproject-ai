@@ -1,14 +1,22 @@
 # Constitutional AI Protocol
 
-::: warning Earlier version
-This page describes an earlier version (-05). [-06](https://datatracker.ietf.org/doc/draft-sato-soos-cap/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 3 — Governance
-**draft-sato-soos-cap-05**
+**draft-sato-soos-cap-06** · submitted 13 December 2026
 See full draft text: [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap/)
 See [SOOS Stack](/stack) implementation
+
+---
+
+## What's new in -06
+
+-06 aligns CAP with the rule types of the [Regulation Record Specification](/drafts/cap-rrs) (CAP-RRS-04).
+
+- **Tier 1 is no longer only prohibitions (§8.10).** Public law mostly grants powers, imposes duties, defines terms and creates bodies and offices. CAP-RRS encodes these as Tier 1 records of other rule types, and CAP now says what evaluates each: the Constitutional Evaluation Engine (CEE) evaluates **prohibitions** only; permissions and grants of authority are evaluated by Cedar after the CEE (a request by anyone other than the office holder is routed to the holder through HEM); **obligations** go to a new obligation monitor; definitions and organization records become Cedar schema and entity data. The CEE MUST NOT return `TIER_1_DENY` on a record that is not a prohibition (CONF-CAP07-RT-01), and a request routed to an office holder is not a CAP violation.
+- **Obligation monitor (§8.11).** Cedar evaluates requests; it cannot say that something must happen. The monitor opens a duty when a record's trigger holds, starts a due clock where a deadline is defined, and closes the duty when the matching GAR evidence of discharge appears. It never refuses, delays or suspends a request (CONF-CAP07-OBL-01), only `MUST` duties become overdue, and an agent cannot discharge a duty by submitting a record.
+- **Endorsement replaces Audit Principal verification for CAP-RRS records.** A GEC must not load a CAP-RRS record without a verified endorsement from the authority its LRI profile designates.
+- **Suspension when the amendment takes effect (§8.9).** Where an amendment's enforcement date is known and in the future, the policy is suspended at 00:00 local time on that date, not when the amendment is detected: until then it encodes the law still in force. The operator is notified through HEM **immediately on detection**, so re-endorsement can happen before the suspension.
+- **APPROVE_WITH_LEGAL_BASIS is not yet available.** HEM registers it as reserved; until HEM makes it operational, no HEM decision can approve an action that requires it, and the CEE's denial stands.
+- Corrected HEM cross-references; relationship to HEM Classes 11 to 13 stated.
 
 ---
 
@@ -64,7 +72,7 @@ The companion draft CAP-RRS provides the schema for encoding actual legal prohib
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS CAP (Constitutional AI Protocol, draft-sato-soos-cap-05). This protocol uses Cedar as its policy engine to enforce constitutional prohibitions on AI agent actions before every GEC.transition() call. There are five prohibition tiers: Tier 0-A (absolute, no override — five classes including MANIPULATION, PERFORMED_EMOTION, BIOMETRIC_SIGNAL_INFERENCE added in -04), Tier 0-B (clearable with PCR), Tier 1 (jurisdictional), Tier 2 (operator ethics), Tier 3 (resource limits). The CEE has four outputs: PERMIT, CONSTITUTIONAL_VIOLATION, SUSPENDED (added in -04 — policy in amendment suspension, session stays open), and the tier-specific outputs TIER_1_DENY etc. The kernel must populate Cedar context from MJWT consent_scope at session start: context.data_subject_consent, context.consent_purpose_codes, context.consent_data_categories, context.consent_jurisdiction, context.consent_expiry, context.consent_source. These fields are kernel-derived and must not be overridable by the agent. On every Cedar evaluation, the kernel must emit five OTel span attributes: soos.cap.cedar_policy_id, soos.cap.cap_rrs_control_id, soos.cap.authority_source_uri, soos.cap.tier, soos.cap.conflict_detected. Two things new in -05: catalog-conflict resolution (§8.9.4 step 5) must emit a new CATALOG_VERSION_CONFLICT_RESOLVED GAR entry causally linked to the original via causal_parent_id — never mutate the original entry in place. And the MANIPULATION prohibition's Cedar action_pattern matching cannot by itself catch IDP-content suppression crafted to dodge a HEM interaction class (see draft-sato-soos-hem-06 §10(e)); that requires the external classifier described in CAP's Security Considerations, which is not optional if you're relying on the HEM-side invariant holding."
+> "I need to implement SOOS CAP (Constitutional AI Protocol, draft-sato-soos-cap-06). This protocol uses Cedar as its policy engine to enforce constitutional prohibitions on AI agent actions before every GEC.transition() call. There are five prohibition tiers: Tier 0-A (absolute, no override — five classes including MANIPULATION, PERFORMED_EMOTION, BIOMETRIC_SIGNAL_INFERENCE added in -04), Tier 0-B (clearable with PCR), Tier 1 (jurisdictional), Tier 2 (operator ethics), Tier 3 (resource limits). The CEE has four outputs: PERMIT, CONSTITUTIONAL_VIOLATION, SUSPENDED (added in -04 — policy in amendment suspension, session stays open), and the tier-specific outputs TIER_1_DENY etc. The kernel must populate Cedar context from MJWT consent_scope at session start: context.data_subject_consent, context.consent_purpose_codes, context.consent_data_categories, context.consent_jurisdiction, context.consent_expiry, context.consent_source. These fields are kernel-derived and must not be overridable by the agent. On every Cedar evaluation, the kernel must emit five OTel span attributes: soos.cap.cedar_policy_id, soos.cap.cap_rrs_control_id, soos.cap.authority_source_uri, soos.cap.tier, soos.cap.conflict_detected. Two things new in -05: catalog-conflict resolution (§8.9.4 step 5) must emit a new CATALOG_VERSION_CONFLICT_RESOLVED GAR entry causally linked to the original via causal_parent_id — never mutate the original entry in place. And the MANIPULATION prohibition's Cedar action_pattern matching cannot by itself catch IDP-content suppression crafted to dodge a HEM interaction class (see draft-sato-soos-hem-06 §10(e)); that requires the external classifier described in CAP's Security Considerations, which is not optional if you're relying on the HEM-side invariant holding."
 
 **Key schema fields:**
 
@@ -187,7 +195,7 @@ The Tier 0 OSCAL reference catalog at `https://soosproject.ai/catalogs/tier0-ref
 
 **Japan disaster response — law amendment during active deployment**
 
-A 防災AX deployment is running under a Cabinet Office ordinance governing data sharing across agencies during a disaster. Mid-operation, a Diet amendment changes the data handling provisions. Within 24 hours, the GEC detects the amendment, enters SUSPENDED state for the affected Cedar policy, and returns `GOVERNANCE_SUSPENDED` to in-flight sessions. Sessions that already completed a data transfer under the prior PERMIT are protected — the GAR record carries `endorsed_at` at time of evaluation. The Cabinet Office designated authority re-endorses the updated catalog. The GEC re-activates within the propagation window. The full trace — suspension, re-endorsement, re-activation — is in GAR and available to the 防災庁 inspector.
+A 防災AX deployment is running under a Cabinet Office ordinance governing data sharing across agencies during a disaster. Mid-operation, a Diet amendment changes the data handling provisions. Within 24 hours, the GEC detects the amendment and notifies the operator at once. When the amendment takes effect, the affected Cedar policy enters SUSPENDED state and in-flight sessions receive `GOVERNANCE_SUSPENDED`; if the designated authority re-endorses before then, there is no gap. Sessions that already completed a data transfer under the prior PERMIT are protected — the GAR record carries `endorsed_at` at time of evaluation. The Cabinet Office designated authority re-endorses the updated catalog. The GEC re-activates within the propagation window. The full trace — suspension, re-endorsement, re-activation — is in GAR and available to the 防災庁 inspector.
 
 **Enterprise constitutional layer — manipulation prohibition**
 
@@ -215,7 +223,7 @@ A national AI authority audits a SOOS deployment for EU AI Act Article 5 complia
 
 **MJWT** ([/drafts/mjwt](/drafts/mjwt)) is a normative dependency added in CAP-04. The `consent_scope` claim in the session MJWT is the source for kernel-derived Cedar consent context fields. An absent or expired `consent_scope` triggers `HEM_CONSENT_REQUIRED` rather than a silent permit.
 
-No competing draft exists that specifies a tiered constitutional prohibition model for agentic AI systems at the kernel layer, with catalog versioning, law amendment propagation, and kernel-derived consent context. CAP-05 is the current state of the art in this space.
+No competing draft exists that specifies a tiered constitutional prohibition model for agentic AI systems at the kernel layer, with catalog versioning, law amendment propagation, and kernel-derived consent context. CAP-06 is the current version.
 
 ---
 

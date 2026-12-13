@@ -193,8 +193,8 @@ Procedures: CAP-RRS-OP (draft-sato-soos-cap-rrs-op-00).
 Audit and escalation: GAR (CATALOG_VERSION_CONFLICT,
 INTERPRETATION_SUPERSEDED), HEM (authority routing, escalation).
 Data source: e-LAWS and the e-Gov Law API Version 2, used as they are.
-Related: AI臨調 discussion paper (Themes 21, 22); OSCAL
-jurisdiction-profile pattern.
+Related: AI臨調 discussion paper (Themes 21, 22); the ELI, USLM and
+Akoma Ntoso LRI profiles in CAP-RRS-04.
 
 ---
 

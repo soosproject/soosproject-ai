@@ -268,9 +268,9 @@ retroactivity and trust protection apply when interpretations change. The
 endorsement model, `INTERPRETATION_SUPERSEDED` and the GAR record are this
 profile's answers.
 
-**OSCAL.** As NIST SP 800-53 and ISO 27001 are profiles of one control format,
-the Japan e-LAWS binding is one profile of the LRI; EU and US profiles would sit
-beside it.
+**Other LRI profiles.** CAP-RRS-04 also defines LRI profiles for the EU (ELI) and
+the US (USLM), and a generic profile for jurisdictions publishing in Akoma Ntoso.
+The Japan profile is one of these bindings of the same generic schema.
 
 ---
 
