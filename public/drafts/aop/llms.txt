@@ -1,5 +1,5 @@
 # SOOS — Agent Orchestration Protocol (AOP)
-# draft-sato-soos-aop-02
+# draft-sato-soos-aop-04
 # https://soosproject.ai/drafts/aop/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 4, 2026
@@ -20,7 +20,7 @@ Without AOP: existing agent frameworks (LangGraph, CrewAI, AutoGen, OpenAI Swarm
 
 The failure mode: a multi-agent system that is governed at the per-action level (via AEP/IDP/CAP) but ungoverned at the mission level can still produce ungoverned outcomes. AOP closes this gap.
 
-Without AOP's Denial of Service treatment (Section 15.6, new in -02): a compromised or malfunctioning orchestrator can exhaust GEC, MAD, KIA, and GAR capacity purely through repetition or breadth -- an unbounded single-level Sub-Goal DAG, unbounded AT_RISK-triggered re-planning cycles, or depth-respecting spawn flooding -- while never individually violating any per-request bound this document defines.
+Without AOP's Denial of Service treatment (Section 15.6, new in -02; fan-out bounded in -04): a compromised or malfunctioning orchestrator can exhaust GEC, MAD, KIA, and GAR capacity purely through repetition or breadth -- an unbounded single-level Sub-Goal DAG, unbounded AT_RISK-triggered re-planning cycles, or depth-respecting spawn flooding -- while never individually violating any per-request bound this document defines.
 
 The analogy: AOP is to multi-agent orchestration what air traffic control is to aviation. ATC does not fly planes; AOP does not run agents. ATC assigns routes, manages separation, and escalates conflicts. AOP declares missions, governs spawning, tracks sub-goal state, detects AT_RISK before failures, and escalates re-planning decisions that exceed autonomous authority.
 
@@ -44,7 +44,7 @@ Sub-Goal:
    Bounded task within a mission assigned to a single sub-agent via Assignment Primitive. Has its own EOD, SACR, and AEP session. Composed into the sub-goal DAG.
 
 Sub-Goal DAG:
-   Directed acyclic graph of sub-goals in Mission Plan SO. Edges carry dependency_type: SEQUENTIAL | PARALLEL | CONDITIONAL. DAG is acyclic: sub-goal MUST NOT depend on itself or a descendant. No maximum node count or fan-out is specified normatively (see Denial of Service, Section 15.6).
+   Directed acyclic graph of sub-goals in Mission Plan SO. Edges carry dependency_type: SEQUENTIAL | PARALLEL | CONDITIONAL. DAG is acyclic: sub-goal MUST NOT depend on itself or a descendant. Since -04, sibling fan-out per node is bounded by max_dag_fanout, a REQUIRED GEC Manifest field with no protocol-suggested default; a Mission Plan SO exceeding it is REJECTED with MISSION_PLAN_FANOUT_EXCEEDED before Mission-Level EOD endorsement (CONF-AOP-SEC-15). At runtime, a gec.spawnSubAgent() call that would exceed the parent's MAD max_concurrent_children live children is REJECTED with ALE-SPAWN-05 SPAWN_FANOUT_EXCEEDED (Section 15.2a, CONF-AOP-SEC-14). Total node count is not separately capped.
 
 Assignment Primitive:
    Governed handoff from orchestrating agent to sub-agent. MUST carry: sacr_id (committed SACR reference), sub_goal_id, mission_plan_id, endorsed_eod_id (Endorsed Sub-Goal EOD), ephemeral_kia_ref, replan_authority, hub_routing_id. GEC-signed; sub-agent MUST verify signature before proceeding (CONF-AOP-ASSIGN-01).
@@ -94,7 +94,7 @@ mission_context (Sub-Goal EOD extension field):
 CONF-AOP-AUDIT-01:
    Every Assignment Primitive MUST carry a valid sacr_id referencing a committed SACR record. Assignment without committed SACR MUST be REJECTED.
 
-Denial of Service (Section 15.6, NEW in -02):
+Denial of Service (Section 15.6, NEW in -02; (a) closed in -04 by max_dag_fanout and the Section 15.2a runtime breadth check; (b) and (c) remain open):
    RFC 3552 Section 3 and BCP 72 require Security Considerations to address Denial of Service explicitly; -00 and -01 did not. Three volumetric attack surfaces, each distinct from the depth-limit-bypass concern in Section 15.2 -- each respects every per-request bound this document defines and is still capable of resource exhaustion through repetition or breadth alone: (a) unbounded Sub-Goal DAG fan-out and size -- no documented maximum node count or single-level sibling count; (b) unbounded AT_RISK-triggered re-planning loops -- nothing bounds how often a re-planning evaluation may be triggered for the same Mission Plan SO, whether from genuine flapping or repeated AGENT_SELF_DECLARED claims; (c) depth-respecting spawn flooding -- a compromised orchestrator issuing a high-frequency, individually-valid, individually-depth-conformant sequence of gec.spawnSubAgent() calls faster than downstream MAD SACR issuance, KIA ephemeral identity provisioning, or GAR ALE-043 recording can absorb. None of the three is normatively bounded in this revision. Implementations SHOULD apply deployment-specific rate limits until normative limits are specified in a future revision. Residual risk: absent normative limits, two conforming GECs may apply materially different volumetric tolerances -- not interoperable, tracked as an open item.
 
 Document-structure fix (-02):
@@ -138,10 +138,10 @@ SCITT:
 
 ## SECTION 5 — Normative SOOS Cross-References
 
-Versions below are those cited by AOP-02 as of its submission.
+Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
-   MAD (draft-sato-soos-mad-04) -- SACR schema and 7-step issuance procedure; hub-only constraint; R-1 through R-8 revocation trigger classes. AOP uses MAD Section 4 for every Assignment Primitive
+   MAD (draft-sato-soos-mad-04) -- SACR schema and 7-step issuance procedure; hub-only constraint; R-1 through R-9 revocation trigger classes. AOP uses MAD Section 4 for every Assignment Primitive
    AEP (draft-sato-soos-aep-03) -- EOD schema, STALLED/PLAN_B_ACTIVE states, per-agent session lifecycle. Every sub-agent in an AOP mission runs its own AEP session
    IDP (draft-sato-soos-idp-05) -- intake_endorsement operation, PD-EOD path, mandate_reference field, RETRY_CONTINUATION
    GAR (draft-sato-soos-gar-07) -- ALE infrastructure, Session Block mechanism. ALE-042 through ALE-055 registered with GAR
@@ -162,10 +162,10 @@ The following drafts depend on AOP:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-aop-02
-Submission date: September 4, 2026
-Expires: March 4, 2027
-Current version: -02
+Draft identifier: draft-sato-soos-aop-04
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -04
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-aop/
@@ -174,4 +174,6 @@ Root llms.txt: https://soosproject.ai/llms.txt
 
 Version history: -00 (initial submission) introduced all core constructs but left the Expected Outcome Declaration, Mission Plan SO, Mission Status SO, Assignment Primitive, Re-planning Authority, AOP-to-GAR Integration, Five-Phase Planning Intelligence Model, and Reference Scenario sections as placeholders -- with a three-way contradiction across them on Sub-Goal EOD endorsement timing relative to SACR issuance. -01 completed the document body and resolved that contradiction: endorsement is gated on SACR existence (after, not before). -02 fixes a document-structure ordering defect (Open Issues section was mis-sequenced), closes -00's open Denial of Service gap with new Section 15.6, and corrects reference-list defects: two normatively cited documents (KIA, CAP-RRS) had no reference-list entry, and ten companion-draft citations used one-off versioned keys matching no defined entry. The Related Work discussion's description of Mission Plan SO / Mission Status SO ownership is corrected to match the Introduction and current reality: both are AOP subtypes, and SOV-03 has removed its own -02 duplicate definition.
 
-Open issues carried forward: the three Denial of Service volumetric surfaces in Section 15.6 (Sub-Goal DAG size/fan-out, re-planning evaluation frequency, spawn call rate) remain normatively unbounded, with deployment-specific rate limiting recommended pending a future revision.
+-03 was editorial (non-versioned KEE-1 citations; HEM, CAP, CAP-RRS citations updated). -04 (13 December 2026) bounded sub-goal DAG fan-out statically (max_dag_fanout, MISSION_PLAN_FANOUT_EXCEEDED, CONF-AOP-SEC-15) and at runtime (MAD max_concurrent_children, ALE-SPAWN-05, CONF-AOP-SEC-14), cross-referenced the spawn-authorization rule as resolving MAD OQ-SPAWN-01, and cited MAD Section 6.1 for sub-agent XPID derivation.
+
+Open issues carried forward: two Denial of Service surfaces in Section 15.6 remain normatively unbounded: (b) re-planning evaluation frequency and (c) spawn call rate (the runtime breadth check dampens but does not rate-limit (c)). Deployment-specific rate limiting is recommended.

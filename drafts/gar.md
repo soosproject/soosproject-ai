@@ -1,14 +1,21 @@
 # Governance Audit Record
 
-::: warning Earlier version
-This page describes an earlier version (-07). [-09](https://datatracker.ietf.org/doc/draft-sato-soos-gar/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 3 — Governance
-**draft-sato-soos-gar-07**
+**draft-sato-soos-gar-09** · submitted 13 December 2026
 See full draft text: [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-gar/)
 See [SOOS Stack](/stack) implementation
+
+---
+
+## What's new in -09
+
+- **Session-Open Record (new Type 6 audit).** Through -08, `session_sequence_number` was committed only in the Session Audit Record at session close, so a compromised GEC could let a session's actions take effect and then suppress the record, leaving only a numbering gap. -09 commits the sequence number in a signed Session-Open Record **before any governed action may execute**, so a suppressed session is provable, not merely inferable (CONF-GAR-SEQ-01). The weakness was raised publicly by Serhii Nikolaichuk on the RATS list.
+- **Mandate binding.** Before opening a session, the GEC resolves the session's mandate against its Sovereign Object and records a `MANDATE_SESSION_BOUND` entry there; failure prevents the session from opening (CONF-GAR-SEQ-02).
+- **Revocation authority.** `ALE_SESSION_REVOKED` records who revoked the mandate (`authority_type`: the human principal, the kernel on its own verified evidence, or the operator) and points to the `MANDATE_REVOKED` entry. New revocation class **R-9** (ordinary revocation by the principal); new events `ALE_MANDATE_HELD` and `ALE_MANDATE_HOLD_RELEASED`. Field names follow MJWT (`mandate_jti`, `revoked_jti`).
+- **Session Block signing.** Before signing, the GEC checks the block against the chain value and span count it computed itself, and refuses to sign on a mismatch (CONF-GAR-BLOCK-03); a session whose block fails that check closes without a signed block and is flagged (CONF-GAR-BLOCK-04). This closes a drop-and-recompute attack reproduced against the sample code in November 2026. The signature is over the raw 32-octet Merkle root.
+- **Corrected claim.** The span hash chain uses no key, so anyone who can write spans can recompute it. Earlier text said it detected deliberate suppression and used separate key material; both claims are withdrawn.
+- **Cedar action on every span.** `soos.cap.cedar_action` is added to PERMIT and DENY spans, so CAP-RRS trajectory conditions can count actions whatever the outcome.
+- -08 was editorial (sibling citations only).
 
 ---
 
@@ -58,7 +65,7 @@ For compliance auditors: the four mandatory provenance fields on every Cedar eva
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS GAR (Governance Audit Record, draft-sato-soos-gar-07). GAR is a SCITT-profile event log for agentic governance decisions. Every governance decision (PERMIT, DENY, ESCALATE, SUSPEND) must be written to GAR before the result is returned. GAR entries have causal ordering via causal_parent_id, which MUST reference an existing sar_id and is verified by the GEC before commitment — a dangling reference is a KERNEL_AUDIT_ANOMALY, not a silently accepted value. Key requirements: (1) the soos.governance.* OTel attribute namespace — MUST emit on every Cedar evaluation: soos.governance.decision, soos.governance.kernel_id, soos.governance.session_id, soos.governance.cap_profile_id, soos.governance.cap_profile_hash; MUST also emit on PERMIT/DENY: soos.cap.subject_digest, soos.cap.cedar_policy_id, soos.cap.cap_rrs_control_id, soos.cap.authority_source_uri, soos.cap.tier, soos.cap.conflict_detected; compute soos.gar.prev_span_hash in the kernel before emission, never in the OTel pipeline. (2) Four mandatory provenance fields on every Cedar evaluation record: subject_digest, cedar_policy_id, cap_rrs_control_id, authority_source_uri. Do NOT independently re-serialize the governed action to compute subject_digest — if an upstream party already established it, carry that value verbatim. (3) The SOOS GAR Processor: filter governance spans by soos.governance.* presence → aggregate by session_id into Session Blocks → compute Merkle root using RFC 9162 §2.1.1 (leaves SHA-256(0x00 || JCS(record)), internal nodes SHA-256(0x01 || left || right), k-split for odd levels — do NOT duplicate the last node) → request KIA signature once per block, not per span → write to GAR storage → periodically anchor Merkle DAG. (4) Authority Lifecycle Events ALE-001 through ALE-012 for the revocation and recovery chain, with revocation_class R-1 through R-8 defined in MAD §3.6.4. ALE-007 (KIA reattestation) fires for R-8 (Compromise) only and MUST be signed by an external KIA Verification Service, not the GEC being re-attested."
+> "I need to implement SOOS GAR (Governance Audit Record, draft-sato-soos-gar-09). GAR is a SCITT-profile event log for agentic governance decisions. Every governance decision (PERMIT, DENY, ESCALATE, SUSPEND) must be written to GAR before the result is returned. GAR entries have causal ordering via causal_parent_id, which MUST reference an existing sar_id and is verified by the GEC before commitment — a dangling reference is a KERNEL_AUDIT_ANOMALY, not a silently accepted value. Key requirements: (1) the soos.governance.* OTel attribute namespace — MUST emit on every Cedar evaluation: soos.governance.decision, soos.governance.kernel_id, soos.governance.session_id, soos.governance.cap_profile_id, soos.governance.cap_profile_hash; MUST also emit on PERMIT/DENY: soos.cap.subject_digest, soos.cap.cedar_policy_id, soos.cap.cap_rrs_control_id, soos.cap.authority_source_uri, soos.cap.tier, soos.cap.conflict_detected; compute soos.gar.prev_span_hash in the kernel before emission, never in the OTel pipeline. (2) Four mandatory provenance fields on every Cedar evaluation record: subject_digest, cedar_policy_id, cap_rrs_control_id, authority_source_uri. Do NOT independently re-serialize the governed action to compute subject_digest — if an upstream party already established it, carry that value verbatim. (3) The SOOS GAR Processor: filter governance spans by soos.governance.* presence → aggregate by session_id into Session Blocks → compute Merkle root using RFC 9162 §2.1.1 (leaves SHA-256(0x00 || JCS(record)), internal nodes SHA-256(0x01 || left || right), k-split for odd levels — do NOT duplicate the last node) → request KIA signature once per block, not per span → write to GAR storage → periodically anchor Merkle DAG. (4) Authority Lifecycle Events ALE-001 through ALE-012 for the revocation and recovery chain, with revocation_class R-1 through R-8 defined in MAD §3.6.4. ALE-007 (KIA reattestation) fires for R-8 (Compromise) only and MUST be signed by an external KIA Verification Service, not the GEC being re-attested."
 
 **Key schema fields:**
 
@@ -157,6 +164,8 @@ The Authority Lifecycle Event (ALE) registry defines structured event types for 
 | ALE-006 | `ALE_CREDENTIAL_RESTORED` | Compromised or expired credential rotated |
 | ALE-007 | `ALE_KIA_REATTESTATION_COMPLETED` | R-8 only; externally signed |
 | ALE-008 | `ALE_AUTHORITY_RESTORED` | All recovery conditions met; lifts `mandate_hold` |
+| `ALE_MANDATE_HELD` | (new in -09, §12.21) | A mandate is placed on hold |
+| `ALE_MANDATE_HOLD_RELEASED` | (new in -09, §12.22) | The hold is released |
 
 **ALE-009 through ALE-012 — multi-agent topology (§12.11–12.14):**
 
@@ -182,7 +191,7 @@ The Authority Lifecycle Event (ALE) registry defines structured event types for 
 
 ALE-NEW-03 through ALE-NEW-06 are the GAR-side audit records for the CAP-RRS Statute-Primacy Rule. CAP-RRS owns the normative schemas; GAR registers the event types and specifies the GAR-side requirements — including that a resolution is always a new entry carrying `resolves_event_id`, never an in-place mutation of the conflict it resolves.
 
-**Revocation trigger classes.** `ALE_SESSION_REVOKED` carries `revocation_class`, one of R-1 through R-8, defined in MAD §3.6.4. R-8 (Compromise) is the class for a mandate or credential believed compromised by external attack, and it carries a structural consequence: ALE entries arising from R-8 revocations **MUST** be signed by an external KIA Verification Service, not by the GEC instance under attestation. A compromised kernel cannot self-attest its own recovery.
+**Revocation trigger classes.** `ALE_SESSION_REVOKED` carries `revocation_class`, one of R-1 through R-9, defined in MAD §3.6.4, plus `authority_type` (who revoked) and `revocation_event_ref` (the matching `MANDATE_REVOKED` entry). R-9, new in -09, is an ordinary revocation by the principal. R-8 (Compromise) is the class for a mandate or credential believed compromised by external attack, and it carries a structural consequence: ALE entries arising from R-8 revocations **MUST** be signed by an external KIA Verification Service, not by the GEC instance under attestation. A compromised kernel cannot self-attest its own recovery.
 
 ---
 
@@ -194,7 +203,7 @@ Construction: the SOOS GAR Processor filters governance spans from the OTel pipe
 
 The GEC then signs the Merkle root with the KIA Governance Identity Keypair — once per block, not per span. FROST threshold signing is RECOMMENDED for clustered high-availability deployments, but is not required for correctness: the same keypair over the same root gives an equivalent guarantee either way. If the signer cannot produce a signature at all, close blocks and retries; an unsigned block is never written.
 
-Tamper detection has two independent layers: the `soos.gar.prev_span_hash` chain detects span modification or deletion within a session; the Merkle root and KIA signature detect any modification of the aggregated block.
+Before signing, the GEC checks the block against the chain value and span count it computed itself and refuses to sign on a mismatch (CONF-GAR-BLOCK-03, new in -09), so a span dropped or inserted between the kernel and the GAR Processor is detected rather than signed. The `soos.gar.prev_span_hash` chain catches accidental corruption, but it uses no key: anyone who can write spans can recompute it, so it is not on its own evidence against deliberate tampering. That comes from the kernel's own check, the Merkle root and KIA signature, and per-entry Event Log signatures for a verifier that cross-checks spans against the Event Log.
 
 A regulator verifying audit integrity needs only the signed Session Block and the published KIA attestation chain — no access to the OTel backend, the GEC infrastructure, or the operator's systems.
 
@@ -258,11 +267,11 @@ An authorization decision produced by a CAN-slot authorizer and the GAR record o
 
 **Compromised-but-signing GEC — stated residual risk (§15):** against a GEC compromised without key extraction, Level 1 and Level 2 non-suppressibility is probabilistic, not guaranteed. Such a GEC can emit well-formed, correctly-signed, false records. The R-8 external-signing carve-out addresses exactly one event type; it does not generalize. At Level 3, RATS hardware attestation is the actual mitigation. Implementations MUST NOT represent Level 1/2 conformance as providing non-suppressibility against this threat class.
 
-**OTel pipeline is untrusted:** `soos.gar.prev_span_hash` is computed by the kernel before emission. Namespace collisions (non-kernel processes emitting `soos.governance.*` attributes) are detected by the GAR Processor via OTel resource attribute validation. Span suppression is detected by hash chain gaps.
+**OTel pipeline is untrusted:** `soos.gar.prev_span_hash` is computed by the kernel before emission. Namespace collisions (non-kernel processes emitting `soos.governance.*` attributes) are detected by the GAR Processor via OTel resource attribute validation. Spans dropped in transit are caught by the GEC's pre-signing check (CONF-GAR-BLOCK-03), not by the unkeyed hash chain alone. A whole suppressed session is caught by the Session-Open Record (new in -09).
 
 **CVE-2026-50141 class defense:** the GEC MUST NOT accept agent-supplied identity claims for `kernel_id`, `soos.governance.kernel_id`, or `xpid`. These MUST be derived from the KIA attestation chain, not from agent-supplied metadata.
 
-**Session Block Merkle integrity:** any span modification changes the Merkle leaf, changes the Merkle root, invalidates the KIA signature. Two independent layers require an attacker to compromise both.
+**Session Block Merkle integrity:** any span modification changes the Merkle leaf, changes the Merkle root, and invalidates the KIA signature. Because the GEC computes its own chain value and span count (and, at Level 2 and 3, its own Merkle root) before signing, an attacker on the span path cannot drop spans and recompute the block.
 
 ---
 

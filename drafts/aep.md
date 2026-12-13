@@ -1,18 +1,20 @@
-# Agentic Execution Protocol
-
-::: warning Earlier version
-This page describes an earlier version (-03). [-05](https://datatracker.ietf.org/doc/draft-sato-soos-aep/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
+# Agent Execution Protocol
 
 Layer 2 — Session Foundation
-**draft-sato-soos-aep-03**
+**draft-sato-soos-aep-05** · submitted 13 December 2026
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-aep/)
 See [SOOS Stack](/stack) implementation
 
 ---
 
-## What's new in AEP-03
+## What's new in -05
+
+- **A fifth stall reason: `STALL_DATA_INCOMPLETE` (§5.4(d1)).** A first deployment stopped a shipping decision because one of twelve inspection results was missing, and had no stall reason to record it under. The new reason covers a session that cannot proceed because required information is missing or incomplete, whether the GEC finds the gap in a delivered Context Package or the agent reports it. The GEC records **references** to the missing items (`missing_data_refs`), never their content. The session follows the existing STALLED path.
+- **A designated reviewer is told about repeated denials (§5.4(g)).** A `STALL_DENY_THRESHOLD` notice now also goes to a designated reviewer: by default, the person who granted the human principal's `MANDATE_ISSUANCE` right in the [Party Registry](https://datatracker.ietf.org/doc/draft-sato-soos-pr/). In the first deployment the human principal was the user asking the questions, so the person who approved that use was never told. An SO Type may designate another reviewer.
+- **Cross-references corrected.** The agent is named by the MJWT `sub` claim (the stale `agent_provider_id` field is gone), and XPID derivation is cited from KIA §6.2. Meaning unchanged.
+- -04 was editorial (the KEE-1 citation became non-versioned, since KEE-1 is never submitted to the Datatracker).
+
+### Added in -03
 
 **Step 4a — DAM Lineage and Residency Validation.** Until this revision, the data governance companion specification (DAM) defined a narrowing rule for how a derived artifact's `data_residency` must be computed from its inputs — but AEP, the protocol that actually produces those artifacts, gave no mechanism to apply it. -03 closes that gap: when a Transition Request carries the new optional `da_production` field, the GEC resolves every referenced input artifact, confirms each is in a `VALID` lifecycle state, and computes the resulting artifact's `data_residency` under the narrowing rule — all of this *before* the transition's Event Stream write occurs, and committed under the same signature as that write.
 
@@ -76,7 +78,7 @@ The Context Package (AEP §7) is the primary operational instrument: `reasoning_
 
 **What to tell your coding assistant:**
 
-> "I need to implement the SOOS AEP-03 governed execution loop (draft-sato-soos-aep-03). The loop has five steps: SENSE, REASON, PLAN, ACT, OBSERVE. Before the first SENSE, my Class 3 agent must submit an EOD (Expected Outcome Declaration) declaring the primary expected SO state, an acceptance envelope, and a pre-declared Plan B. At session open, the GEC derives the XPID from the KIA Party Registry — do not supply XPID from the client side. Each ACT must carry eod_id. After any DENY, the next IDP must carry RETRY_CONTINUATION with a what_changed field referencing specific enrichment fields from the DENY response. If a Transition Request's cedar_action is classified under Action::ProduceAGA, the request MUST also carry da_production: an object with derived_from.direct_inputs and derived_from.context_inputs (arrays of da_id values, may be empty) and external_disclosure (disclosed_to_class: NONE | HUMAN_PRINCIPAL | EXTERNAL_THIRD_PARTY). The GEC resolves every direct_inputs and context_inputs reference, rejects with DA_LINEAGE_UNRESOLVED if any reference doesn't resolve, rejects with DA_LINEAGE_NOT_VALID if a direct_inputs artifact isn't yet in VALID lifecycle state, then computes the new artifact's data_residency as at least as restrictive as the most restrictive data_residency among direct_inputs (a null data_residency imposes no additional restriction). This computation happens before the Event Stream write and commits under the same signature as the state transition — one signed write, not two. If the agent accumulates N consecutive DENYs, the session enters STALLED state. Each AEP phase must emit an OTel span in the soos.aep.* namespace with the mandatory attributes from Section 12.2."
+> "I need to implement the SOOS AEP-05 governed execution loop (draft-sato-soos-aep-05). The loop has five steps: SENSE, REASON, PLAN, ACT, OBSERVE. Before the first SENSE, my Class 3 agent must submit an EOD (Expected Outcome Declaration) declaring the primary expected SO state, an acceptance envelope, and a pre-declared Plan B. At session open, the GEC derives the XPID from the KIA Party Registry — do not supply XPID from the client side. Each ACT must carry eod_id. After any DENY, the next IDP must carry RETRY_CONTINUATION with a what_changed field referencing specific enrichment fields from the DENY response. If a Transition Request's cedar_action is classified under Action::ProduceAGA, the request MUST also carry da_production: an object with derived_from.direct_inputs and derived_from.context_inputs (arrays of da_id values, may be empty) and external_disclosure (disclosed_to_class: NONE | HUMAN_PRINCIPAL | EXTERNAL_THIRD_PARTY). The GEC resolves every direct_inputs and context_inputs reference, rejects with DA_LINEAGE_UNRESOLVED if any reference doesn't resolve, rejects with DA_LINEAGE_NOT_VALID if a direct_inputs artifact isn't yet in VALID lifecycle state, then computes the new artifact's data_residency as at least as restrictive as the most restrictive data_residency among direct_inputs (a null data_residency imposes no additional restriction). This computation happens before the Event Stream write and commits under the same signature as the state transition — one signed write, not two. If the agent accumulates N consecutive DENYs, the session enters STALLED state. Each AEP phase must emit an OTel span in the soos.aep.* namespace with the mandatory attributes from Section 12.2."
 
 **Key schema fields:**
 
@@ -148,7 +150,7 @@ A session is always in one of five states:
 
 **HEM_PENDING** — the session has escalated to a human principal for a decision on a specific action. The agent cannot submit ACT until the human principal responds.
 
-**STALLED** — the agent cannot make progress without human direction. No single action triggered HEM; the session as a whole has hit a progress boundary. Stall reasons: STALL_DENY_THRESHOLD, STALL_PATH_EXHAUSTED, STALL_PLAN_B_BLOCKED, STALL_ITERATION_LIMIT.
+**STALLED** — the agent cannot make progress without human direction. No single action triggered HEM; the session as a whole has hit a progress boundary. Stall reasons: STALL_DENY_THRESHOLD, STALL_PATH_EXHAUSTED, STALL_PLAN_B_BLOCKED, STALL_ITERATION_LIMIT, and STALL_DATA_INCOMPLETE (new in -05: required information is missing; only references to the missing items are recorded). A STALL_DENY_THRESHOLD notice also goes to a designated reviewer.
 
 **PLAN_B_ACTIVE** — the pre-declared EOD Plan B has been activated. Every IDP must carry plan_b_ref. The session closes with PLAN_B_ACHIEVED if the Plan B target is reached.
 

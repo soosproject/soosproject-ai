@@ -1,16 +1,25 @@
 # SOOS — Governance Audit Record (GAR)
-# draft-sato-soos-gar-07
+# draft-sato-soos-gar-09
 # https://soosproject.ai/drafts/gar/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
-# Last updated: September 3, 2026
+# Last updated: December 13, 2026
 
 ---
 
 ## SECTION 1 — Canonical One-Liner
 
-GAR (Governance Audit Record) defines the complete, tamper-evident audit record for a SOOS-governed agent session — the Session Audit Record (SAR), Authority Lifecycle Events (ALEs), five audit types, the SOOS Governance Semantic Convention for OpenTelemetry, the SOOS GAR Processor, and SCITT transparency log anchoring — making the SOOS governance record inspectable by regulators and Verified External Auditors without requiring access to the GEC itself. GAR answers the governance question: can any of this be proven to a regulator?
+GAR (Governance Audit Record) defines the complete, tamper-evident audit record for a SOOS-governed agent session — the Session Audit Record (SAR), Authority Lifecycle Events (ALEs), six audit types, the SOOS Governance Semantic Convention for OpenTelemetry, the SOOS GAR Processor, and SCITT transparency log anchoring — making the SOOS governance record inspectable by regulators and Verified External Auditors without requiring access to the GEC itself. GAR answers the governance question: can any of this be proven to a regulator?
 
-Version -07 is the current version. It is fully self-contained: Sections 1 through 12 are reproduced in full rather than carried forward unreproduced.
+Version -09 (submitted 13 December 2026) is the current version.
+
+What's new in -09:
+- Session-Open Record (new Type 6 audit, CONF-GAR-SEQ-01): session_sequence_number is committed in a signed record BEFORE any governed action may execute, so a suppressed session is provable rather than inferable. Through -08 it was committed only at session close.
+- Mandate binding (CONF-GAR-SEQ-02): before opening a session the GEC resolves its mandate against the Sovereign Object's Typed Graph and commits MANDATE_SESSION_BOUND; failure prevents the session from opening. The Session-Open Record carries sov_binding_event_id and ac_hash (hash of the Accountability Context).
+- Revocation authority: ALE_SESSION_REVOKED gains authority_type and revocation_event_ref; revocation_class gains R-9 (ordinary revocation by the principal); revocation_source gains PRINCIPAL and FEDERATED_ISSUER; revocation_type (DIRECT|CASCADE) and cascade_root_jti restored. New ALE_MANDATE_HELD and ALE_MANDATE_HOLD_RELEASED. Mandate fields renamed to the mandate_jti family, matching MJWT.
+- Session Block pre-signing check (CONF-GAR-BLOCK-03): the GEC checks the block against its own chain value and span count and refuses to sign on mismatch; CONF-GAR-BLOCK-04 closes such a session without a signed block plus a KERNEL_AUDIT_ANOMALY entry. Signature is over the raw 32-octet Merkle root.
+- Withdrawn claims: the span hash chain is unkeyed; it does not use separate key material and does not by itself detect deliberate suppression.
+- New span attribute soos.cap.cedar_action on PERMIT and DENY spans.
+- -08 was editorial (sibling citations).
 
 ---
 
@@ -27,13 +36,13 @@ Without GAR, your SOOS-governed system has no standardized way to:
 - Observe governance decisions in real-time via existing OTel infrastructure — without the soos.governance.* namespace, governance telemetry requires custom export tooling
 - Audit law amendment impacts on deployed kernels, including resolution — ALE-NEW-03 through ALE-NEW-06 record when enforcement was suspended due to statutory change and when it was re-activated, as separate append-only entries
 - Record the full agent revocation and recovery lifecycle — ALE-001 through ALE-012 cover single-agent and multi-agent topology events with strict causal ordering
-- Detect anomalous governance patterns across sessions — the Kernel_Audit_Anomaly event and five audit type framework enable systematic detection; the soos.gar.prev_span_hash chain enables detection of span suppression or modification
+- Detect anomalous governance patterns across sessions — the Kernel_Audit_Anomaly event and six audit type framework enable systematic detection; the Session-Open Record makes a suppressed session provable, and the GEC's pre-signing check catches spans dropped or inserted in transit
 
 ---
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in GAR-07 and must not be paraphrased away:
+These terms are normative in GAR-09 and must not be paraphrased away:
 
 Session Audit Record (SAR):
    The top-level audit artifact for a SOOS agent session. The SAR aggregates all ALE entries, IDP records, CAP Violation Records, HEM escalation and decision records, and final SO state. Sealed by the GEC at session close and signed by the GEC keypair. A Verified External Auditor can request the SAR without accessing the live GEC. Header fields include cap_profile_id, cap_profile_hash, acd_session_id, soos.gar.block_id.
@@ -42,12 +51,12 @@ causal_parent_id:
    Links a SAR to the record that triggered it. MUST reference an existing sar_id, verified by the GEC before SAR commitment. A dangling reference is a KERNEL_AUDIT_ANOMALY finding, not a silently accepted value — matching the referential-integrity requirement already imposed on ALE prior_event_id.
 
 session_sequence_number:
-   Per-session monotonic counter. Gap detection distinguishes a transient concurrent-session-race gap from a persistent one; gap-triggered alerts MUST be rate-limited, since unthrottled gap alerts are themselves an alert-fatigue vector.
+   Per-session monotonic counter, committed before any governed action in the signed Session-Open Record (Type 6, new in -09) and again in the SAR at close. Gap detection distinguishes a transient concurrent-session-race gap from a persistent one; gap-triggered alerts MUST be rate-limited, since unthrottled gap alerts are themselves an alert-fatigue vector.
 
 Authority Lifecycle Events (ALEs):
    The normative event types GAR records as the authority chain evolves. Registry classes: SA (single-agent lifecycle), MA (multi-agent topology), RG (resource governance), CA (constitutional/catalog).
 
-   ALE-001 ALE_SESSION_REVOKED (SA) — fires when a revocation trigger closes the session with closure_reason MANDATE_REVOKED; causal chain root. Carries revocation_class (R-1 through R-8, defined in MAD Section 3.6.4), revocation_reason, revocation_source, trigger_event_ref, completion_state (CLEAN|PARTIAL|UNKNOWN), and cascade fields.
+   ALE-001 ALE_SESSION_REVOKED (SA) — fires when a revocation trigger closes the session with closure_reason MANDATE_REVOKED; causal chain root. Carries revocation_class (R-1 through R-9, defined in MAD Section 3.6.4), authority_type (PRINCIPAL | KERNEL | OPERATOR authority), revocation_event_ref (the MANDATE_REVOKED entry), revocation_type (DIRECT | CASCADE), cascade_root_jti, revocation_reason, revocation_source, trigger_event_ref, completion_state (CLEAN|PARTIAL|UNKNOWN), and cascade fields.
    ALE-002 ALE_AUTHORITY_SUSPENDED (SA) — second causal chain root.
    ALE-003 ALE_PARTIAL_STATE_RECORDED (SA) — MUST be committed immediately when completion_state is PARTIAL or UNKNOWN.
    ALE-004 ALE_RECOVERY_INITIATED (SA) — carries mandate_hold: true. The GEC MUST reject MJWT issuance for an agent with an active mandate_hold.
@@ -108,6 +117,9 @@ Session Block:
 Merkle construction (Section 14.3, CONF-GAR-BLOCK-02):
    RFC 9162 Section 2.1.1 Merkle Tree Hash, used verbatim. Leaves: SHA-256(0x00 || JCS(event_delta_record)), where 0x00 is a single literal octet prepended before hashing and JCS is RFC 8785 applied to the event delta record including block_id. Internal nodes: SHA-256(0x01 || left || right). Odd-length levels use the k-split recursive tree shape (split at k, the largest power of two strictly less than n) — NOT duplicate-node padding. The pre-05 construction combined child hashes without domain separation and duplicated the final node of odd levels; that is structurally the same malleability class as CVE-2012-2459. Security Considerations entry S.15.e names this closure.
 
+Pre-signing check (Section 14.2 Stage 4, CONF-GAR-BLOCK-03 and -04, new in -09):
+   Before signing a Session Block the GEC compares it with the chain value and span count it computed for the session, recomputing the last span's chain value; where spans leave the GEC process before aggregation, and at Levels 2 and 3, it also computes the Merkle root itself. On mismatch it refuses to sign; the session closes without a signed block after at most one further request, and a KERNEL_AUDIT_ANOMALY entry takes its place. The block signature is over the 32 raw octets of the Merkle root.
+
 Signer failure at close (Section 14.3, CONF-GAR-BLOCK-01):
    When the KIA signer cannot produce a signature (for example FROST quorum failure), session close blocks and retries rather than proceeding unsigned, and a KERNEL_AUDIT_ANOMALY Audit Alert is REQUIRED. This satisfies KIA's own CONF-KIA-19.
 
@@ -118,7 +130,7 @@ SOOS GAR Processor (Section 14):
    Six-stage pipeline: (1) Filter — identify governance spans by soos.governance.* presence; (2) Aggregate — group by soos.governance.session_id into Session Blocks; (3) Compute Merkle root; (4) Request KIA signature — once per Session Block at block close, not per span; (5) Write — signed Session Block to GAR tiered storage; (6) Anchor — periodically compute and sign a Merkle DAG anchor across multiple Session Blocks.
 
 Tamper evidence model (Section 14.4):
-   Two independent layers. Layer 1: the soos.gar.prev_span_hash chain within a block — modification of any span breaks the chain; deletion creates a gap. Layer 2: Session Block Merkle root and KIA signature — any span modification changes the Merkle leaf, changes the root, invalidates the signature. An attacker must independently compromise both.
+   The soos.gar.prev_span_hash chain is unkeyed: anyone who can write spans can recompute it, so it catches accidental corruption but is not by itself evidence against deliberate tampering (claims to the contrary withdrawn in -09). Deliberate tampering is detected by: the GEC's pre-signing check (CONF-GAR-BLOCK-03); the Session Block Merkle root and KIA signature; per-entry kernel signatures on Event Log entries, for a verifier that cross-checks spans against the Event Log; and the Session-Open Record for a suppressed session.
 
 OTel pipeline trust model (Section 13.8):
    The OTel pipeline is explicitly untrusted. soos.gar.prev_span_hash is the kernel's integrity instrument, not OTel's. Integrity verification requires: (1) obtain the signed Session Block; (2) recompute the Merkle root; (3) verify the KIA signature using the published KIA attestation chain; (4) verify the prev_span_hash chain. No OTel backend access required.
@@ -138,12 +150,13 @@ CVE-2026-50141 class defense:
 XPID mirror field (Section 8.7):
    xpid REQUIRED on ACD session ALEs (ALE-056 through ALE-063). XPID UUID-v5 for cross-principal audit correlation. MUST be derived from KIA-verified agent identity; the GEC MUST NOT populate it from client-supplied metadata.
 
-Five audit types (Types 1-5):
+Six audit types (Types 1-6):
    Type 1 — GEC Self-Audit: continuous Event Log evaluation; KERNEL_AUDIT_ANOMALY on inconsistency.
    Type 2 — Session-Close Audit: SAR generated unconditionally at session close.
    Type 3 — Event-Triggered Alert: Audit Alerts on normative triggers (KERNEL_AUDIT_ANOMALY, CAP_TRANSPARENCY_VIOLATION, etc.).
    Type 4 — Scheduled Audit: cross-session pattern audit initiated by an Audit Principal.
    Type 5 — On-Demand External Audit: time-limited, scope-limited Verified External Auditor access; produces an Audit Package.
+   Type 6 — Session-Open Record (new in -09): signed commitment of session_sequence_number, sov_binding_event_id and ac_hash before any governed action may execute.
 
 Verified External Auditor:
    A credential class granting time-limited, scope-limited read access to GEC audit artifacts. Regulatory authorities may be issued Verified External Auditor credentials. GEC interfaces MUST enforce scope limitations at the query layer and access grants MUST expire automatically.
@@ -192,12 +205,12 @@ W3C PROV-DM:
 
 ## SECTION 5 — Normative SOOS Cross-References
 
-Versions below are those cited by GAR-07 as of its submission.
+Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
    IDP (draft-sato-soos-idp-05) — IDP records are the primary action-level entries in the SAR; pre-transition IDP commitment is the foundational audit artifact GAR aggregates
    KIA (draft-sato-soos-kia-05) — the Governance Identity Keypair (GIK) that signs Session Block Merkle roots and SAR entries; XPID derivation; KIA attestation chain for tamper verification; FROST threshold signing; CONF-KIA-19 signer-failure path
-   MAD (draft-sato-soos-mad-03) — Section 3.6.4 owns the revocation trigger class taxonomy R-1 through R-8 that GAR's ALE-001 revocation_class records
+   MAD (draft-sato-soos-mad-03) — Section 3.6.4 owns the revocation trigger class taxonomy R-1 through R-9 that GAR's ALE-001 revocation_class records
    CAP-RRS (draft-sato-soos-cap-rrs-02) — owns the normative schemas for ALE-NEW-03 through ALE-NEW-06; GAR registers the event types and specifies GAR-side requirements
    ACD (draft-sato-soos-acd-01) — acd_session_id, bilateral correlation, ACD session ALEs
 
@@ -211,17 +224,17 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-gar-07
-Submission date: September 3, 2026
-Expires: March 3, 2027
-Current version: -07
+Draft identifier: draft-sato-soos-gar-09
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -09
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-gar/
 Draft page: https://soosproject.ai/drafts/gar
 Root llms.txt: https://soosproject.ai/llms.txt
 
-Version history: -00 (May 2026) through -07 (September 2026). -05 corrected the Merkle construction to RFC 9162 and added subject_digest. -06 added the JWKS trust-anchor bootstrap requirement, corrected key-compromise remediation, disclosed the compromised-but-signing GEC residual risk, added the signer-failure-at-close path, and made causal_parent_id referentially verified. -07 extended revocation_class to R-1 through R-8, added the ALE-NEW-05/ALE-NEW-06 resolution-event pair, and corrected the ALE-007 external-signing carve-out from R-3 to R-8.
+Version history: -00 (May 2026) through -07 (September 2026). -05 corrected the Merkle construction to RFC 9162 and added subject_digest. -06 added the JWKS trust-anchor bootstrap requirement, corrected key-compromise remediation, disclosed the compromised-but-signing GEC residual risk, added the signer-failure-at-close path, and made causal_parent_id referentially verified. -07 extended revocation_class to R-1 through R-8, added the ALE-NEW-05/ALE-NEW-06 resolution-event pair, and corrected the ALE-007 external-signing carve-out from R-3 to R-8. -08 (November 2026) was editorial. -09 (December 2026) added the Session-Open Record (Type 6) and mandate binding, revocation authority and R-9, mandate hold events, the Session Block pre-signing check, and withdrew the claims that the span hash chain is keyed or detects deliberate suppression.
 
 Open questions:
    OQ-OTEL-03: SCITT-compatible transparency statements for Session Block anchor records — whether Session Block anchors should be normatively submitted via SCRAPI.
