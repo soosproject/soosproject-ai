@@ -1,12 +1,7 @@
 # Mandate JWT
 
-::: warning Earlier version
-This page describes an earlier version (-05). [-07](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 0 — Foundation
-**draft-sato-soos-mjwt-05**
+**draft-sato-soos-mjwt-07** · submitted 13 December 2026
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/)
 See [SOOS Stack](/stack) implementation
 
@@ -19,6 +14,26 @@ Agentic AI systems execute on behalf of principals. The principal's intent — w
 MJWT defines the Mandate JWT: the signed credential that encodes a principal's authorisation to an agent as a kernel-verifiable token. Not as a session cookie or API key. As a standards-track JWT profile with a defined claim set, an eight-dimensional delegation narrowing model, consent state binding, a bounded delegation depth, and an explicit resource envelope — issued by a principal, verified by a kernel, referenced on every governance record produced during execution.
 
 **The design premise:** the mandate is the contract between the principal and the kernel. MJWT is the format that makes that contract machine-readable, cryptographically bound, non-repudiable, consent-grounded, and structurally incapable of runaway delegation.
+
+---
+
+## What's new in -07
+
+**JWT best-practice alignment** (checked against the JWT BCP update, draft-ietf-oauth-rfc8725bis):
+- The JOSE header now requires `"typ": "mjwt+jwt"`, as WIMSE requires of workload credentials.
+- The algorithm identifier is the fully-specified `"Ed25519"` (RFC 9864). `"EdDSA"` is still accepted for verification, so mandates issued under -06 and earlier stay valid.
+- A new **Step 0 (Format Validation)** rejects anything that is not a well-formed JWS Compact Serialization before any header or claim is read (`MJWT_FORMAT_INVALID`).
+
+**Who may revoke (§7.6).** Every revocation carries one of three authorities, each with its own proof: the human **PRINCIPAL**, the **KERNEL** (on kernel-verified evidence only) or the **OPERATOR**. A cascade is one decision entry plus derived per-descendant entries that reference it, so descendants stay revoked across a kernel restart. Signals from outside the kernel that do not come from the mandate's own issuer place the mandate on **hold** pending a human decision (§7.7), signalled with the [Mandate Lifecycle Events](https://github.com/soosproject/MLE) `mandate-suspended` and `mandate-resumed`. One agent key seen in two sessions at once is kernel evidence that places a hold, not a revocation.
+
+**New mandate mechanics.** Supersession (a successor mandate replacing a predecessor, classified as RENEWAL, NARROWED or EXPANDED); scheduled revocation; and a `disclosure_policy` claim that becomes the **ninth Narrowing Property dimension**.
+
+**Stability and binding.**
+- `aud` now names the GEC's stable `kernel_id` instead of its key fingerprint, so routine kernel key rotation no longer invalidates every outstanding mandate.
+- A Root Mandate cannot grant more than its issuing human holds: its actions must fall within that person's `MANDATE_ISSUANCE` standing right in the [Party Registry](https://datatracker.ietf.org/doc/draft-sato-soos-pr/).
+- Step 7 also checks that the agent presenting the mandate is the agent it was issued to.
+
+New deny codes include `MJWT_FORMAT_INVALID`, `MANDATE_HELD`, `MANDATE_SUPERSEDED` and `SUPERSESSION_CLASS_MISMATCH`. No existing claim or verification step is removed. -06 was editorial.
 
 ---
 
@@ -62,16 +77,16 @@ The `AI_AGENT_OPERATION` purpose code is new legal territory. A data subject who
 
 **What to tell your coding assistant:**
 
-> "I need to implement SOOS MJWT (Mandate JWT, draft-sato-soos-mjwt-05). This is an IETF JWT profile for agentic AI mandate credentials. The MJWT has standard JWT claims (iss, sub, aud, exp, iat, jti) plus SOOS-specific claims: `cedar_actions` (Cedar action set the agent may request), `human_principal_id` (the human who authorised the mandate), `so_id` (the specific Sovereign Object instance), `mandate_ceiling` (max GEC conformance level), `max_delegation_depth` (strictly-decrementing delegation depth ceiling — 0 means no further child mandates), `delegation_chain` (full issuance history), and `consent_scope` (data subject consent state including purpose_codes, governing_law, jurisdiction, expiry, and sub_agent_scope). The GEC runs a 13-step verification protocol in order: (1) audience binding, before signature verification; (2) algorithm check — reject alg:none before any claim is read; (3) Ed25519 signature; (4) temporal validity; (5) revocation; (6) SO instance binding; (7) human principal linkage; (8) mandate ceiling; (9) for child mandates, LIVE re-verification of the parent's current signature and revocation status — a cached copy is not sufficient — then Narrowing Property check; (10) Cedar action scope; (11) state/phase restrictions; (12) mission reference; (13) consent scope validation. The Narrowing Property has eight dimensions — the 7th is consent scope (sub_agent_scope: INHERIT >= RESTRICT >= NONE, default RESTRICT), the 8th is delegation depth (child max_delegation_depth MUST be strictly less than parent's, not merely equal)."
+> "I need to implement SOOS MJWT (Mandate JWT, draft-sato-soos-mjwt-07). This is an IETF JWT profile for agentic AI mandate credentials. The MJWT has standard JWT claims (iss, sub, aud, exp, iat, jti) plus SOOS-specific claims: `cedar_actions` (Cedar action set the agent may request), `human_principal_id` (the human who authorised the mandate), `so_id` (the specific Sovereign Object instance), `mandate_ceiling` (max GEC conformance level), `max_delegation_depth` (strictly-decrementing delegation depth ceiling — 0 means no further child mandates), `delegation_chain` (full issuance history), and `consent_scope` (data subject consent state including purpose_codes, governing_law, jurisdiction, expiry, and sub_agent_scope). The GEC runs a 13-step verification protocol in order: (1) audience binding, before signature verification; (2) algorithm check — reject alg:none before any claim is read; (3) Ed25519 signature; (4) temporal validity; (5) revocation; (6) SO instance binding; (7) human principal linkage; (8) mandate ceiling; (9) for child mandates, LIVE re-verification of the parent's current signature and revocation status — a cached copy is not sufficient — then Narrowing Property check; (10) Cedar action scope; (11) state/phase restrictions; (12) mission reference; (13) consent scope validation. The Narrowing Property has eight dimensions — the 7th is consent scope (sub_agent_scope: INHERIT >= RESTRICT >= NONE, default RESTRICT), the 8th is delegation depth (child max_delegation_depth MUST be strictly less than parent's, not merely equal)."
 
-**Key MJWT-05 claims:**
+**Key MJWT claims (as of -07):**
 
 | Claim | Type | Required | Description |
 |---|---|---|---|
 | `jti` (= mandate_id) | string | REQUIRED | Unique mandate identifier — primary audit key |
 | `iss` | string | REQUIRED | Principal or GEC that issued this mandate |
 | `sub` | string | REQUIRED | Agent WIMSE workload identity |
-| `aud` | string | REQUIRED | KIA-attested GEC instance ID |
+| `aud` | string | REQUIRED | The verifying GEC's `kernel_id` (stable across key rotation; since -07) |
 | `exp` | integer | REQUIRED | Unix timestamp of mandate expiry |
 | `cedar_actions` | array | REQUIRED | Cedar action identifiers the agent may invoke |
 | `human_principal_id` | string | REQUIRED | The human who authorised this mandate |
@@ -95,14 +110,14 @@ The `AI_AGENT_OPERATION` purpose code is new legal territory. A data subject who
 | `expiry` | string | ISO 8601 consent expiry timestamp |
 | `sub_agent_scope` | string | INHERIT \| RESTRICT (default) \| NONE |
 
-**Minimal MJWT-05 example with consent_scope and delegation depth:**
+**Minimal example with consent_scope and delegation depth** (JOSE header since -07: `{"alg": "Ed25519", "typ": "mjwt+jwt"}`):
 
 ```json
 {
   "jti": "019547ab-1234-7abc-8def-000000000001",
   "iss": "hp-001",
   "sub": "wimse:agent:booking-agent-v2",
-  "aud": "sha256:a3f8c2d1e4b5...",
+  "aud": "gec-kernel-01",
   "exp": 1749470400,
   "iat": 1749456000,
   "cedar_actions": ["atp:booking:confirm", "atp:booking:cancel"],
@@ -152,7 +167,7 @@ For jurisdiction-specific mandate credential requirements or government deployme
 
 ## The delegation model and Narrowing Property
 
-MJWT enforces an eight-dimensional Narrowing Property across delegation hops. A sub-mandate is always a strict subset of its parent.
+MJWT enforces a nine-dimensional Narrowing Property across delegation hops (the ninth, disclosure policy, was added in -07). A sub-mandate is always a strict subset of its parent.
 
 | Dimension | Narrowing rule |
 |---|---|
@@ -164,12 +179,13 @@ MJWT enforces an eight-dimensional Narrowing Property across delegation hops. A 
 | Mandate ceiling | Child `mandate_ceiling` MUST NOT exceed parent |
 | Consent scope | `sub_agent_scope` ordering: INHERIT ≥ RESTRICT ≥ NONE |
 | **Delegation depth** *(8th dimension)* | Child `max_delegation_depth` MUST be **strictly less than** parent's — equality is itself a violation |
+| **Disclosure policy** *(9th, new in -07)* | Child `extra_audiences` and `extra_fields` MUST each be a subset of the parent's `disclosure_policy`; a child of a parent with none MUST NOT carry one |
 
 The `sub_agent_scope` default is **RESTRICT**: sub-agents do not automatically inherit full consent scope. This prevents accidental consent scope inflation in multi-agent deployments. To grant inheritance, the issuing principal must explicitly set `sub_agent_scope: INHERIT`.
 
-The delegation-depth dimension is unlike the other seven: it doesn't just cap inheritance, it forces the ceiling downward at every hop. A mandate holder whose `max_delegation_depth` is 0 cannot issue any child mandate — attempting to do so returns a dedicated deny code at issuance. This bounds both token size (which otherwise grows linearly with `delegation_chain` depth) and per-verification signature cost by construction, rather than leaving depth-limiting to deployment-specific operational policy.
+The delegation-depth dimension is unlike the others: it doesn't just cap inheritance, it forces the ceiling downward at every hop. A mandate holder whose `max_delegation_depth` is 0 cannot issue any child mandate — attempting to do so returns a dedicated deny code at issuance. This bounds both token size (which otherwise grows linearly with `delegation_chain` depth) and per-verification signature cost by construction, rather than leaving depth-limiting to deployment-specific operational policy.
 
-Verification of the Narrowing Property is a live check, not a cache lookup. Before checking any of the eight dimensions against a parent mandate, the GEC MUST cryptographically re-verify that the parent's signature is still valid and that the parent has not since been revoked — a stored, previously-verified copy of the parent is explicitly insufficient. This closes a "parent-swap" class of attack: a delegation chain that correctly recorded a parent's issuance doesn't guarantee that parent is still valid at the moment a child mandate is actually used.
+Verification of the Narrowing Property is a live check, not a cache lookup. Before checking any of the nine dimensions against a parent mandate, the GEC MUST cryptographically re-verify that the parent's signature is still valid and that the parent has not since been revoked — a stored, previously-verified copy of the parent is explicitly insufficient. This closes a "parent-swap" class of attack: a delegation chain that correctly recorded a parent's issuance doesn't guarantee that parent is still valid at the moment a child mandate is actually used.
 
 ---
 
@@ -243,17 +259,18 @@ Following an unexpected agent action, an auditor queries GAR for all records wit
 **Key security properties:**
 
 - The MJWT signature MUST use Ed25519. Unsigned tokens (alg: none) MUST be rejected at Step 2, before any claim is processed.
-- The `aud` claim is verified at Step 1, before signature verification, preventing cross-GEC replay and timing side-channels.
-- The Narrowing Property — enforced at both mandate issuance and verification, across eight dimensions — prevents any sub-agent from exceeding the authority of the root human principal, and prevents unbounded delegation depth.
+- Step 0 (since -07) rejects malformed tokens before any header or claim is read.
+- The `aud` claim (the verifying GEC's `kernel_id`) is verified at Step 1, before signature verification, preventing cross-GEC replay and timing side-channels.
+- The Narrowing Property — enforced at both mandate issuance and verification, across nine dimensions — prevents any sub-agent from exceeding the authority of the root human principal, and prevents unbounded delegation depth.
 - Parent-mandate validity is re-verified live at every use, not read from a cache — closing the "parent-swap" attack class.
 - Consent scope is fail-closed: an absent or expired `consent_scope` triggers HEM_CONSENT_REQUIRED. No implicit consent is ever inferred. Consent records are now fetched and validated live rather than trusted from the token's expiry field alone.
 - The `sub_agent_scope: RESTRICT` default prevents consent scope inflation at every delegation step without explicit principal action.
 
-**CVE-2026-29000 class (PlainJWT bypass):** MJWT defends against algorithm confusion attacks by: (a) making algorithm verification Step 2 (before signature verification), (b) defining MJWT_ALG_INVALID as a distinct deny code and GAR audit event, and (c) specifying that MJWT MUST be signed with Ed25519 — no other algorithm is accepted. Implementations MUST test their JWT parsing pipeline against unsigned token inputs.
+**CVE-2026-29000 class (PlainJWT bypass):** MJWT defends against algorithm confusion attacks by: (a) making algorithm verification Step 2 (before signature verification), (b) defining MJWT_ALG_INVALID as a distinct deny code and GAR audit event, and (c) specifying that MJWT MUST be signed with Ed25519 — no other algorithm is accepted (identifier `"Ed25519"` since -07; `"EdDSA"` accepted for verification of older mandates). Implementations MUST test their JWT parsing pipeline against unsigned token inputs.
 
 **Human principal root-of-trust bootstrapping is explicitly out of scope.** MJWT specifies how a `human_principal_id` is bound into a Root Mandate and preserved through delegation. It does not specify how that human principal's own standing as a legitimate root of authority is established in the first place — that is assumed to be solved externally.
 
-**Formal analysis status:** The delegation narrowing model and consent scope narrowing invariant have not been formally verified. Formal analysis of the eight-dimensional Narrowing Property against the multi-agent attacker model remains planned work.
+**Formal analysis status:** The delegation narrowing model and consent scope narrowing invariant have not been formally verified. Formal analysis of the nine-dimensional Narrowing Property against the multi-agent attacker model remains planned work.
 
 ---
 

@@ -1,5 +1,5 @@
 # SOOS — Mandate JWT (MJWT)
-# draft-sato-soos-mjwt-05
+# draft-sato-soos-mjwt-07
 # https://soosproject.ai/drafts/mjwt/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 4, 2026
@@ -10,7 +10,7 @@
 
 The Mandate JWT (MJWT) is the signed credential that establishes an AI agent's authority ceiling for a SOOS-governed session. WIMSE is the agent's passport; MJWT is the authorization permit with the terms of the mission and the consent of the data subject written into it. The MJWT extends standard JWT/WIMSE credential patterns with SO-scoped claims that bind authority to a specific Sovereign Object instance (so_id, state_constraint, session_limit), with consent_scope binding the agent's data processing authority to the data subject's consent record, and with max_delegation_depth structurally bounding how far authority may be delegated. A GEC will not honor an MJWT without an accompanying IDP pre-transition declaration. The MJWT is principal-signed; the agent cannot mint its own permissions.
 
-Version -05 is the current version, closing gaps surfaced by a WIMSE-style security review pass against -04's own text. Prior versions: -01 defined six narrowing dimensions, the SO-binding claims, and the GEC Verification Protocol; -02 added consent_scope and the seventh narrowing dimension; -03 was an IANA registration-format correction only; -04 addressed four WIMSE security-review findings (parent-mandate live re-verification, Revocation Registry identity with KIA, cross-instance propagation-lag disclosure, human-principal root-of-trust out-of-scope statement).
+Version -07 (13 December 2026) is the current version. It adds: JOSE typ "mjwt+jwt" (REQUIRED); alg identifier "Ed25519" (RFC 9864; "EdDSA" accepted for verification only); Step 0 Format Validation (MJWT_FORMAT_INVALID); three revocation authorities PRINCIPAL / KERNEL (kernel-verified evidence only) / OPERATOR with proofs (Section 7.6); cascades as one decision entry plus derived per-descendant entries carrying authority_ref (Section 7.2); MANDATE_REVOKED fields event_id, cascade_descendants, authority_type, authority_signature, authority_ref, origin_gec, revocation_class, trigger_event_ref, effective_at, kernel_signature (Section 7.3); mandate holds from non-issuer external signals, released or converted only by PRINCIPAL or OPERATOR (Section 7.7, hold_category; MLE mandate-suspended / mandate-resumed); supersession via predecessor_mandate_id and supersession_class RENEWAL | NARROWED | EXPANDED (Section 6.4, MANDATE_SUPERSEDED); scheduled revocation; disclosure_policy claim as the ninth Narrowing Property dimension; aud bound to the GEC's kernel_id (stable across key rotation; through -06 kernel_keypair_fingerprint); Root Mandate actions bounded by the issuing human's MANDATE_ISSUANCE standing right in the Party Registry; Step 7 checks the presenting agent is the subject; one agent key in two concurrent sessions is kernel evidence for a hold. New deny codes: MJWT_FORMAT_INVALID, MANDATE_HELD, MANDATE_SUPERSEDED, SUPERSESSION_CLASS_MISMATCH (plus MANDATE_DEPTH_ZERO now tabulated). -06 was editorial. Earlier versions: -01 defined six narrowing dimensions, the SO-binding claims, and the GEC Verification Protocol; -02 added consent_scope and the seventh narrowing dimension; -03 was an IANA registration-format correction only; -04 addressed four WIMSE security-review findings (parent-mandate live re-verification, Revocation Registry identity with KIA, cross-instance propagation-lag disclosure, human-principal root-of-trust out-of-scope statement).
 
 ---
 
@@ -31,7 +31,7 @@ Without MJWT, your SOOS-governed system has no standardized way to:
 
 ## SECTION 3 — Key Normative Concepts
 
-These terms are normative in MJWT-05 and must not be paraphrased away:
+These terms are normative in MJWT-07 and must not be paraphrased away:
 
 SO-scoped claims (so_id / state_constraint / session_limit):
    The MJWT claims that bind the mandate to a specific Sovereign Object instance:
@@ -46,10 +46,10 @@ issueSubMandate():
    The kernel function that derives a child MJWT from a parent MJWT in a MAD delegation tree. The child Cedar action set MUST be a strict subset of the parent's action set, the child sub_agent_scope MUST NOT be less restrictive than the parent's, and the child max_delegation_depth MUST be strictly less than the parent's. The kernel enforces all three as structural invariants at issuance time.
 
 NARROWING_VIOLATION:
-   The GEC error returned when issueSubMandate() is called with a proposed child that fails the Narrowing Property in any of the eight dimensions (Section 5.2), including a live re-verification failure of the parent mandate itself. For consent-scope violations specifically, the deny code is MJWT_CONSENT_SCOPE_VIOLATION or MJWT_SUB_AGENT_SCOPE_ESCALATION.
+   The GEC error returned when issueSubMandate() is called with a proposed child that fails the Narrowing Property in any of the nine dimensions (Section 5.2), including a live re-verification failure of the parent mandate itself. For consent-scope violations specifically, the deny code is MJWT_CONSENT_SCOPE_VIOLATION or MJWT_SUB_AGENT_SCOPE_ESCALATION.
 
-Eight-Dimensional Narrowing Property:
-   The invariant across all eight delegation dimensions:
+Nine-Dimensional Narrowing Property:
+   The invariant across all nine delegation dimensions:
    (a) SO scope — child so_id MUST match parent
    (b) Cedar action scope — child cedar_actions MUST be subset of parent
    (c) Permitted SO states — child permitted_states MUST be subset of parent
@@ -58,6 +58,7 @@ Eight-Dimensional Narrowing Property:
    (f) Mandate ceiling — child mandate_ceiling MUST NOT exceed parent
    (g) Consent scope — child sub_agent_scope MUST NOT be less restrictive than parent (INHERIT >= RESTRICT >= NONE)
    (h) Delegation depth — child max_delegation_depth MUST be STRICTLY LESS THAN parent's; unlike (a)-(g), equality with the parent is itself a violation for this dimension, since an unchanging depth ceiling would permit unbounded delegation chains
+   (i) Disclosure policy (NEW in -07) — if the parent carries disclosure_policy, the child's extra_audiences and extra_fields MUST each be a subset of the parent's; if the parent carries none, the child MUST NOT carry one; equality permitted
 
 max_delegation_depth: (8th narrowing dimension, added in -04)
    REQUIRED integer claim on every MJWT. A mandate holder with max_delegation_depth: 0 MUST NOT issue any child mandate — the GEC MUST reject issuance with deny code MANDATE_DEPTH_ZERO, parallel to MAD's SPAWN_DEPTH_ZERO_VIOLATION. Enforced as a MUST at both issuance (Section 6.2(a.5)) and verification (Section 5.3(a.5)/Step 9). Bounds both token size (which otherwise grows linearly with delegation_chain depth) and per-verification signature cost by construction, per RFC 3552/BCP 72's DoS-vector framing.
@@ -87,7 +88,7 @@ Human Principal Root-of-Trust Bootstrapping (explicitly out of scope, -04):
    MJWT specifies how a human_principal_id is bound into a Root Mandate and preserved through delegation (the Narrowing Property). It does NOT specify how that human_principal_id's own standing as a legitimate root of authority is itself established or verified before a Root Mandate may be issued in their name. This is not an MJWT-specific gap — it is an open, actively-discussed problem across the WIMSE-adjacent community. draft-schrock-human-authorization-binding and draft-schrock-ep-authority-introduction propose one candidate approach.
 
 Cross-Instance Revocation Propagation (Known Open Issue, -04):
-   MJWT's Revocation Registry is the same registry the KIA draft (Section 8, INV-11) defines — not a second, parallel registry. Cross-instance propagation of a revocation to a federated GEC that has not yet observed it is the same known open issue KIA discloses as OQ-S-XPID-REV. This document defines no MJWT-specific propagation mechanism; implementations rely on KIA's CAEP propagation model and CONF-KIA-23 (a receiving GEC MUST validate a presented jti against its own local Revocation Registry rather than trusting cached state).
+   MJWT's Revocation Registry is the same registry the KIA draft (Section 8, INV-11) defines — not a second, parallel registry. Cross-instance propagation of a revocation to a federated GEC that has not yet observed it is the same known open issue KIA discloses as OQ-S-XPID-REV. This document defines no MJWT-specific propagation mechanism; implementations rely on KIA's propagation model (Mandate Lifecycle Events over SSF since KIA-08) and CONF-KIA-23 (a receiving GEC MUST validate a presented jti against its own local Revocation Registry rather than trusting cached state).
 
 Resource budget claims (temporal and computational):
    MJWT carries resource ceiling claims that the GEC enforces:
@@ -136,7 +137,7 @@ Versions below are those cited by MJWT-05 as of its submission.
 
 This draft depends on:
    SOV (draft-sato-soos-sov-02) — every MJWT references a specific SO instance via so_id; the SO Type's registered state space defines the valid state_constraint values
-   KIA (draft-sato-soos-kia-05) — MJWTs are validated by the GEC using the GIK keypair defined in KIA; the MJWT aud claim is the KIA-attested instance identifier (kernel_keypair_fingerprint); the Revocation Registry MJWT uses is the same registry KIA defines
+   KIA (draft-sato-soos-kia-05) — MJWTs are validated by the GEC using the GIK keypair defined in KIA; the MJWT aud claim is the verifying GEC's kernel_id (KIA Section 5.2; kernel_keypair_fingerprint through MJWT-06); the Revocation Registry MJWT uses is the same registry KIA defines
    HEM (draft-sato-soos-hem-06) — HEM_CONSENT_REQUIRED is defined in HEM
 
 The following drafts depend on this draft:
@@ -150,10 +151,10 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-mjwt-05
-Submission date: September 4, 2026
-Expires: March 4, 2027
-Current version: -05
+Draft identifier: draft-sato-soos-mjwt-07
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -07
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/

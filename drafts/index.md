@@ -65,7 +65,7 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 |---|---|---|---|
 | [KIA](/drafts/kia) | Kernel Identity and Attestation | Hardware-rooted identity for the GEC — three-level attestation hierarchy (L1/L2/L3), FROST threshold signing, XPID cross-principal correlation | [-08](https://datatracker.ietf.org/doc/draft-sato-soos-kia/) |
 | [SOV](/drafts/sov) | Sovereign Object | The universal binding target for agent authority — causally ordered, policy-governed, stateful, with tamper-evident event stream | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) |
-| [MJWT](/drafts/mjwt) | Mandate JWT | Signed credential establishing agent authority ceiling — SO-scoped claims, consent_scope, eight-dimensional narrowing property | [-07](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/) |
+| [MJWT](/drafts/mjwt) | Mandate JWT | Signed credential establishing agent authority ceiling — SO-scoped claims, consent_scope, nine-dimensional narrowing property | [-07](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/) |
 | [IDP](/drafts/idp) | Intent Declaration Primitive | Cryptographically committed pre-action declaration — intake_endorsement, PD-EOD, confidence calibration, RETRY_CONTINUATION | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-idp/) |
 | [HEM](/drafts/hem) | Human Escalation Mechanism | When and how an agent escalates to a human — ten interaction classes, Human Readiness Score, INV-HEM-01 Surfacing Obligation | [-08](https://datatracker.ietf.org/doc/draft-sato-soos-hem/) |
 | [AEP](/drafts/aep) | Agent Execution Protocol | The governed execution loop: SENSE, REASON, PLAN, ACT, OBSERVE — XPID binding, EOD, STALLED state, OTel mapping | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-aep/) |
@@ -78,7 +78,7 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 
 | Draft | Title | What it does | Version |
 |---|---|---|---|
-| [MAD](/drafts/mad) | Multi-Agent Delegation | Kernel-enforced delegation and cluster governance — SACR, hub-only constraint, XPID chaining, R-1 through R-7 revocation triggers | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mad/) |
+| [MAD](/drafts/mad) | Multi-Agent Delegation | Kernel-enforced delegation and cluster governance — SACR, hub-only constraint, XPID chaining, R-1 through R-9 revocation triggers | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mad/) |
 | [GAR](/drafts/gar) | Governance Audit Record | Complete tamper-evident audit record — Session Block, OTel soos.governance.* namespace, mandatory provenance fields, SCITT anchoring | [-09](https://datatracker.ietf.org/doc/draft-sato-soos-gar/) |
 
 ## Layer 3 — Policy, Trust & Privacy
