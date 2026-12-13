@@ -46,7 +46,7 @@ export default defineConfig({
           text: 'Layer 1 — Identity & Execution',
           items: [
             { text: 'KIA - Kernel Identity and Attestation', link: '/drafts/kia' },
-            { text: 'PR - Party Registry (in preparation)', link: '/drafts#party-registry' },
+            { text: 'PR - Party Registry', link: '/drafts#party-registry' },
             { text: 'SOV - Sovereign Object', link: '/drafts/sov' },
             { text: 'MJWT - Mandate JWT', link: '/drafts/mjwt' },
             { text: 'IDP - Intent Declaration Primitive', link: '/drafts/idp' },
@@ -67,7 +67,7 @@ export default defineConfig({
             { text: 'CAP - Constitutional AI Protocol', link: '/drafts/cap' },
             { text: 'CAP-RRS - Regulation Schema', link: '/drafts/cap-rrs' },
             { text: 'CAP-RRS-JP - Japan LRI Profile (Class B)', link: '/drafts/cap-rrs-jp' },
-            { text: 'CAP-RRS-OP - Operation Procedures (in preparation)', link: '/drafts#cap-rrs-op' },
+            { text: 'CAP-RRS-OP - Operation Procedures', link: '/drafts#cap-rrs-op' },
             { text: 'PT - Progressive Trust', link: '/drafts/pt' },
             { text: 'FAIP - Federated Privacy', link: '/drafts/faip' },
           ]
@@ -79,6 +79,7 @@ export default defineConfig({
             { text: 'PEER - Cross-Principal Communication', link: '/drafts/peer' },
             { text: 'RGP - Resource Governance', link: '/drafts/rgp' },
             { text: 'GRP - Governed Remediation', link: '/drafts/grp' },
+            { text: 'SRM - Structural Remediation (Class B)', link: '/drafts/srm' },
             { text: 'AOP - Agent Orchestration', link: '/drafts/aop' },
             { text: 'DAM - Data Artifact Management', link: '/drafts/dam' },
           ]

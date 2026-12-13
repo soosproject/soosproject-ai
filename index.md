@@ -52,7 +52,7 @@ An agent with a signed intent declaration can safely be given wider scope. An ag
 
 - **[Early Adopter Program](/early-adopter)**: invite-only access for developers building agentic apps on SOOS. First developer builds in January 2027.
 - **[Frameworks](https://soosproject.com/frameworks/)**: vendor-neutral frameworks submitted to open standards venues, including the Silicon-to-Action Trust Chain (`draft-sato-s2a-trust-chain-00`) and the AI Audit Reference Architecture (`draft-sato-agent-accountability-refarch-03`).
-- **[Editor's copies](https://github.com/soosproject/soos-drafts/tree/main/editors-copy)**: the current working text of drafts that are ahead of the Datatracker. See [Drafts](/drafts) for versions.
+- **[Drafts updated](/drafts)**: 15 drafts submitted to the IETF Datatracker on 13 December 2026, including first versions of PR (Party Registry) and CAP-RRS-OP (Operation Procedure Records). All 20 SOOS drafts on the Datatracker are current.
 
 ---
 

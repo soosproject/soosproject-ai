@@ -1,5 +1,10 @@
 # Sovereign Object
 
+::: warning Earlier version
+This page describes an earlier version (-03). [-05](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 1 — Core Semantics
 **draft-sato-soos-sov-03**
 [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) · [SOOS Stack](/stack)

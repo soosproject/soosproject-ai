@@ -1,5 +1,10 @@
 # Multi-Agent Delegation
 
+::: warning Earlier version
+This page describes an earlier version (-04). [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mad/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 3 — Governance
 **draft-sato-soos-mad-04**
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-mad/)

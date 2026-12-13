@@ -1,4 +1,9 @@
 # Governed Remediation Protocol (GRP)
+
+::: warning Earlier version
+This page describes an earlier version. [-03](https://datatracker.ietf.org/doc/draft-sato-soos-grp/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
 Layer 4 — Remediation Governance
 **draft-sato-soos-grp-02**
 [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-grp/) · [SOOS Stack](/drafts/)

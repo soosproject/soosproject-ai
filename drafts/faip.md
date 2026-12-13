@@ -1,5 +1,10 @@
 # Federated Agent Intelligence Protocol
 
+::: warning Earlier version
+This page describes an earlier version (-02). [-03](https://datatracker.ietf.org/doc/draft-sato-soos-faip/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 4 — Multi-Agent
 **draft-sato-soos-faip-01**
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-faip/)

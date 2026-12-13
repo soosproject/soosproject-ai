@@ -48,7 +48,7 @@ Chino, Nagano, Japan. Develops the SOOS operating system and SDK, and supports s
 The Internet-Draft texts are published under the IETF Trust Legal Provisions (BCP 78), so anyone can implement them. Reference code is open source. The specifications never depend on any product. MyAuberge K.K. builds the SOOS operating system on them and will offer it as a managed enterprise service, in the way Red Hat does for Linux.
 
 - [github.com/soosproject](https://github.com/soosproject)
-- [soosproject.ai/drafts](/drafts): the draft suite, with Datatracker versions and editor's copies
+- [soosproject.ai/drafts](/drafts): the draft suite, with current Datatracker versions
 - [IETF Datatracker](https://datatracker.ietf.org/doc/search?name=draft-sato-soos): draft-sato-soos-*
 - [Early Adopter Program](/early-adopter)
 

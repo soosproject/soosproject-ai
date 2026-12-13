@@ -1,5 +1,10 @@
 # Kernel Identity and Attestation
 
+::: warning Earlier version
+This page describes an earlier version (-06). [-08](https://datatracker.ietf.org/doc/draft-sato-soos-kia/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 0 — Foundation
 **draft-sato-soos-kia-06**
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-kia/)

@@ -1,5 +1,10 @@
 # Human Escalation Mechanism
 
+::: warning Earlier version
+This page describes an earlier version (-07). [-08](https://datatracker.ietf.org/doc/draft-sato-soos-hem/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 3 — Governance
 **draft-sato-soos-hem-07**
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-hem/)

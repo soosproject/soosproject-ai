@@ -1,4 +1,9 @@
 # Data Artifact Management (DAM)
+
+::: warning Earlier version
+This page describes an earlier version (-01). [-02](https://datatracker.ietf.org/doc/draft-sato-soos-dam/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
 Layer 4 — Data Governance
 **draft-sato-soos-dam-00**
 [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-dam/) · [SOOS Stack](/stack)

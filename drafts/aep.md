@@ -1,5 +1,10 @@
 # Agentic Execution Protocol
 
+::: warning Earlier version
+This page describes an earlier version (-03). [-05](https://datatracker.ietf.org/doc/draft-sato-soos-aep/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 2 — Session Foundation
 **draft-sato-soos-aep-03**
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-aep/)

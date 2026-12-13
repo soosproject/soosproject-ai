@@ -1,5 +1,10 @@
 # Agent Orchestration Protocol (AOP)
 
+::: warning Earlier version
+This page describes an earlier version (-02). [-04](https://datatracker.ietf.org/doc/draft-sato-soos-aop/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 7 — Mission Orchestration
 **draft-sato-soos-aop-02**
 [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-aop/) · [SOOS Stack](/stack)

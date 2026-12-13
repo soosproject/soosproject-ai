@@ -1,6 +1,6 @@
 ---
 title: SOOS Draft Suite
-description: The SOOS Internet-Draft suite, organised by stack layer, with Datatracker versions and current editor's copies.
+description: The SOOS Internet-Draft suite, organised by stack layer, with current Datatracker versions.
 ---
 
 # SOOS draft suite
@@ -9,10 +9,10 @@ Interdependent protocol specifications defining what agentic AI systems need to 
 
 | | | |
 |---|---|---|
-| **18** on the IETF Datatracker | **3** self-published (Class B) | **2** in preparation (PR, CAP-RRS-OP) |
+| **20** on the IETF Datatracker | **4** self-published (Class B) | **15** updated on 13 December 2026 |
 
 ::: tip Which version should I read?
-The **Datatracker** version is the citable one. In the Version column, the first link is the Datatracker version. Revisions are submitted in batches, so many drafts also have a newer **editor's copy** on GitHub with the current working text. Editor's copies use working revision numbers, which are reassigned when submitted (for example, editor's copy GAR-14 will be submitted as GAR-09). Each page below describes the Datatracker version unless it says otherwise. All texts: [github.com/soosproject/soos-drafts](https://github.com/soosproject/soos-drafts).
+The **Datatracker** version (Version column) is the citable one. Fifteen drafts were updated in one batch on 13 December 2026, including first versions of PR and CAP-RRS-OP. Older material may use working numbers that were renumbered at submission: for example, "GAR-14" was submitted as GAR-09 and "KIA-10" as KIA-08. Some pages below still describe the previous version; each says so at the top. All texts: [github.com/soosproject/soos-drafts](https://github.com/soosproject/soos-drafts).
 :::
 
 ---
@@ -56,44 +56,44 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 
 | Draft | Title | What it does | Version |
 |---|---|---|---|
-| [KEE-1](/drafts/kee) | Kernel Execution Environment | Eight properties (P1–P8) every GEC must satisfy: TEE boundary, FROST signing, XPID derivation, Cedar evaluation, WAL tamper evidence, CAEP revocation, Merkle session blocks, audit non-suppressibility | editor: [kee-02](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-kee-02.txt) |
-| [KEE-2/DIST](/drafts/kee2) *(Class B)* | Distributed Governance Runtime | Five distributed properties (D1–D5) enabling SOOS at national-mandate scale: Cedar cluster consensus, FROST signing cluster, Session Block GAR, catalog distribution, ACD session inheritance | editor: [dist-01](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-dist-01.txt) |
+| [KEE-1](/drafts/kee) | Kernel Execution Environment | Eight properties (P1–P8) every GEC must satisfy: TEE boundary, FROST signing, XPID derivation, Cedar evaluation, WAL tamper evidence, CAEP revocation, Merkle session blocks, audit non-suppressibility | Class B · [kee-02](https://github.com/soosproject/soos-drafts/blob/main/kee/draft-sato-soos-kee-02.txt) |
+| [KEE-2/DIST](/drafts/kee2) *(Class B)* | Distributed Governance Runtime | Five distributed properties (D1–D5) enabling SOOS at national-mandate scale: Cedar cluster consensus, FROST signing cluster, Session Block GAR, catalog distribution, ACD session inheritance | Class B · [dist-01](https://github.com/soosproject/soos-drafts/blob/main/kee2/draft-sato-soos-dist-01.txt) |
 
 ## Layer 1 — Identity & Execution
 
 | Draft | Title | What it does | Version |
 |---|---|---|---|
-| [KIA](/drafts/kia) | Kernel Identity and Attestation | Hardware-rooted identity for the GEC — three-level attestation hierarchy (L1/L2/L3), FROST threshold signing, XPID cross-principal correlation | [-07](https://datatracker.ietf.org/doc/draft-sato-soos-kia/)<br>editor: [kia-10](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-kia-10.txt) |
-| [SOV](/drafts/sov) | Sovereign Object | The universal binding target for agent authority — causally ordered, policy-governed, stateful, with tamper-evident event stream | [-04](https://datatracker.ietf.org/doc/draft-sato-soos-sov/)<br>editor: [sov-06](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-sov-06.txt) |
-| [MJWT](/drafts/mjwt) | Mandate JWT | Signed credential establishing agent authority ceiling — SO-scoped claims, consent_scope, eight-dimensional narrowing property | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/)<br>editor: [mjwt-09](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-mjwt-09.txt) |
+| [KIA](/drafts/kia) | Kernel Identity and Attestation | Hardware-rooted identity for the GEC — three-level attestation hierarchy (L1/L2/L3), FROST threshold signing, XPID cross-principal correlation | [-08](https://datatracker.ietf.org/doc/draft-sato-soos-kia/) |
+| [SOV](/drafts/sov) | Sovereign Object | The universal binding target for agent authority — causally ordered, policy-governed, stateful, with tamper-evident event stream | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-sov/) |
+| [MJWT](/drafts/mjwt) | Mandate JWT | Signed credential establishing agent authority ceiling — SO-scoped claims, consent_scope, eight-dimensional narrowing property | [-07](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/) |
 | [IDP](/drafts/idp) | Intent Declaration Primitive | Cryptographically committed pre-action declaration — intake_endorsement, PD-EOD, confidence calibration, RETRY_CONTINUATION | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-idp/) |
-| [HEM](/drafts/hem) | Human Escalation Mechanism | When and how an agent escalates to a human — ten interaction classes, Human Readiness Score, INV-HEM-01 Surfacing Obligation | [-07](https://datatracker.ietf.org/doc/draft-sato-soos-hem/)<br>editor: [hem-08](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-hem-08.txt) |
-| [AEP](/drafts/aep) | Agent Execution Protocol | The governed execution loop: SENSE, REASON, PLAN, ACT, OBSERVE — XPID binding, EOD, STALLED state, OTel mapping | [-04](https://datatracker.ietf.org/doc/draft-sato-soos-aep/)<br>editor: [aep-05](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-aep-05.txt) |
+| [HEM](/drafts/hem) | Human Escalation Mechanism | When and how an agent escalates to a human — ten interaction classes, Human Readiness Score, INV-HEM-01 Surfacing Obligation | [-08](https://datatracker.ietf.org/doc/draft-sato-soos-hem/) |
+| [AEP](/drafts/aep) | Agent Execution Protocol | The governed execution loop: SENSE, REASON, PLAN, ACT, OBSERVE — XPID binding, EOD, STALLED state, OTel mapping | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-aep/) |
 
 ### Party Registry
 
-**PR — Party Registry** *(in preparation, editor's copy [pr-02](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-pr-02.txt))*. Identity of agents and principals, separate from KIA, which covers the kernel's own identity. Not yet submitted to the Datatracker.
+**PR — Party Registry** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-pr/) (first version, 13 December 2026). Identity of agents and principals, separate from KIA, which covers the kernel's own identity.
 
 ## Layer 2 — Delegation & Audit
 
 | Draft | Title | What it does | Version |
 |---|---|---|---|
-| [MAD](/drafts/mad) | Multi-Agent Delegation | Kernel-enforced delegation and cluster governance — SACR, hub-only constraint, XPID chaining, R-1 through R-7 revocation triggers | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-mad/)<br>editor: [mad-07](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-mad-07.txt) |
-| [GAR](/drafts/gar) | Governance Audit Record | Complete tamper-evident audit record — Session Block, OTel soos.governance.* namespace, mandatory provenance fields, SCITT anchoring | [-08](https://datatracker.ietf.org/doc/draft-sato-soos-gar/)<br>editor: [gar-14](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-gar-14.txt) |
+| [MAD](/drafts/mad) | Multi-Agent Delegation | Kernel-enforced delegation and cluster governance — SACR, hub-only constraint, XPID chaining, R-1 through R-7 revocation triggers | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mad/) |
+| [GAR](/drafts/gar) | Governance Audit Record | Complete tamper-evident audit record — Session Block, OTel soos.governance.* namespace, mandatory provenance fields, SCITT anchoring | [-09](https://datatracker.ietf.org/doc/draft-sato-soos-gar/) |
 
 ## Layer 3 — Policy, Trust & Privacy
 
 | Draft | Title | What it does | Version |
 |---|---|---|---|
-| [CAP](/drafts/cap) | Constitutional AI Protocol | Three-tier prohibition model (Tier 0/1/2) — Cedar enforcement, ten interaction classes, MANIPULATION, PERFORMED_EMOTION and BIOMETRIC prohibitions | [-05](https://datatracker.ietf.org/doc/draft-sato-soos-cap/)<br>editor: [cap-07](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-cap-07.txt) |
-| [CAP-RRS](/drafts/cap-rrs) | CAP Regulation Record Schema | Regulation-to-Cedar compiler — Regulation Record format, Constitutional Mandate Registry, LRI mechanism, INTERPRETATION_SUPERSEDED | [-03](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/)<br>editor: [cap-rrs-07](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-cap-rrs-07.txt) |
-| [CAP-RRS-JP](/drafts/cap-rrs-jp) *(Class B)* | Japan e-LAWS LRI Profile | Japan-specific LRI binding — e-LAWS database, XMLSchemaForJapaneseLaw v3, APPI worked examples, endorsement authority table | editor: [cap-rrs-jp-01](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-cap-rrs-jp-01.txt) |
+| [CAP](/drafts/cap) | Constitutional AI Protocol | Three-tier prohibition model (Tier 0/1/2) — Cedar enforcement, ten interaction classes, MANIPULATION, PERFORMED_EMOTION and BIOMETRIC prohibitions | [-06](https://datatracker.ietf.org/doc/draft-sato-soos-cap/) |
+| [CAP-RRS](/drafts/cap-rrs) | CAP Regulation Record Schema | Regulation-to-Cedar compiler — Regulation Record format, Constitutional Mandate Registry, LRI mechanism, INTERPRETATION_SUPERSEDED | [-04](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/) |
+| [CAP-RRS-JP](/drafts/cap-rrs-jp) *(Class B)* | Japan e-LAWS LRI Profile | Japan-specific LRI binding — e-LAWS database, XMLSchemaForJapaneseLaw v3, APPI worked examples, endorsement authority table | Class B · [cap-rrs-jp-01](https://github.com/soosproject/soos-drafts/blob/main/cap-rrs-jp/draft-sato-soos-cap-rrs-jp-01.txt) |
 | [PT](/drafts/pt) | Progressive Trust | Behavioral trust accumulation — five scoring dimensions, signed policy tokens, session-level authorization scope expansion | [-04](https://datatracker.ietf.org/doc/draft-sato-soos-pt/) |
-| [FAIP](/drafts/faip) | Federated Agent Intelligence Protocol | Privacy-preserving signal aggregation — k-anonymity, VDAFs, cross-operator behavioral intelligence without raw data exposure | [-02](https://datatracker.ietf.org/doc/draft-sato-soos-faip/)<br>editor: [faip-03](https://github.com/soosproject/soos-drafts/blob/main/editors-copy/draft-sato-soos-faip-03.txt) |
+| [FAIP](/drafts/faip) | Federated Agent Intelligence Protocol | Privacy-preserving signal aggregation — k-anonymity, VDAFs, cross-operator behavioral intelligence without raw data exposure | [-03](https://datatracker.ietf.org/doc/draft-sato-soos-faip/) |
 
 ### CAP-RRS-OP
 
-**CAP-RRS-OP — Operation Procedure Records** *(in preparation)*. Extends CAP-RRS from law and regulation to operational procedures and manuals, as a governance layer over BPMN 2.0 and DMN. The text is being prepared for first submission.
+**CAP-RRS-OP — Operation Procedure Records** · [-00](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs-op/) (first version, 13 December 2026). Extends CAP-RRS from law and regulation to operational procedures and manuals, as a governance layer over BPMN 2.0 and DMN.
 
 ## Layer 4 — Governance Protocols
 
@@ -102,9 +102,10 @@ The drafts are published as IETF Internet-Drafts under the IETF Trust provisions
 | [ACD](/drafts/acd) | Agent Compliance Disclosure | Pre-session compliance handshake — three-layer ACD Record, jurisdiction/regulatory regime, KIA-signed, GAR-anchored | [-03](https://datatracker.ietf.org/doc/draft-sato-soos-acd/) |
 | [PEER](/drafts/peer) | Cross-Principal Agent Communication | Cross-principal transaction governance — PEER Transaction Record, ptxn_id, mutual attestation handshake, cross-GAR audit correlation | [-02](https://datatracker.ietf.org/doc/draft-sato-soos-peer/) |
 | [RGP](/drafts/rgp) | Resource Governance Protocol | Pre-session resource discovery — two-stage discovery, eight capability classes, four trust levels, DEC-RGP-08 autonomous fallback test | [-02](https://datatracker.ietf.org/doc/draft-sato-soos-rgp/) |
-| [GRP](/drafts/grp) | Governed Remediation Protocol | Normative failure response — FALLBACK/RETRY/ESCALATE/ROLLBACK action classes, publisher identity model, ALE-064 through ALE-070 | [-02](https://datatracker.ietf.org/doc/draft-sato-soos-grp/) |
-| [AOP](/drafts/aop) | Agent Orchestration Protocol | Multi-agent mission governance — Mission Plan SO, Mission Status SO, Assignment Primitive, 14 mission lifecycle ALEs | [-03](https://datatracker.ietf.org/doc/draft-sato-soos-aop/) |
-| [DAM](/drafts/dam) | Data Artifact Management | Data governance layer — KGA/AGA/EIA taxonomy, three-tier write authority model, GAR provenance interface | [-01](https://datatracker.ietf.org/doc/draft-sato-soos-dam/) |
+| [GRP](/drafts/grp) | Governed Remediation Protocol | Normative failure response — FALLBACK/RETRY/ESCALATE/ROLLBACK action classes, publisher identity model, ALE-064 through ALE-070 | [-03](https://datatracker.ietf.org/doc/draft-sato-soos-grp/) |
+| [SRM](/drafts/srm) *(Class B)* | Structural Remediation Mechanism | Finding and fixing defects in the specification text itself — citation sweeps, cross-document drift, completeness checks; companion to GRP | Class B · [srm-00](https://github.com/soosproject/soos-drafts/blob/main/srm/draft-sato-soos-srm-00.txt) |
+| [AOP](/drafts/aop) | Agent Orchestration Protocol | Multi-agent mission governance — Mission Plan SO, Mission Status SO, Assignment Primitive, 14 mission lifecycle ALEs | [-04](https://datatracker.ietf.org/doc/draft-sato-soos-aop/) |
+| [DAM](/drafts/dam) | Data Artifact Management | Data governance layer — KGA/AGA/EIA taxonomy, three-tier write authority model, GAR provenance interface | [-02](https://datatracker.ietf.org/doc/draft-sato-soos-dam/) |
 
 ---
 

@@ -1,5 +1,10 @@
 # Constitutional AI Protocol
 
+::: warning Earlier version
+This page describes an earlier version (-05). [-06](https://datatracker.ietf.org/doc/draft-sato-soos-cap/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 3 — Governance
 **draft-sato-soos-cap-05**
 See full draft text: [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap/)

@@ -1,5 +1,10 @@
 # Mandate JWT
 
+::: warning Earlier version
+This page describes an earlier version (-05). [-07](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 0 — Foundation
 **draft-sato-soos-mjwt-05**
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-mjwt/)

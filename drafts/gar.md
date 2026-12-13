@@ -1,5 +1,10 @@
 # Governance Audit Record
 
+::: warning Earlier version
+This page describes an earlier version (-07). [-09](https://datatracker.ietf.org/doc/draft-sato-soos-gar/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 3 — Governance
 **draft-sato-soos-gar-07**
 See full draft text: [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-gar/)

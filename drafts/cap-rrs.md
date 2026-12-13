@@ -1,5 +1,10 @@
 # CAP Regulation Record Schema
 
+::: warning Earlier version
+This page describes an earlier version (-03). [-04](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
+:::
+
+
 Layer 3 — Governance
 **draft-sato-soos-cap-rrs-03**
 See this URL for full draft protocol [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-cap-rrs/)
