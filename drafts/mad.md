@@ -1,12 +1,7 @@
 # Multi-Agent Delegation
 
-::: warning Earlier version
-This page describes an earlier version (-04). [-06](https://datatracker.ietf.org/doc/draft-sato-soos-mad/) was submitted on 13 December 2026 and this page will be updated to match. The Datatracker text is authoritative.
-:::
-
-
 Layer 3 — Governance
-**draft-sato-soos-mad-04**
+**draft-sato-soos-mad-06** · submitted 13 December 2026
 See the full draft protocol at [Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-mad/)
 See [SOOS Stack](/stack) implementation
 
@@ -22,7 +17,19 @@ Without a delegation governance protocol, these questions are unanswerable at ru
 
 ---
 
-## What's new in MAD-04
+## What's new in -06
+
+**A denied attempt no longer revokes anything.** Through -05, an action the kernel denied (at MJWT Step 10 or by Cedar) halted the session, cascaded revocation and required human reauthorization, although in the common case a user had simply asked an out-of-scope question and the agent had done nothing wrong. Now a denied attempt is **recorded and never revokes**. The Nth consecutive denial (default 5, per SO Type) moves the session to STALLED for human review (AEP §5.4). An agent-originated attempt on Zone B data or a Tier 0 action places a **KERNEL hold** on the agent's mandates. **R-2** now covers only scope violations detected *after* an action was permitted.
+
+**Who revoked, and on what evidence (§3.6).** Every revocation carries one of three authority types, defined in [MJWT](/drafts/mjwt) §7.6: the human **principal**, the **kernel** acting on its own verified evidence, or the **operator**. A new trigger class, **R-9 (Principal Revocation)**, covers an ordinary revocation by the principal, previously unclassified or misrecorded as R-6. **R-8 (Compromise) is split by evidence source:** compromise the kernel verified itself, or reported by the operator, revokes; a compromise signal from outside places the mandate on **hold** pending a human decision. Holds now have defined session effects (§3.6.7). A copied agent key leads to a hold and automatic entry suspension, not to R-8.
+
+**One cascade, one decision.** A cascade is recorded as one `MANDATE_REVOKED` decision entry plus derived per-descendant entries, using MJWT's event name and `cascade_descendants` field (MAD's own `MANDATE_REVOCATION_ISSUED`, `revocation_scope` and `revoked_jtis` are replaced). The `agent-session-revoked` event shares a SET transaction with the [Mandate Lifecycle Events](https://github.com/soosproject/MLE) `mandate-revoked` event.
+
+**Fan-out controls.** A new SACR field, `max_concurrent_children`, with a spawn-breadth check at issuance (Step 3a; ALE-SPAWN-05); unused `resource_envelope` reclaimed to the parent on every terminal path; and detection of a non-responsive hub's orphaned children, with an operator-declared `WAIT` or `AUTO_CASCADE` policy. AOP uses `max_concurrent_children` as its runtime fan-out bound.
+
+-05 was editorial (citations).
+
+## What was new in -04
 
 **R-8 (Compromise) — an eighth revocation trigger class.** Surfaced while mapping MAD's own taxonomy onto the Mandate Lifecycle Events (MLE) profile's `reason: compromise` value, which had no R-code counterpart until now. R-8 fires on a suspected or confirmed external attack against a mandate or its credential — a KIA reattestation failure, a CAEP RISC compromise signal, or an operator-reported finding. Unlike every other trigger, R-8 has **no timeout-and-recover mechanism**: the GEC halts immediately, with no natural-breakpoint wait and no `deadlock_timeout`-style auto-recovery window the way R-7 has. That urgency is deliberate, and it creates a new, named attack surface (below).
 
@@ -50,15 +57,15 @@ To engage: [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-m
 
 ### App builders
 
-**If you handle compromise events, R-8 needs its own code path — you cannot reuse your R-7 (DEADLOCK) handling.** R-7 has a `deadlock_timeout` and an auto-recovery path; R-8 has neither. On detection, the GEC halts the session immediately, cascades to every descendant mandate unconditionally, and requires explicit human principal reauthorization — the operator MUST NOT issue a continuation mandate on R-8 without it, and MUST NOT reuse the compromised credential or anything derived from the same key material.
+**If you handle compromise events, R-8 needs its own code path — you cannot reuse your R-7 (DEADLOCK) handling.** Since -06, only compromise the kernel verified itself, or reported by the operator, triggers R-8; an external compromise signal places a hold for a human to decide. Once R-8 fires there is no `deadlock_timeout` and no auto-recovery path. On an R-8 revocation, the GEC halts the session immediately, cascades to every descendant mandate unconditionally, and requires explicit human principal reauthorization — the operator MUST NOT issue a continuation mandate on R-8 without it, and MUST NOT reuse the compromised credential or anything derived from the same key material.
 
-**Verify your `detection_source` signals, or you've built a denial-of-service switch.** Because R-8 has no recovery window, whatever can inject a convincing compromise report can take down a legitimate session and its whole descendant tree with no bounded blast radius. If you're consuming CAEP RISC signals or KIA reattestation results as R-8 triggers, verify them against the signing authority's own key material — not transport-layer trust. If you're accepting operator-reported compromise findings, treat repeated reports against the same principal or agent as worth investigating in their own right, since there's no independent machine verification for that source at all.
+**Verify your `detection_source` signals, or you've built a denial-of-service switch.** Because R-8 has no recovery window, whatever can inject a convincing compromise report can take down a legitimate session and its whole descendant tree with no bounded blast radius. Since -06, external signals such as CAEP RISC events place a hold rather than revoking, which bounds this risk; still verify any signal against the signing authority's own key material, not transport-layer trust. If you're accepting operator-reported compromise findings, treat repeated reports against the same principal or agent as worth investigating in their own right, since there's no independent machine verification for that source at all.
 
 **SACR still changes what you need to build for spawning.** If you're spawning sub-agents today, you're probably doing it by calling a model API with a scoped system prompt — with no kernel record of what scope you granted, no tool-subset invariant check, and no way to revoke the ephemeral identity independently of the session. SACR replaces this with a kernel-witnessed composition event committed to GAR before the sub-agent starts, tool-subset validation at spawn time, `max_spawn_depth` governance, and an ephemeral KIA reference revocable independently of the parent session.
 
 **`hub_only: true` is the default.** Your sub-agents cannot call each other. They call the hub, which calls the kernel. All sub-agent coordination is Cedar-evaluated and GAR-recorded. Direct sub-agent communication needs an explicit `hub_only: false` override with a Cedar PERMIT for the specific communication type.
 
-**R-1 through R-8 are all now fully specified.** Table 1 (completion state per trigger) and Table 2 (cascade behavior per trigger) are the normative references. R-1, R-7, and now R-8 always produce PARTIAL or UNKNOWN, never CLEAN. R-5 is the only trigger where CLEAN is achievable without a natural-breakpoint wait.
+**R-1 through R-9 are all specified** (R-9 added in -06). Table 1 (completion state per trigger) and Table 2 (cascade behavior per trigger) are the normative references. R-1, R-7, and now R-8 always produce PARTIAL or UNKNOWN, never CLEAN. R-5 is the only trigger where CLEAN is achievable without a natural-breakpoint wait.
 
 [TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/mad)
 

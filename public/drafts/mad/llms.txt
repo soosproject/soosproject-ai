@@ -1,5 +1,5 @@
 # SOOS — Multi-Agent Delegation (MAD)
-# draft-sato-soos-mad-04
+# draft-sato-soos-mad-06
 # https://soosproject.ai/drafts/mad/llms.txt
 # Author: Tom Sato / MyAuberge K.K.
 # Last updated: September 4, 2026
@@ -22,7 +22,9 @@ Without MAD, your multi-agent system has no standardized way to:
 - Enforce a tool-subset invariant at spawn time -- without it, a spawning agent can grant a sub-agent broader tool access than it itself holds; the GEC atomically validates this at SACR issuance
 - Prevent ungoverned inter-sub-agent coordination -- sub-agents that communicate directly create state changes invisible to the kernel; hub-only requires all coordination to route through the kernel-governed hub
 - Reconstruct a delegation tree across GEC boundaries without full audit-log disclosure between domains -- XPID chaining provides this
-- Give per-trigger normative depth to revocation, including the one trigger class with no recovery window -- R-8 (Compromise) closes a mapping gap the Mandate Lifecycle Events (MLE) profile's `reason: compromise` value had exposed, and names the denial-of-service tradeoff that trigger's urgency necessarily creates
+- Give per-trigger normative depth to revocation (R-1 through R-9), record by what authority a mandate was revoked (PRINCIPAL, KERNEL, OPERATOR; MJWT Section 7.6), and distinguish revocation from hold
+- Avoid punishing agents for out-of-scope requests: since -06 a denied attempt is recorded and never revokes; repeated denials stall the session; agent-originated Zone B or Tier 0 attempts place a KERNEL hold
+- Bound sub-agent fan-out (max_concurrent_children, NEW in -06) and reclaim unused budget
 
 ---
 
@@ -46,24 +48,35 @@ Sub-agent XPID:
 SACR Registry:
    A kernel-internal lookup of active SACRs by session_id, used for hub-only enforcement and cross-cluster XPID verification. Rebuilt from committed ALE-SPAWN-01 events on kernel restart before any sub-agent session may execute (CONF-MAD-22).
 
-R-1 through R-8 (full normative specs):
+What's new in -06 (13 December 2026):
+   Denied attempts (Sections 3.6.4, 7.2): an attempt denied at MJWT Section 8.1 Step 10 or by Cedar is recorded and never revokes (through -05 it halted, cascaded and required human reauthorization). The Nth consecutive denial (default 5, per SO Type) moves the session to STALLED (AEP Section 5.4). An agent-originated Zone B or Tier 0 attempt places a KERNEL hold on the agent's mandates. Requests filtered at SENSE never count as attempts.
+   Revocation authority (Section 3.6.1): PRINCIPAL, KERNEL, OPERATOR per MJWT Section 7.6.
+   Cascades (Section 3.5): one MANDATE_REVOKED decision entry plus derived per-descendant entries, using MJWT's cascade_descendants field (values CASCADE_TO_DESCENDANTS, THIS_MANDATE_ONLY). MAD's MANDATE_REVOCATION_ISSUED event, revocation_scope field and revoked_jtis array are replaced.
+   Holds (Section 3.6.7): session effect of mandate holds defined (closes SDB-MAD-01).
+   MLE: agent-session-revoked shares a SET txn with the MLE mandate-revoked event; MLE reason principal_revoked maps to R-9.
+   Fan-out (Sections 4.2-4.4, 7.3): SACR max_concurrent_children; Step 3a spawn-breadth check (ALE-SPAWN-05, CONF-MAD-SACR-07/09); resource_envelope reclaimed to the parent on every terminal path (CONF-MAD-SACR-08, ALE-SPAWN-06); Hub Non-Response detection with GEC Manifest hub_non_response_policy (WAIT | AUTO_CASCADE) and hub_non_response_timeout (HUB_NON_RESPONSE_ORPHANED). OQ-SPAWN-01 resolved by AOP.
+   Kernel event headings renumbered 11.x.
+
+R-1 through R-9 (full normative specs):
    R-1 (CAP Tier 0-A): completion PARTIAL always; cascade FULL; human reauth required; all SACRs voided, ephemeral refs retired immediately.
-   R-2 (Scope Boundary): completion CLEAN (if Cedar DENY at Step 1 before execution) / PARTIAL (if post-execution) / UNKNOWN (if execution state unknown); cascade FULL; human reauth required.
+   R-2 (Scope Boundary): UPDATED in -06 -- covers only a scope violation detected AFTER a permit (a denied attempt is not a trigger). Completion CLEAN if no irreversible action since the breakpoint / PARTIAL if irreversible action taken, including the out-of-scope action / UNKNOWN if execution state unknown; cascade FULL; human reauth required.
    R-3 (Non-Response): completion UNKNOWN always (treated as PARTIAL per INV-15); cascade SELECTIVE (responsive descendants continue); operator may reauth + must notify principal.
    R-4 (Irreversible Threshold): completion CLEAN (if halted before action) / PARTIAL (if post-irreversible-action); cascade FULL; human reauth required.
    R-5 (Scheduled Rotation): completion CLEAN (if natural breakpoint reached) / PARTIAL; cascade NONE (session-specific); operator may reauth; natural breakpoint wait required (CONF-MAD-R5-01).
-   R-6 (Operator Override): completion CLEAN/PARTIAL; cascade per revocation_scope field; operator may reauth + must notify principal.
+   R-6 (Operator Override): completion CLEAN/PARTIAL; cascade per cascade_descendants (formerly revocation_scope); operator may reauth + must notify principal. An ordinary revocation by the principal is R-9, not R-6.
    R-7 (DEADLOCK): completion UNKNOWN always; cascade ALL participating sessions simultaneously; human reauth required; ephemeral refs retained pending resolution or timeout.
-   R-8 (Compromise, NEW in -04): trigger is a suspected or confirmed external attack on a mandate or its credential, detected via KIA reattestation failure, CAEP RISC signal, or operator report. GEC MUST halt the session immediately -- no natural-breakpoint wait, unlike every other trigger. Completion PARTIAL or UNKNOWN, never CLEAN. Cascade: full CASCADE_TO_DESCENDANTS, mirroring R-1, since a compromised mandate's authority to have issued any descendant is itself in question. Continuation: human principal MUST reauthorize; operator MUST NOT reuse the compromised credential or any credential derived from the same key material; GAR MUST record CONTINUATION_AWAITING_PRINCIPAL until the principal acts. Routes to HEM_TIER0_OBSERVED (HEM Class 6), the same escalation class as R-1. All SACRs issued by the revoked session and its descendants are voided simultaneously; ALE-SPAWN-04 emitted for each retired ephemeral identity with completion_state: PARTIAL.
+   R-8 (Compromise, NEW in -04; SPLIT in -06): kernel-verified compromise (e.g. KIA reattestation failure) and operator-reported compromise revoke; external signals (e.g. CAEP RISC) place a hold, not a revocation. A copied agent key is handled by a KERNEL hold and automatic entry suspension, not R-8. When R-8 revokes: GEC MUST halt the session immediately -- no natural-breakpoint wait, unlike every other trigger. Completion PARTIAL or UNKNOWN, never CLEAN. Cascade: full CASCADE_TO_DESCENDANTS, mirroring R-1, since a compromised mandate's authority to have issued any descendant is itself in question. Continuation: human principal MUST reauthorize; operator MUST NOT reuse the compromised credential or any credential derived from the same key material; GAR MUST record CONTINUATION_AWAITING_PRINCIPAL until the principal acts. Routes to HEM_TIER0_OBSERVED (HEM Class 6), the same escalation class as R-1. All SACRs issued by the revoked session and its descendants are voided simultaneously; ALE-SPAWN-04 emitted for each retired ephemeral identity with completion_state: PARTIAL.
+
+   R-9 (Principal Revocation, NEW in -06): the human principal, or a Human-Held Principal with a MANDATE_REVOCATION standing right (PR Section 6.3), revokes directly or by HEM TERMINATE. Authority PRINCIPAL; authority_signature verified before commit. Halt at the next natural breakpoint reachable without further irreversible action, else immediately. Completion CLEAN at a natural breakpoint / PARTIAL after irreversible actions / UNKNOWN treated as PARTIAL. Cascade per cascade_descendants. Only the principal may issue a continuation mandate.
 
 R-8's structural difference from every other trigger:
    R-8 has no timeout-and-recover mechanism analogous to R-7's deadlock_timeout -- a compromise finding is treated as too urgent to wait on. This is a deliberate design choice given the threat model, but it creates an asymmetric attack surface documented in Section 15.12 (see below): an entity able to inject a false detection_source signal can trigger an unconditional, immediately-cascading revocation of a legitimate session and its entire descendant tree, with no auto-recovery window to bound the damage.
 
 Completion State Matrix (Table 1 in Section 7.9):
-   R-1: PARTIAL always. R-2: CLEAN (Cedar DENY Step 1) / PARTIAL / UNKNOWN. R-3: UNKNOWN always. R-4: CLEAN (pre-action) / PARTIAL. R-5: CLEAN (natural breakpoint) / PARTIAL. R-6: CLEAN (natural breakpoint) / PARTIAL. R-7: UNKNOWN always. R-8: PARTIAL (if in-flight completion state determinable) / UNKNOWN (if not) -- never CLEAN.
+   R-1: PARTIAL always. R-2: CLEAN (Cedar DENY Step 1) / PARTIAL / UNKNOWN. R-3: UNKNOWN always. R-4: CLEAN (pre-action) / PARTIAL. R-5: CLEAN (natural breakpoint) / PARTIAL. R-6: CLEAN (natural breakpoint) / PARTIAL. R-7: UNKNOWN always. R-8: PARTIAL (if in-flight completion state determinable) / UNKNOWN (if not) -- never CLEAN. R-9: CLEAN (natural breakpoint) / PARTIAL / UNKNOWN treated as PARTIAL. Denied attempts have no row.
 
 Cascade Behavior Matrix (Table 2 in Section 7.10):
-   R-1, R-2, R-4, R-8: full CASCADE_TO_DESCENDANTS always. R-3: selective, responsive descendants continue. R-5: none (session-specific). R-6: per revocation_scope field. R-7: all participating sessions simultaneously.
+   R-1, R-2, R-4, R-8: full CASCADE_TO_DESCENDANTS always. R-3: selective, responsive descendants continue. R-5: none (session-specific). R-6 and R-9: per cascade_descendants. R-7: all participating sessions simultaneously.
 
 Terms carried forward from MAD-02/-03 (no changes in -04):
    INV-4 (Narrowing Property), INV-15 (UNKNOWN = PARTIAL), INV-16 (completion_state REQUIRED in GAR on revocation), MANDATE_HOLD, DEADLOCK, Cluster state machine (ACTIVE/CLUSTER_BLOCKED/MANDATE_HOLD/DEADLOCK/TERMINATED), cascade_timeout, five cluster collision problems, BUDGET_TRANSFER, ALE-013 through ALE-016.
@@ -103,7 +116,7 @@ AuthZEN 1.0 (OpenID Foundation):
 
 ## SECTION 5 — Normative SOOS Cross-References
 
-Versions below are those cited by MAD-04 as of its submission.
+Versions below are the current published versions of each sibling draft.
 
 This draft depends on:
    IDP (draft-sato-soos-idp-05) -- IDP declared intent for SACR tool-subset and replan_authority; HEM-DIV-1 triggers on IDP divergence
@@ -123,14 +136,14 @@ The following drafts depend on this draft:
 
 ## SECTION 6 — Datatracker Status
 
-Draft identifier: draft-sato-soos-mad-04
-Submission date: September 4, 2026
-Expires: March 4, 2027
-Current version: -04
+Draft identifier: draft-sato-soos-mad-06
+Submission date: December 13, 2026
+Expires: June 16, 2027
+Current version: -06
 Status: Active Internet-Draft (individual), IETF Datatracker
 Intended status: Standards Track
 Datatracker: https://datatracker.ietf.org/doc/draft-sato-soos-mad/
 Draft page: https://soosproject.ai/drafts/mad
 Root llms.txt: https://soosproject.ai/llms.txt
 
-Version history: -02 (INV-4 Narrowing, cluster coordination, R-1 through R-7 taxonomy named but not fully specified). -03 added SACR, the hub-only constraint, XPID cross-cluster integration, and full per-trigger normative depth (completion state and cascade behavior matrices) for R-1 through R-7 -- but shipped with a literal bracket placeholder instead of real BCP14 requirement-levels boilerplate, a defect not caught until -04. -04 adds R-8 (Compromise) -- surfaced while mapping MAD's taxonomy onto the Mandate Lifecycle Events profile's reason: compromise value, which had no R-code counterpart -- reconstructs the missing BCP14 boilerplate from -02's original text, and adds Section 15.12 documenting the denial-of-service surface R-8's no-recovery-window design necessarily creates, with a normative signal-verification requirement as mitigation.
+Version history: -06 (December 2026): denied attempts no longer revoke; PRINCIPAL/KERNEL/OPERATOR authority; R-9; R-8 split by evidence source; holds; MJWT revocation vocabulary; fan-out controls. -05 was editorial. -02 (INV-4 Narrowing, cluster coordination, R-1 through R-7 taxonomy named but not fully specified). -03 added SACR, the hub-only constraint, XPID cross-cluster integration, and full per-trigger normative depth (completion state and cascade behavior matrices) for R-1 through R-7 -- but shipped with a literal bracket placeholder instead of real BCP14 requirement-levels boilerplate, a defect not caught until -04. -04 adds R-8 (Compromise) -- surfaced while mapping MAD's taxonomy onto the Mandate Lifecycle Events profile's reason: compromise value, which had no R-code counterpart -- reconstructs the missing BCP14 boilerplate from -02's original text, and adds Section 15.12 documenting the denial-of-service surface R-8's no-recovery-window design necessarily creates, with a normative signal-verification requirement as mitigation.
