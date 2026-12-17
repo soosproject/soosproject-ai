@@ -7,8 +7,8 @@ Defines seven ordered stages and two branch conditions for producing, protecting
 ## Docs
 
 - [Overview](https://soosproject.ai/audit/): Why this architecture exists, what it provides, and the three ways in.
-- [Technical Overview](https://soosproject.ai/audit/reference-architecture): The seven stages and two branch conditions explained for engineers building agent runtimes, with a minimum-viable implementation checklist and an honest account of what remains unsolved.
-- [Getting Started](https://soosproject.ai/audit/developer-guide): A runnable TypeScript worked example for first-time implementers, and a gap-check against real production failures for teams that already have an audit or signing system in place.
+- [Technical Overview](https://soosproject.ai/audit/reference-architecture): The seven stages and two branch conditions of -03 explained for engineers building agent runtimes, the authorization-over-time rules of Section 4.1.1, a minimum implementation checklist, and what remains unsolved.
+- [Getting Started](https://soosproject.ai/audit/developer-guide): How to run the reference verifier and test vectors and check another implementation against them, plus a gap-check for teams that already have an audit or signing system in production.
 
 ## Specification
 
@@ -17,5 +17,4 @@ Defines seven ordered stages and two branch conditions for producing, protecting
 
 ## Optional
 
-- [Worked example source](https://soosproject.ai/audit-example.ts): The complete, runnable TypeScript file referenced in the Getting Started guide.
 - [Contact](https://www.linkedin.com/in/tomsato/): Tom Sato, the author.

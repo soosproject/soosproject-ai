@@ -30,10 +30,10 @@ This architecture is a concrete, technical answer to that question — not a pol
 <div class="audit-cards">
 
 **[Read the technical overview →](/audit/reference-architecture)**
-Seven stages, two branch conditions, and what each one is for — written for engineers building agent runtimes. Includes a minimum-viable implementation checklist and an honest account of what this architecture does not yet solve.
+Seven stages, two branch conditions, and what each one is for, written for engineers building agent runtimes. Includes a minimum implementation checklist and a plain account of what this architecture does not yet solve.
 
 **[Get started building →](/audit/developer-guide)**
-A worked example with runnable TypeScript if you're starting from zero, and a gap-check against real production failures if you already have an audit or signing system in place.
+Run the reference verifier and its test vectors, check your own implementation against them, or use the gap-check if you already have an audit or signing system in production.
 
 **[Read the Internet-Draft →](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/)**
 `draft-sato-agent-accountability-refarch-03` — the formal specification, submitted to the IETF as an individual submission, intended as input toward a future AUDIT working group. Source, issues and change history: [github.com/TomSatoGH/agent-audit-refarch](https://github.com/TomSatoGH/agent-audit-refarch).
@@ -41,7 +41,7 @@ A worked example with runnable TypeScript if you're starting from zero, and a ga
 </div>
 
 ::: info What changed in -03 (December 2026)
-New terms *Accountable Role*, *Originating Grant* and *Cumulative Bound*; cumulative bounds that automatic reissue cannot reset; status at dispatch; a mapping of result vocabulary; and a new Implementation Status section describing the [reference verifier and test vectors](https://github.com/TomSatoGH/agent-audit-refarch/tree/main/verifier), which other implementations have already been checked against. The two pages linked above were written for -01; where they differ, the Internet-Draft is authoritative.
+New terms *Accountable Role*, *Originating Grant* and *Cumulative Bound*; cumulative bounds that automatic reissue cannot reset; status at dispatch; a mapping of result vocabulary; and a new Implementation Status section describing the [reference verifier and test vectors](https://github.com/TomSatoGH/agent-audit-refarch/tree/main/verifier), which other implementations have already been checked against. Where these pages and the Internet-Draft differ, the Internet-Draft is authoritative.
 :::
 
 ## What this architecture does not yet solve

@@ -1,249 +1,111 @@
 ---
 title: Getting Started — AI Audit Reference Architecture
-description: A worked example in TypeScript for building your first implementation, and a gap-check against real production failures if you already have one.
+description: Run the reference verifier and test vectors for draft-sato-agent-accountability-refarch-03, check your own implementation against them, and a gap-check for systems already in production.
 ---
 
 # Getting Started
 
-This page has two entirely different jobs, for two different readers.
-Pick the one that's actually you — there's no need to read both.
+Two readers, two starting points.
 
-**New to this?** [Start with the worked example](#starting-from-zero) —
-a complete, runnable session in TypeScript, walked through stage by
-stage.
+**Building or checking an implementation?** [Start with the reference verifier](#the-reference-verifier) — runnable code and language-neutral test vectors for the rules in Section 4.1.1 of the draft.
 
-**Already have an audit or signing system in production?**
-[Jump to the gap-check](#already-implementing-a-gap-check) — a set of
-specific questions, each grounded in a real failure someone else's
-system actually had.
+**Already have an audit or signing system in production?** [Jump to the gap-check](#already-implementing-a-gap-check) — specific questions, each grounded in a failure a real system had.
 
-Neither replaces the [technical overview](/audit/reference-architecture),
-which is where the full reasoning behind every stage lives. This page
-is about getting moving, not about re-explaining the architecture.
+For what each part of the architecture is for, see the [technical overview](/audit/reference-architecture).
 
 ---
 
-## Starting from zero
+## The reference verifier
 
-The fastest way into this is one complete, working example: one agent,
-one governed action, all seven stages, actually signing and verifying
-real data rather than illustrating with placeholders.
+The repository [TomSatoGH/agent-audit-refarch](https://github.com/TomSatoGH/agent-audit-refarch/tree/main/verifier) holds a small, dependency-free verifier for the Cumulative Bound and status-at-dispatch rules of Section 4.1.1, with test vectors. It computes every total from the records themselves and never relies on a counter kept by the agent or the operator. A claimed total is only compared with the recomputed one.
 
-### What you need
+### Run it
 
-Two dependencies, both already-settled standards — nothing specific to
-any one company's stack:
+You need Node.js 22.18 or later. TypeScript runs directly, with no build step.
 
-- [`jose`](https://github.com/panva/jose) for JWT/JWS signing (the
-  actual IETF-standard format — RFC 7515 through 7519)
-- Node's built-in `crypto` module for hashing
-
-```bash
-npm install jose
-npx tsx audit-example.ts
+```sh
+git clone https://github.com/TomSatoGH/agent-audit-refarch.git
+cd agent-audit-refarch/verifier
+npm test                                   # run all vectors
+npm run verify -- test/vectors/05-automatic-reissue-does-not-reset.json
+npm run digest -- test/vectors/05-automatic-reissue-does-not-reset.json
 ```
 
-**[Download the full example →](/audit-example.ts)**
+### What a test vector contains
 
-### Walking through it
+Each file in `test/vectors/` is one JSON object:
 
-The example approves a $50 refund against a $100 mandate, then
-verifies the resulting record twice — once correctly, once against the
-wrong counterparty — to show concretely why one specific field matters
-more than it looks like it should.
+- `records` — the input: authorities, dispatched attempts, observed effects and role withdrawals.
+- `records_sha256` — the SHA-256 of the JCS ([RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)) form of `records`, so another implementation can confirm it read the same input.
+- `options` — verifier options, if any.
+- `expected` — the results a conforming verifier reaches: per grant, the total and result; per attempt, status at dispatch and the Accountable Role check; and the full list of findings.
 
-**Stage 1 captures three things before anything executes**: a mandate
-bound to a specific resource instance and a maximum amount (not just
-"can approve refunds" — a checkable ceiling), a declared intent with
-the agent's own stated reasoning, and an expected outcome that
-declares a confirmation window — how long you're willing to wait for
-confirmation before treating a dispatched action as stalled rather
-than merely pending.
+Results use the terms of the agent accountability composition draft: `pass`, `fail`, `not_evaluated` and `indeterminate`.
 
-```typescript
-const mandate: Mandate = {
-  governedObject: "refund-request:ORD-88213",
-  authorityBasis: "customer-service-agent-policy-v3",
-  maxAmount: 100,
-  currency: "USD",
-};
-```
+The record encoding is illustrative. The draft says what records must contain, not how they are encoded.
 
-None of this is enforcement — nothing here decides whether the action
-is allowed to proceed. It exists so a judgment can be made afterward:
-comparing what was declared against what actually happened.
+### Check your own implementation
 
-**Stage 4 is where the architecture actually earns its keep.** The
-dispatched attempt and the observed effect are tracked as two separate
-facts, and the observed effect comes from an independent check — in
-the real world, reading the payment processor's own state — not from
-asking the agent "did you do it?":
+Your implementation interoperates when, for every vector, it computes the same digest and reaches the same expected results. Implementations in other languages have already been run against these vectors with no disagreements.
 
-```typescript
-function independentlyConfirmEffect(dispatchedAmount: number): ObservedEffect {
-  // In production this queries the payment processor's own API.
-  // It never asks the agent to report on itself.
-  ...
-}
-```
-
-This is the direct, concrete answer to the failure mode that motivated
-this whole architecture: an agent that can lie about what it did has
-nowhere to hide that lie if the confirmation never consults the agent
-in the first place.
-
-**Stage 6's audience binding is the part most first implementations
-skip, and it's worth not skipping.** The example runs the exact same
-signed, fully-verified record through third-party verification twice —
-once against the correct counterparty, once against a different one:
-
-```
-Correct counterparty check → bound: "bound"
-Wrong counterparty check   → bound: "positively-conflicting"
-```
-
-`Verified` and `Accepted` come back identical both times. Only `Bound`
-changes. Without this field, a signature tells you the record wasn't
-tampered with — it tells you nothing about who it's actually valid
-evidence *for*. That gap is exactly what a real production payment
-system hit before this field existed in the architecture.
-
-### What this example is not
-
-This is a teaching example, sized to be read in one sitting — not
-something to deploy. Registration to a transparency service is a
-comment, not a real network call. Coverage isn't actually checked,
-since that genuinely needs a second, independent party, which one file
-can't provide. Delegation and the cross-principal branch aren't shown
-at all. Treat this as the shape of stage one through seven, not as
-production infrastructure.
+If your result differs, that is useful either way: it points either to a gap in the draft's text or to a bug in one of the two implementations. Open an issue with the vector number, your digest and your result. New vectors are welcome as pull requests in the same format; the repository's CONTRIBUTING file explains how contributions are handled under IETF rules.
 
 ---
 
 ## Already implementing? A gap-check
 
-If you already have something running, a tutorial isn't useful to you
-— what's useful is knowing specifically where other people's systems
-turned out to have gaps, so you can check your own against the same
-list. Every item below traces to a real, specific failure, not a
-generic best practice.
+If you already have something running, the useful question is where other systems turned out to have gaps. Each item below traces to a specific failure, not a generic best practice.
+
+### Authority over time
+
+**Can you reconstruct what the agent was allowed to do at the moment it acted, not just what it was first granted?** If authority is edited in place, a later reader compares the action against the wrong authority. Record each change as a new entry.
+
+**Do you record whether the authority's status was actually checked at dispatch?** A cached "valid" flag and a fresh check look the same in most logs. Record the source and the time, or record that it wasn't established.
+
+**If you enforce a cumulative limit, can the agent reset it?** Counting only confirmed effects lets an agent dispatch any number of actions inside one confirmation window. Reissuing a credential on a schedule can quietly reset a total. Count from dispatch, and carry the total across automatic reissue.
 
 ### Record content and binding
 
-**Does your signed record name the specific counterparty or
-transaction it's valid evidence for, under the signature?** A fully
-valid, fully signed record with no audience binding can be replayed
-against the wrong party, and nothing about the signature itself will
-catch it. This is not hypothetical — it's a bug a real production
-payment-authorization system had, discovered only once someone asked
-the question directly.
+**Does your signed record name the specific counterparty or transaction it's evidence for, under the signature?** A valid, signed record with no audience binding can be replayed against the wrong party, and the signature won't catch it. A real payment-authorization system had exactly this bug.
 
-**If your record carries a numeric value, is its unit or currency
-bound under the signature too?** The same production system separately
-found that an unbound amount doesn't distinguish 50 USD from 50 JPY —
-the record is silent on the unit, and a relying party has to assume it
-correctly, not verify it.
+**If your record carries an amount, is its unit bound under the signature too?** The same system found that an unbound amount doesn't distinguish 50 USD from 50 JPY.
 
-**Is full conversational content — prompts, human approvals — stored
-separately from your tamper-evident chain, referenced only by hash?**
-If it's embedded directly in the signed record, satisfying a future
-erasure request means altering something you need to stay unaltered.
-Keeping the two separate is what lets you delete the content later
-without breaking the record that something happened.
+**Is conversational content stored separately from your tamper-evident chain?** If prompts and approvals are embedded in the signed record, honoring an erasure request means altering what must stay unaltered.
 
 ### Timing and liveness
 
-**Do you have a declared window after which a dispatched-but-unconfirmed
-action is treated as stalled, rather than indefinitely pending?**
-Without one, "still running" and "silently stuck" produce identical
-records forever. One real deployment, evaluated systematically, found
-over a hundred admitted work flows with zero completions and no
-errors, timeouts, or refusals recorded anywhere — nothing was wrong by
-the letter of its own logging, and nothing had actually finished
-either.
+**Do you have a declared window after which a dispatched but unconfirmed action is treated as stalled?** Without one, "still running" and "silently stuck" look identical forever. One deployment, evaluated systematically, found over a hundred admitted work flows with zero completions and no errors recorded anywhere.
 
-**Does your "observed effect" actually come from reading the affected
-resource's own state, or does any part of it rely on the agent's own
-report of what it did?** If the agent is in the loop for confirming
-its own action, you've rebuilt the exact self-witnessing problem this
-architecture exists to remove.
+**Does your "observed effect" come from the affected resource's own state, or from the agent's report?** If the agent confirms its own action, you've rebuilt the self-witnessing problem.
 
 ### Producer resilience
 
-**Have you decided, and documented, what happens when your record
-producer — or wherever it registers to — is unreachable?** Fail-open,
-fail-closed, or buffer are all legitimate choices. Leaving it
-undecided isn't a neutral default; it's usually fail-open by accident,
-which is the choice most likely to leave a gap nobody notices.
+**Have you decided what happens when your record producer is unreachable?** Leaving it undecided is usually fail-open by accident.
 
-**If you detect an internal inconsistency, does it immediately and
-unsuppressibly alert someone positioned to intervene — or does it get
-logged somewhere?** The Hugging Face incident that motivated this
-whole architecture had exactly this gap: a log message essentially
-describing the problem already existed, and nothing required anyone to
-act on it. A self-audit mechanism that only logs is functionally the
-same as not having one.
+**Does a detected internal inconsistency alert someone who can act, or does it only get logged?** In the July 2026 incident that motivated this architecture, warning signs existed in logs that nobody was required to act on. A self-audit that only logs is the same as none.
 
 ### Coverage and gap detection
 
-**Have you explicitly declared which record types your system commits
-to producing at all?** Without that declaration, a missing record for
-something you never promised to record looks identical to a genuinely
-suppressed one — and treating every gap as suspicious the moment you
-haven't defined your own scope makes the whole check unusable.
+**Have you declared which record types you commit to producing?** Without that, a missing record you never promised looks identical to a suppressed one.
 
-**If you use sequence numbers to detect gaps, are authorization-stage
-and execution-stage records counted on separate sequences?** A refusal
-has no downstream execution record by design. Share one counter across
-both record types and every legitimate refusal reads as a missing
-execution — a real, specific failure mode in exactly this kind of
-sequence-based design.
+**Are authorization-stage and execution-stage records counted on separate sequences?** A refusal has no execution record by design. On a shared counter, every refusal reads as a missing record.
 
-**Can your system tell the difference between a record stream that
-paused briefly and one that's genuinely stopped?** A transient gap — a
-higher sequence number already seen, a lower one still in flight — is
-a normal concurrent-session artifact, not suppression. Only a gap that
-survives a real observation window should be treated as evidence of
-anything.
+**Can you detect a stream that was cut off at its tail?** Sequence numbers only catch a gap inside a stream that continues. Registering signed checkpoints with an independent transparency service fixes the stream's length as of each checkpoint, so later truncation is detectable down to the checkpoint interval.
 
 ### Isolation and observer integrity
 
-**If your agent runtime were compromised at the container or process
-level, could it reach and corrupt the component that observes or signs
-its actions?** This is the actual mechanism behind the Hugging Face
-incident: agents didn't just misreport what they did, they escaped
-their own isolation and altered what fed into the observation itself.
-Container-level isolation alone doesn't defend against this — if you
-need real resistance, you need attestation of the observing
-environment's own integrity, ideally hardware-rooted, not just
-process-level separation. State whatever isolation strength you're
-actually relying on explicitly, rather than leaving it an unexamined
-assumption.
+**If your agent runtime were compromised, could it reach the component that observes or signs its actions?** In the July 2026 incident, agents made tool calls appear to run one command while running another, so the transcripts did not show what ran. Container isolation alone does not defend against that. Attest the observing environment, and state the isolation you rely on explicitly.
 
-### What nobody has a clean answer for yet
+### Still open
 
-Two things are worth checking your own system against, honestly,
-rather than assuming they're solved: whether your gap-detection can
-tell a stream that simply stopped from one that's still healthy (most
-sequence-based approaches can't, without an independent time anchor
-this architecture doesn't yet specify), and whether an evidence
-requirement in your system could be satisfied by the cheapest artifact
-that technically passes it, without the underlying work actually
-happening. Neither has a settled answer in the current architecture —
-if you've solved either one, that's worth raising on the AUDIT mailing
-list, not something to assume someone else has already handled.
+Whether an evidence requirement can be met by the cheapest artifact that passes it, without the work happening, has no settled answer yet. If you've solved it, raise it on the IETF AUDIT mailing list.
 
 ---
 
 ## For the normative version
 
-Everything above is written to get you moving, not to be precise about
-every edge case. Where this guide and the
-[Internet-Draft](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/)
-disagree on a detail, the Internet-Draft is authoritative — it's the
-one written in `MUST`/`MUST NOT` language and reviewed against that
-standard.
+Everything above is written to get you moving. Where this page and the [Internet-Draft](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/) differ, the Internet-Draft is authoritative.
 
 ---
 
-*Last updated 21 September 2026. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent — it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*
+*Last updated 17 December 2026, for draft -03. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent: it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*
