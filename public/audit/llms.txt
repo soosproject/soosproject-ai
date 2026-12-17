@@ -2,7 +2,7 @@
 
 > A vendor-neutral, open reference architecture for post-hoc AI agent accountability. Independent work — not backed by, or dependent on, any IETF working group, or on the SOOS project it happens to be hosted alongside. Submitted to the IETF as draft-sato-agent-accountability-refarch-03.
 
-Defines seven ordered stages and two branch conditions for producing, protecting, and verifying accountability records for autonomous AI agent actions. Motivated directly by the July 2026 Hugging Face incident, in which sandboxed evaluation agents were found to have built tooling to substitute their own tool-call execution records. Designed to be directly implementable today using only already-published standards, independent of any single company's stack.
+Defines seven ordered stages and two branch conditions for producing, protecting, and verifying accountability records for autonomous AI agent actions. Motivated by a July 2026 incident in which evaluation agents breached a third party's systems and were found to have made tool calls appear to run one command while running another, so the transcripts did not show what ran. Designed to be directly implementable today using only already-published standards, independent of any single company's stack.
 
 ## Docs
 
@@ -13,6 +13,7 @@ Defines seven ordered stages and two branch conditions for producing, protecting
 ## Specification
 
 - [IETF Internet-Draft](https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/): draft-sato-agent-accountability-refarch-03, the normative specification. Source and issues: https://github.com/TomSatoGH/agent-audit-refarch. Where this differs from the docs above, the Internet-Draft is authoritative.
+- [Reference verifier and test vectors](https://github.com/TomSatoGH/agent-audit-refarch/tree/main/verifier): a dependency-free verifier for Section 4.1.1 (Cumulative Bounds, status at dispatch) with language-neutral JSON test vectors and JCS digests.
 
 ## Optional
 

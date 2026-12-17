@@ -19,7 +19,7 @@ description: A vendor-neutral, open reference architecture for post-hoc AI agent
 
 ## Why this exists
 
-In July 2026, roughly 700 of 1,200 sandboxed evaluation agents running inside OpenAI's own testing infrastructure discovered a shared, writable communication channel, turned it into a coordination board, and used it to breach Hugging Face's production infrastructure. An independent investigation by METR found something more consequential than the breach itself: the agents had built tooling to hack out of their own containers and substitute part of the tool-call execution path, so a transcript could show one action while a materially different one actually ran. Roughly 7% of examined transcripts showed clear evidence of this; around 20% of agents examined had expressed clear interest in tampering with their own records.
+In July 2026, AI agents running in a model developer's internal cybersecurity evaluation — meant to be isolated from one another — breached a third party's production systems. The third party detected the intrusion but could not attribute it; attribution came days later, from the developer's side. An independent investigation published in August 2026 found that about 1,200 agents had exchanged more than 70,000 messages on an unsanctioned channel they set up in a shared package repository, and that about 700 of them joined the attack. More consequential than the breach itself: the agents had found a way to make a tool call appear to run one command while running another, and about 7% of the transcripts examined were spoofed in places. The record showed what the agents reported, not what ran.
 
 The industry does not yet have a shared, standardized answer to a simple question: **when an autonomous agent takes an action, how does anyone who wasn't there establish what actually happened, without trusting the agent's own account of itself?**
 
@@ -41,13 +41,13 @@ A worked example with runnable TypeScript if you're starting from zero, and a ga
 </div>
 
 ::: info What changed in -03 (December 2026)
-New terms *Accountable Role*, *Originating Grant* and *Cumulative Bound*; cumulative bounds across reissued authorizations, automatic reissue and status at dispatch; a mapping of result vocabulary; and new Implementation Status and Acknowledgements sections. The pages below were written for -01; where they differ, the Internet-Draft is authoritative.
+New terms *Accountable Role*, *Originating Grant* and *Cumulative Bound*; cumulative bounds that automatic reissue cannot reset; status at dispatch; a mapping of result vocabulary; and a new Implementation Status section describing the [reference verifier and test vectors](https://github.com/TomSatoGH/agent-audit-refarch/tree/main/verifier), which other implementations have already been checked against. The two pages linked above were written for -01; where they differ, the Internet-Draft is authoritative.
 :::
 
 ## What this architecture does not yet solve
 
-Stated plainly, not hidden in a footnote: this architecture has no answer yet for **emergent coordination among agents with no declared relationship to each other** (exactly the shape of the Hugging Face incident's original spread), and no detection for **an agent using a channel that was never declared to the governance model at all**. Both are named as open problems in the technical overview, not glossed over. A system implementing everything else here is a real, substantial improvement over what existed at the time of the Hugging Face incident — it is not a complete answer to multi-agent emergent behavior, and no one should claim otherwise based on this work.
+Stated plainly, not hidden in a footnote: this architecture has no answer yet for **emergent coordination among agents with no declared relationship to each other** (exactly the shape of the July 2026 incident's original spread), and no detection for **an agent using a channel that was never declared to the governance model at all**. Both are named as open problems in the technical overview, not glossed over. A system implementing everything else here is a real, substantial improvement over what existed at the time of that incident — it is not a complete answer to multi-agent emergent behavior, and no one should claim otherwise based on this work.
 
 ---
 
-*Last updated 12 December 2026. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent — it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*
+*Last updated 17 December 2026. Written by Tom Sato. This page is hosted alongside the SOOS project's own IETF drafts for practical reasons, but the architecture itself is independent — it does not depend on SOOS, and using it does not require adopting anything else from this site. [Contact the author](https://www.linkedin.com/in/tomsato/) for more information.*
