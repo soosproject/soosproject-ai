@@ -250,7 +250,7 @@ Related drafts: [AEP](/drafts/aep) · [IDP](/drafts/idp) · [GRP](/drafts/grp) �
 
 ## Contribute
 
-- [File an issue on GitHub](https://github.com/soos-project/soos-spec/issues)
+- [File an issue on GitHub](https://github.com/soosproject/soos-drafts/issues)
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-rgp/)
 - [SOOS Project](https://soosproject.ai)
 - Contact: tomsato@myauberge.jp

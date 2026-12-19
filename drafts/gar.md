@@ -49,7 +49,7 @@ One operational requirement worth reading before you deploy: the JWKS endpoint U
 
 Without GAR: your audit trail is as trustworthy as your application. With GAR: your audit trail is as trustworthy as the kernel — and visible in your OTel stack in real-time.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/gar)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1/gar)
 
 ### SecOps and compliance auditors
 

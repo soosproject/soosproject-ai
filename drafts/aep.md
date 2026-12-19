@@ -60,7 +60,7 @@ AEP closes this gap by specifying the execution loop as a protocol. Each cycle: 
 
 Without AEP: your agent's behaviour is correct until it isn't, and you find out after the fact. With AEP: every action is preceded by a verifiable governance cycle, every stall is surfaced to the human principal, every retry is substantiated, and every data artifact your agent produces carries governance metadata computed from data the kernel already trusts.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/aep)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier2/aep)
 
 ### Platform engineers
 

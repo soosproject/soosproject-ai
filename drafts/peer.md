@@ -318,7 +318,7 @@ Related drafts: [CAP](https://soosproject.ai/drafts/cap) ·
 
 ## Contribute
 
-- [File an issue on GitHub](https://github.com/soosproject/soos-specs/issues)
+- [File an issue on GitHub](https://github.com/soosproject/soos-drafts/issues)
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-peer/)
 - [DR-PEER-01 architecture record](https://soosproject.ai/drafts/peer) (June 27, 2026)
 - [DR-PEER-02 competitive landscape](https://soosproject.ai/drafts/peer) (June 29, 2026)

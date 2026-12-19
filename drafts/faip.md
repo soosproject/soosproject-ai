@@ -46,7 +46,7 @@ FAIP closes this gap by specifying the kernel-level export gate and VDAF aggrega
 
 Without FAIP: intelligence is either private or exposed. With FAIP: intelligence is aggregated, privacy-preserved, and verifiable.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/faip)
+[SOOS reference examples →](https://github.com/soosproject/soos-examples)
 
 ### Risk managers and legal
 

@@ -54,7 +54,7 @@ If you are building an agentic AI system today, the absence of a signed intent d
 
 Without IDP: your audit trail is a log of actions. With IDP: your audit trail is a log of endorsed pre-session commitments, per-transition declared intents, and verified outcomes.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/idp)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1.5/idp)
 
 ### Privacy officers
 

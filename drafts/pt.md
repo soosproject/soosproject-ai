@@ -51,7 +51,7 @@ Elevation only fires when all five dimensions clear their threshold simultaneous
 
 Trust also decays — not to zero, but toward a baseline (default 0.5), and at a different rate per dimension: SAS decays slowly (60-day half-life, since self-assessment is a stable property of an agent's design) while ES and PS decay faster (30 days, since they reflect current operating conditions). An agent that goes quiet for months doesn't get penalized toward "untrustworthy" — its scores just become less certain, and the GEC will flag that decay to the human principal before recommending anything against a decayed record.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/pt)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1/pt)
 
 ### Risk managers and legal
 

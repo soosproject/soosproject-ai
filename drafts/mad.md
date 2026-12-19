@@ -67,7 +67,7 @@ To engage: [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-m
 
 **R-1 through R-9 are all specified** (R-9 added in -06). Table 1 (completion state per trigger) and Table 2 (cascade behavior per trigger) are the normative references. R-1, R-7, and now R-8 always produce PARTIAL or UNKNOWN, never CLEAN. R-5 is the only trigger where CLEAN is achievable without a natural-breakpoint wait.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/mad)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier2/mad)
 
 ### Risk managers and legal
 

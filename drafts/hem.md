@@ -78,7 +78,7 @@ The ten interaction classes translate directly to implementation work:
 
 One thing worth building correctly the first time: if any part of your system relies on a resolved HEM decision as proof that a human authorized a *specific* action, verify the decision's signature together with the kernel's signature over the escalation request it references — the decision signature alone only proves someone approved *an* escalation with that `hem_id`, not which action it was for.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/hem)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1.5/hem)
 
 ### Risk managers and legal
 

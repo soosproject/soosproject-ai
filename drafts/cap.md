@@ -54,7 +54,7 @@ CAP-05 adds a caution worth building against, not just reading: the MANIPULATION
 
 Without CAP: your agent's limits are as strong as its last system prompt. With CAP: your agent's limits are kernel-enforced, Cedar-evaluated, OTel-observable, and auditable.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/cap)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier2/cap)
 
 ### Regulators and policy teams
 

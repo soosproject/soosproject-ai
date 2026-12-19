@@ -54,7 +54,7 @@ SOV closes this gap. Your application resources become governed resources by bei
 
 The **Standing Plan Object (SPO)** is unchanged: declarative operational plans that govern agents at plan scope rather than instance scope, with its own Cedar bundle reference, CAP-RRS catalog reference, and IDP structural validation integration. For event stream observability, SOV defines OpenTelemetry span attributes that map directly to your existing tracing infrastructure.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/sov)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1/sov)
 
 ### Regulators and policy teams
 
