@@ -7,13 +7,17 @@ meta-description: A four-part security review process for IETF Internet-Drafts �
 
 Every SOOS draft goes through the same process before we call a revision done: a structured,
 four-part security review built specifically for IETF Internet-Drafts. It grew out of reviewing our
-own 21-draft suite, and it's been sharpened further by running it against work outside SOOS entirely —
-most recently a live WIMSE Working Group Call for Adoption thread.
+own 21-draft suite, and it's been sharpened further by running it against work outside SOOS entirely,
+including the WIMSE Working Group's Call for Adoption on `draft-klrc-aiagent-auth` (AIMS) in August
+2026. AIMS has since been adopted as a WIMSE working group document.
 
 This page explains what it is and why it exists. The process and the living checklist themselves are
 on the next page.
 
-[Read the process (v0.3)](/security/wimse)
+**Current version: 0.4 (December 2026).** Initial author Tom Sato, with findings contributed by
+reviewers across the WIMSE list and the drafts it has been run against.
+
+[Read the process (v0.4)](/security/wimse) · [Discuss it on Slack](https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg)
 
 ---
 
@@ -43,8 +47,13 @@ exotic vulnerability — it's been two pieces of a draft's own text that can't b
 because something was deliberately checked against something else instead of read in isolation. That's
 the finding a five-minute skim misses almost every time.
 
-The process has also been tested outside SOOS: run against a live WIMSE Working Group Call for
-Adoption thread (`draft-klrc-aiagent-auth`, AIMS), it independently surfaced two base-spec-level gaps —
+One pattern stood out early: Denial of Service is often missing from Security Considerations
+entirely, sometimes not even listed as an open issue. RFC 3552 is Best Current Practice (BCP 72), and
+DoS is one of its baseline categories, not optional extra scrutiny. The checklist's DoS section opens
+with that reminder for this reason.
+
+The process has also been tested outside SOOS: run against the WIMSE Working Group Call for Adoption
+thread on `draft-klrc-aiagent-auth` (AIMS), it independently surfaced two base-spec-level gaps —
 a missing actor-chain attribution claim and underspecified access-token claim semantics — that other
 reviewers on the list also found, independently, by hand. That convergence is exactly the kind of
 signal that tells us a checklist item is real, not a false positive.
@@ -96,5 +105,23 @@ that surfaced them, on purpose, so the provenance stays visible rather than gett
 Sections marked as open questions are genuinely open; we'd rather say so than imply coverage we don't
 have.
 
-Comments, corrections, and contributed findings are welcome — on the WIMSE mailing list, or directly
-against [the SOOS repository](https://github.com/soosproject).
+The checklist itself credits the people whose findings shaped it, including reviewers on the WIMSE
+list who reached the same conclusions by hand, and contributors who suggested fixes that were then
+tested in sample code.
+
+## Join the discussion
+
+Comments, corrections, and contributed findings are welcome:
+
+- **Community discussion:** the
+  [agentaccountability Slack workspace](https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg), an open, vendor-neutral community for
+  people working on agent identity, accountability, and security. You don't need to be an IETF
+  participant.
+- **Findings on a specific WIMSE draft:** the wimse@ietf.org mailing list, where the draft's authors
+  and the working group will see them.
+- **Edits to this document:** issues or pull requests against
+  [soosproject/soosproject-ai](https://github.com/soosproject/soosproject-ai). The document is
+  published under the repository's Apache 2.0 licence.
+
+If you run the checklist against your own draft, the most useful thing to send back is a finding it
+missed. That's how the checklist grows.

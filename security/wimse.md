@@ -1,13 +1,14 @@
 ---
-title: WIMSE Security Review Process — v0.3
-meta-description: The WIMSE Security Review process and living checklist, v0.3 — Step 0 through Stage 2, a growing Part 3 checklist, and a three-tier format for reporting findings.
+title: WIMSE Security Review Process — v0.4
+meta-description: The WIMSE Security Review process and living checklist, v0.4 — Step 0 through Stage 2, a growing Part 3 checklist, and a three-tier format for reporting findings.
 ---
 
-# WIMSE Security Review Process for draft authors — Version 0.3
+# WIMSE Security Review Process for draft authors — Version 0.4
 
 *[← Why we built this](/security)*
 
-**Initial author:** Tom Sato (tomsato@myauberge.jp)
+**Initial author:** Tom Sato (tomsato@myauberge.jp)  
+**Version 0.4 — December 2026**
 
 *Please add your name as you contribute to this document.*
 
@@ -20,6 +21,20 @@ there are sections in this document that require substantial additional detail. 
 contributions are welcome and expected.*
 
 *See the note below and the "how to contribute" guidance throughout.*
+
+**Where to discuss this document:** the
+[agentaccountability Slack workspace](https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg), an open community for people working on agent
+identity, accountability, and security — not limited to IETF participants. Findings about a specific
+WIMSE draft still belong on wimse@ietf.org; issues and pull requests against
+[github.com/soosproject/soosproject-ai](https://github.com/soosproject/soosproject-ai) are welcome too.
+
+**What's new in 0.4:** an editorial and currency pass — no new checklist items. Status updated for
+`draft-klrc-aiagent-auth` (AIMS), adopted as a WIMSE working group document in September 2026; every
+finding below still refers to the individual `-03` text it was run against. "Validated so far" now
+counts its runs correctly, internal "Component" labels now match the Part numbering, a misplaced
+paragraph in Part 2's Known Live Tensions has been moved to the end of that list, and a discussion
+venue has been added above. Revision-specific statements (e.g. "as of -08") are kept as dated
+observations; check them against each draft's current revision before relying on them.
 
 **What's new in 0.3:** cross-checked against a 13-draft pass across the SOOS suite itself, rather than
 a single WIMSE-list thread — GAR-05, IDP-05, KIA-05, HEM-05, MAD-03, DAM-01 §7, GRP-01 §9.4, RGP-01
@@ -51,7 +66,7 @@ most readers need up front.
 it addresses a structural gap in v0, where every stage was retrospective (built from patterns already
 seen in specific drafts) and couldn't by construction catch a genuinely new class of gap. Stage 0 is
 generative instead: name the base RFC/BCP/registry each mechanism profiles, and check the draft against
-that spec's own obligations directly. It's been run against three real drafts so far, each time finding
+that spec's own obligations directly. At the time of 0.1 it had been run against three real drafts, each time finding
 something the checklist-only pass — and, in two cases, independent expert reviews on the WIMSE list —
 had missed (see "Validated so far" under Stage 0). Part 3's Denial of Service section also now opens
 with a note on RFC 3552/BCP 72's status as Best Current Practice, after DoS turned up silent, sometimes
@@ -72,7 +87,7 @@ it deserves its own discussion before it's built out here.
 **Contents:** About this document · Part 0: Suggested order of review operations · Part 1: Security
 Review Process for Authors Drafting New Work (Step 0, Stage 0, Stage 1, Stage 2, Reporting Findings) ·
 Part 2: WIMSE Specifics, including Tools relevant to WIMSE security review · Part 3: WIMSE Security
-Checklist (v0.3)
+Checklist (v0.4)
 
 ---
 
@@ -244,10 +259,10 @@ a row, that's the signal to add one, not to skip the stage.
 
 ### Validated so far
 
-Four test runs against real WIMSE-adjacent material, each producing at least one finding that Part 3's
-checklist alone hadn't surfaced — and, in three of the four, independent expert reviews on the
-wimse@ietf.org list (which arrived at similar conclusions by hand, without using this document) hadn't
-either:
+Six sets of runs so far — four against WIMSE-adjacent drafts and two against SOOS's own drafts — each
+producing at least one finding that Part 3's checklist alone hadn't surfaced. For the WIMSE drafts,
+each bullet notes how the finding compares with independent expert reviews on the wimse@ietf.org list,
+which sometimes reached the same conclusion by hand and sometimes missed it:
 
 - **draft-carleton-workload-authz-grant-00:** RFC 7523 §3 makes `jti`-based replay tracking a MAY at
   the base-spec level. The draft already exceeds that structurally (`jti` is REQUIRED, not optional) —
@@ -263,7 +278,7 @@ either:
   URI scheme has historically been mistaken for a resolvable network locator, and the document never
   states either way whether that's intended.
 - **draft-klrc-aiagent-auth-03 (AIMS), checked retroactively against its own WIMSE Call for Adoption
-  thread:** two Step-0-shaped findings — RFC 8693's `act` claim missing for multi-hop actor
+  thread (Aug 2026; the draft has since been adopted as a WG document):** two Step-0-shaped findings — RFC 8693's `act` claim missing for multi-hop actor
   attribution, and RFC 9068's `sub`/`client_id` principal-semantics requirement — were both found
   independently, by hand, by list reviewers (Dmitry Izumskiy; Kieran Sweeney building on Karthik
   Rampalli; Songbo Bu) rather than by this document's process. That gap is exactly what prompted adding
@@ -320,7 +335,7 @@ Draft: [paste or attach]
 
 ## Stage 1 — LLM-Assisted Draft Scan
 
-*Working draft — Stage 1 of the WIMSE Security Review process. Component 1 (process for authors drafting new work).*
+*Working draft — Stage 1 of the WIMSE Security Review process, Part 1 (process for authors drafting new work).*
 
 ### What this stage is for
 
@@ -446,7 +461,7 @@ not whatever the model happens to remember.
 
 ## Stage 2 — Self-Testing (Sample Code + Synthetic Scenarios)
 
-*Working draft — Stage 2 of the WIMSE Security Review process. Component 1 (process for authors drafting new work).*
+*Working draft — Stage 2 of the WIMSE Security Review process, Part 1 (process for authors drafting new work).*
 
 ### What Stage 1 doesn't catch
 
@@ -594,7 +609,7 @@ depth is still there, one click away, for anyone who wants to verify it.
 
 # Part 2 — WIMSE Specifics: What Authors Need to Understand
 
-*Working draft — Component 3 of the WIMSE Security Review process. Grounding for Stages 1 and 2.*
+*Working draft — Part 2 of the WIMSE Security Review process. Grounding for Stages 1 and 2.*
 
 ### Why this section exists
 
@@ -618,7 +633,7 @@ composition not covered by the reference scenarios — that divergence needs to 
 not left implicit. A reviewer will check your draft against this baseline whether you reference it or
 not.
 
-The architecture document's own Security Considerations (as of -08) names six categories worth
+The architecture document's own Security Considerations (as of -08, the revision reviewed for v0.1–0.3) names six categories worth
 checking your draft against directly, since these are the WG's own stated threat model, not an
 outside taxonomy: Traffic Interception (TLS protection is only guaranteed between adjacent hops, not
 end-to-end, since it's routinely terminated at gateways/proxies along the path), Information
@@ -762,9 +777,6 @@ association, but a stated dependency structure:
   are not signed in." If your draft assumes this problem is already solved by some other mechanism,
   check that assumption directly rather than treating it as settled plumbing.
 
-*This list is a starting point, not exhaustive — it reflects tensions discussed recently. If you know
-of others the working group has surfaced earlier that aren't captured here, please add them.*
-
 - **Evidence sufficiency has no defined answer.** The standards landscape now produces many distinct
   signed artifacts about an agent's action — identity credentials, delegation tokens, transaction
   tokens, attestation results, policy permits, human-authorization receipts, post-execution records,
@@ -780,6 +792,9 @@ of others the working group has surfaced earlier that aren't captured here, plea
   high-consequence actions require a pinned anchor). If your draft names a human principal as an
   authority root, check whether it says anything about how that root's own authority is established
   and verified, or simply assumes it.
+
+*This list is a starting point, not exhaustive — it reflects tensions discussed recently. If you know
+of others the working group has surfaced earlier that aren't captured here, please add them.*
 
 ### Precise threat-class vocabulary worth adopting
 
@@ -969,9 +984,9 @@ that's silently assuming something WIMSE was never chartered to provide.
 
 ---
 
-# Part 3 — WIMSE Security Checklist (v0.3)
+# Part 3 — WIMSE Security Checklist (v0.4)
 
-*Working draft — Component 4 of the WIMSE Security Review process. A living checklist, meant to grow
+*Working draft — Part 3 of the WIMSE Security Review process. A living checklist, meant to grow
 as more authors contribute items from their own drafts' findings. This is a starting point, not a
 complete or authoritative list.*
 
@@ -1216,7 +1231,7 @@ item, contributor, one-line source of the finding.*
 - Evidence sufficiency (no spec defines when a combination of artifacts is enough to rely on),
   "the presenter controls the graph," and human-authorization root-of-trust bootstrapping — sourced
   from `draft-schrock-ep-action-evidence-graph` and `draft-schrock-human-authorization-binding` /
-  `draft-schrock-ep-authority-introduction` ([[iman-schrock]]).
+  `draft-schrock-ep-authority-introduction` (Iman Schrock).
 - Claim portability across contexts (binding/freshness not automatically preserved when a claim is
   copied into a different artifact type) and linkability as a distinct privacy consideration — sourced
   from `draft-bu-agentproto-security-principal-binding`.
