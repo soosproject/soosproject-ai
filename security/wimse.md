@@ -1278,6 +1278,25 @@ item, contributor, one-line source of the finding.*
   of a draft's own text was the single most common headline finding across nearly every full-coverage
   pass run in this project so far (`-gar-05`, `-idp-05`, `-hem-05`, `-mad-03`, `-dist-01`, `-aop-01`,
   and both cluster-review findings).
+- **[v0.4 batch] Five review-method items from a v0.4 pass over `draft-intra-handshake-fail-71` (Xinghua Zhao, Dec 2026):**
+  - **Model-ablation qualifier.** When a negative, impossibility, or upper-bound claim comes from a
+    formal model, remove each assumption or permissive (weak-primitive) reduction and see whether
+    the headline result flips. If it does, put the qualifier beside the claim/table, not only in a
+    README or FAQ. In `draft-intra-handshake-fail-71`, removing only the two `dh_exp` reductions
+    that yield `BadElement` (WeakHash and the rest of the model retained) changed the #3/#5/#7 and
+    proposal rows from failing some of G1/G2/G3 to true for all three, while #1/#2/#4/#6 still
+    failed. This is a scope question for the authors, not a claim about their CVEs.
+  - **Evidence pin and rerun status.** A conclusion that cites a model run, log, or other artifact
+    should name an immutable commit (or release + digest), the command, the tool version, and
+    whether it is an author run or a reviewer rerun. The example has 28 `/tree/main/` links and no
+    artifact-repo commit pin; the result was reproducible only after choosing a snapshot.
+  - **Define the claimed mechanism in the document.** A mechanism named by a results table should
+    be defined in the document (construction and conditions), not only in artifact code or a paper.
+    The example names "our proposed mechanism" once; its binder is only in the artifact model.
+  - **Recompute aggregate tables from their rows.** A small stdlib check that re-adds every summary
+    table and result matrix is cheap and caught one alias-only EUVD row omission in this pass.
+  - **Disambiguate "binder".** In a community where "binder" also means the TLS 1.3 PSK binder, a
+    one-line definition is needed for an attestation binding value used in the same document.
 
 ### Suggested Prompt
 
