@@ -198,7 +198,7 @@ KEE-1 sits at Layer 0 — Execution Foundation. It has no SOOS dependencies; all
 
 ## Contribute
 
-- [File an issue on GitHub](https://github.com/soosproject/soos-spec/issues)
+- [File an issue on GitHub](https://github.com/soosproject/soos-drafts/issues)
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-kee/)
 - Related drafts: [KIA](/drafts/kia) · [GAR](/drafts/gar) · [ACD](/drafts/acd) · [CAP](/drafts/cap)
 

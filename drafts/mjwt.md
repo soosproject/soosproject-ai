@@ -61,7 +61,7 @@ Two things worth knowing before you deploy. First, **parent-mandate checks are a
 
 With MJWT: authorisation is explicit, kernel-verified, resource-bounded, consent-grounded, depth-bounded, and reconstruction-ready. The `sub_agent_scope` claim means consent scope never inflates across a multi-agent delegation chain without the root principal's explicit intent.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/mjwt)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1/mjwt)
 
 ### Risk managers and legal
 

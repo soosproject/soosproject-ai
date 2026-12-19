@@ -284,7 +284,7 @@ ACD sits at Layer 5 — Resource Access Governance. It depends on KIA (draft-sat
 
 ## Contribute
 
-- [File an issue on GitHub](https://github.com/soosproject/soos-spec/issues)
+- [File an issue on GitHub](https://github.com/soosproject/soos-drafts/issues)
 - [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-acd/)
 - Related drafts: [KIA](/drafts/kia) · [CAP](/drafts/cap) · [GAR](/drafts/gar) · [RGP](/drafts/rgp)
 - Contact: tomsato@myauberge.jp

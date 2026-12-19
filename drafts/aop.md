@@ -57,7 +57,7 @@ What you build: a Mission Plan SO constructor (the DAG of sub-goals with SEQUENT
 
 The five-phase planning intelligence model (§12) is the integration point for surfacing RETRY_PATTERN_LIBRARY data to your orchestrator. The `replan_authority` field in each SACR is the single configuration value that determines how much autonomy each tier of your hierarchy has.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/aop)
+[SOOS reference examples →](https://github.com/soosproject/soos-examples)
 
 ### Regulators and policy teams
 

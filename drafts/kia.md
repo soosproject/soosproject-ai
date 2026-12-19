@@ -67,7 +67,7 @@ To engage: [IETF Datatracker](https://datatracker.ietf.org/doc/draft-sato-soos-k
 
 The XPID revocation gap (OQ-S-XPID-REV) is still known: XPID doesn't get invalidated when a mandate is revoked, only the jti does. Mitigation unchanged: always check jti against the Revocation Registry (CONF-KIA-23) — don't rely solely on XPID for access control decisions.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/kia)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier1.5/kia)
 
 ### Risk managers and legal
 

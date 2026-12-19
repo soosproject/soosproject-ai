@@ -54,7 +54,7 @@ Without CAP-RRS: compliance is a document. With CAP-RRS: compliance is a kernel-
 
 CAP-RRS also owns the Tier 3 resource-policy lifecycle: what happens when an agent's mission is going to run over its resource budget. Rather than a hard stop mid-task, the GEC builds an Execution Options Package — the viable Natural Breakpoints the agent could stop at, and the recourse options (scope reduction, a commercial upgrade, waiting for budget reset) — and routes it to the human principal. If the budget is exhausted mid-mission rather than caught in advance, the GEC commits to finishing the next declared Natural Breakpoint before it stops, so your agent never leaves a half-finished result behind. See "Tier 3 resource policies and Natural Breakpoints" below.
 
-[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/cap-rrs)
+[TypeScript example →](https://github.com/soosproject/soos-examples/tree/main/tier2/cap-rrs)
 
 ### Regulators and legal teams
 
