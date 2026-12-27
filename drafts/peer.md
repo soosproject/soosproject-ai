@@ -120,7 +120,7 @@ Key PTR schema fields:
 | `initiated_at` | ISO 8601 UTC | REQUIRED | Timestamp of responding nonce receipt |
 | `initiating_nonce` | string | REQUIRED | GEC-A entropy contribution |
 | `responding_nonce` | string | REQUIRED | GEC-B entropy contribution |
-| `responding_gec_countersignature` | string | RECOMMENDED | GEC-B signature over ptxn_id |
+| `responding_gec_countersignature` | string | REQUIRED | GEC-B signature over ptxn_id |
 | `rgp_resource_id` | string | OPTIONAL | From RGP Stage 1 fingerprint |
 | `acd_session_id` | string | CONDITIONAL | Required if responding agent is regulated |
 | `transaction_class` | enum | REQUIRED | API_CALL, WEBHOOK, BOOKING_REQUEST, SETTLEMENT, DATA_EXCHANGE |
